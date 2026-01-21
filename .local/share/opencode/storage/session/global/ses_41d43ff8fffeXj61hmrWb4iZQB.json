@@ -1,0 +1,16 @@
+{
+  "id": "ses_41d43ff8fffeXj61hmrWb4iZQB",
+  "version": "1.1.14",
+  "projectID": "global",
+  "directory": "/home/nixos",
+  "title": "Enable SSH on NixOS over Tailscale from MacBook",
+  "time": {
+    "created": 1769035530353,
+    "updated": 1769035933539
+  },
+  "summary": {
+    "additions": 0,
+    "deletions": 0,
+    "files": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "prt_be2d4dd3d0014Tz95L09FTnb8y",
+  "sessionID": "ses_41d2eab5bffe7teP16TTgNK3Dn",
+  "messageID": "msg_be2d4d223001IsQaB5ycPQ59kH",
+  "type": "tool",
+  "callID": "call_MHw3Y09QMlh4MkZDdVN0dURkNmY",
+  "tool": "bash",
+  "state": {
+    "status": "completed",
+    "input": {
+      "command": "sudo mv /home/nixos/nvim.nix /etc/nixos/nvim.nix",
+      "description": "Move nvim.nix to /etc/nixos/nvim.nix"
+    },
+    "output": "sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper\nsudo: a password is required\n",
+    "title": "Move nvim.nix to /etc/nixos/nvim.nix",
+    "metadata": {
+      "output": "sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper\nsudo: a password is required\n",
+      "exit": 1,
+      "description": "Move nvim.nix to /etc/nixos/nvim.nix",
+      "truncated": false
+    },
+    "time": {
+      "start": 1769037159742,
+      "end": 1769037159748
+    }
+  }
+}

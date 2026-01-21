@@ -1,0 +1,112 @@
+INFO  2026-01-21T22:54:46 +47ms service=server method=GET path=/event request
+INFO  2026-01-21T22:54:46 +0ms service=server status=started method=GET path=/event request
+INFO  2026-01-21T22:54:46 +1ms service=default directory=/home/nixos creating instance
+INFO  2026-01-21T22:54:46 +0ms service=project directory=/home/nixos fromDirectory
+INFO  2026-01-21T22:54:46 +1ms service=server method=GET path=/session request
+INFO  2026-01-21T22:54:46 +0ms service=server status=started method=GET path=/session request
+INFO  2026-01-21T22:54:46 +0ms service=server method=GET path=/config/providers request
+INFO  2026-01-21T22:54:46 +0ms service=server status=started method=GET path=/config/providers request
+INFO  2026-01-21T22:54:46 +0ms service=server method=GET path=/provider request
+INFO  2026-01-21T22:54:46 +0ms service=server status=started method=GET path=/provider request
+INFO  2026-01-21T22:54:46 +0ms service=server method=GET path=/agent request
+INFO  2026-01-21T22:54:46 +0ms service=server status=started method=GET path=/agent request
+INFO  2026-01-21T22:54:46 +0ms service=server method=GET path=/config request
+INFO  2026-01-21T22:54:46 +0ms service=server status=started method=GET path=/config request
+INFO  2026-01-21T22:54:46 +11ms service=default directory=/home/nixos bootstrapping
+INFO  2026-01-21T22:54:46 +3ms service=config path=/home/nixos/.config/opencode/config.json loading
+INFO  2026-01-21T22:54:46 +0ms service=config path=/home/nixos/.config/opencode/opencode.json loading
+INFO  2026-01-21T22:54:46 +0ms service=config path=/home/nixos/.config/opencode/opencode.jsonc loading
+INFO  2026-01-21T22:54:46 +1ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","add","@opencode-ai/plugin@1.1.14","--exact"] cwd=/home/nixos/.config/opencode running
+INFO  2026-01-21T22:54:46 +1ms service=config path=/home/nixos/.opencode/opencode.jsonc loading
+INFO  2026-01-21T22:54:46 +0ms service=config path=/home/nixos/.opencode/opencode.json loading
+INFO  2026-01-21T22:54:46 +0ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","add","@opencode-ai/plugin@1.1.14","--exact"] cwd=/home/nixos/.opencode running
+INFO  2026-01-21T22:54:46 +3ms service=plugin name=CodexAuthPlugin loading internal plugin
+INFO  2026-01-21T22:54:46 +1ms service=plugin path=opencode-copilot-auth@0.0.12 loading plugin
+INFO  2026-01-21T22:54:46 +0ms service=bun code=0 stdout=bun add v1.3.3 (274e01c7)
+
+installed @opencode-ai/plugin@1.1.14
+
+[1.00ms] done
+ stderr=Saved lockfile
+ done
+INFO  2026-01-21T22:54:46 +0ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","install"] cwd=/home/nixos/.config/opencode running
+INFO  2026-01-21T22:54:46 +0ms service=bun code=0 stdout=bun add v1.3.3 (274e01c7)
+
+installed @opencode-ai/plugin@1.1.14
+
+[1.00ms] done
+ stderr=Saved lockfile
+ done
+INFO  2026-01-21T22:54:46 +0ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","install"] cwd=/home/nixos/.opencode running
+INFO  2026-01-21T22:54:46 +1ms service=plugin path=opencode-anthropic-auth@0.0.8 loading plugin
+INFO  2026-01-21T22:54:46 +12ms service=bus type=* subscribing
+INFO  2026-01-21T22:54:46 +0ms service=bus type=session.updated subscribing
+INFO  2026-01-21T22:54:46 +0ms service=bus type=message.updated subscribing
+INFO  2026-01-21T22:54:46 +0ms service=bus type=message.part.updated subscribing
+INFO  2026-01-21T22:54:46 +0ms service=bus type=session.updated subscribing
+INFO  2026-01-21T22:54:46 +0ms service=bus type=message.updated subscribing
+INFO  2026-01-21T22:54:46 +0ms service=bus type=message.part.updated subscribing
+INFO  2026-01-21T22:54:46 +0ms service=bus type=session.diff subscribing
+INFO  2026-01-21T22:54:46 +0ms service=format init
+INFO  2026-01-21T22:54:46 +0ms service=bus type=file.edited subscribing
+INFO  2026-01-21T22:54:46 +0ms service=lsp serverIds=deno, typescript, vue, eslint, oxlint, biome, gopls, ruby-lsp, pyright, elixir-ls, zls, csharp, fsharp, sourcekit-lsp, rust, clangd, svelte, astro, jdtls, kotlin-ls, yaml-ls, lua-ls, php intelephense, prisma, dart, ocaml-lsp, bash, terraform, texlab, dockerfile, gleam, clojure-lsp, nixd, tinymist, haskell-language-server enabled LSP servers
+INFO  2026-01-21T22:54:46 +1ms service=bus type=command.executed subscribing
+INFO  2026-01-21T22:54:46 +1ms service=server event connected
+INFO  2026-01-21T22:54:46 +1ms service=bus type=* subscribing
+INFO  2026-01-21T22:54:46 +0ms service=server status=started providers
+INFO  2026-01-21T22:54:46 +2ms service=provider status=started state
+INFO  2026-01-21T22:54:46 +2ms service=models.dev file={} refreshing
+INFO  2026-01-21T22:54:46 +0ms service=models.dev file={} refreshing
+INFO  2026-01-21T22:54:46 +1ms service=server status=completed duration=43 method=GET path=/event request
+INFO  2026-01-21T22:54:46 +0ms service=server status=completed duration=41 method=GET path=/config request
+INFO  2026-01-21T22:54:46 +1ms service=server status=completed duration=42 method=GET path=/agent request
+INFO  2026-01-21T22:54:46 +8ms service=provider init
+INFO  2026-01-21T22:54:46 +4ms service=server status=completed duration=54 method=GET path=/session request
+INFO  2026-01-21T22:54:46 +1ms service=bun code=0 stdout=bun install v1.3.3 (274e01c7)
+
+Checked 3 installs across 4 packages (no changes) [0.00ms]
+ stderr= done
+INFO  2026-01-21T22:54:46 +0ms service=bun code=0 stdout=bun install v1.3.3 (274e01c7)
+
+Checked 3 installs across 4 packages (no changes) [0.00ms]
+ stderr= done
+INFO  2026-01-21T22:54:46 +5ms service=provider providerID=github-copilot found
+INFO  2026-01-21T22:54:46 +0ms service=provider providerID=opencode found
+INFO  2026-01-21T22:54:46 +0ms service=provider status=completed duration=22 state
+INFO  2026-01-21T22:54:46 +14ms service=server status=completed duration=38 providers
+INFO  2026-01-21T22:54:46 +1ms service=server status=completed duration=75 method=GET path=/provider request
+INFO  2026-01-21T22:54:46 +0ms service=server status=completed duration=75 method=GET path=/config/providers request
+INFO  2026-01-21T22:54:46 +34ms service=server method=GET path=/command request
+INFO  2026-01-21T22:54:46 +0ms service=server status=started method=GET path=/command request
+INFO  2026-01-21T22:54:46 +1ms service=server status=completed duration=1 method=GET path=/command request
+INFO  2026-01-21T22:54:46 +0ms service=server method=GET path=/lsp request
+INFO  2026-01-21T22:54:46 +0ms service=server status=started method=GET path=/lsp request
+INFO  2026-01-21T22:54:46 +1ms service=server status=completed duration=1 method=GET path=/lsp request
+INFO  2026-01-21T22:54:46 +0ms service=server method=GET path=/mcp request
+INFO  2026-01-21T22:54:46 +0ms service=server status=started method=GET path=/mcp request
+INFO  2026-01-21T22:54:46 +0ms service=server status=completed duration=0 method=GET path=/mcp request
+INFO  2026-01-21T22:54:46 +0ms service=server method=GET path=/experimental/resource request
+INFO  2026-01-21T22:54:46 +0ms service=server status=started method=GET path=/experimental/resource request
+INFO  2026-01-21T22:54:46 +0ms service=server status=completed duration=0 method=GET path=/experimental/resource request
+INFO  2026-01-21T22:54:46 +0ms service=server method=GET path=/formatter request
+INFO  2026-01-21T22:54:46 +0ms service=server status=started method=GET path=/formatter request
+INFO  2026-01-21T22:54:46 +1ms service=server method=GET path=/session/status request
+INFO  2026-01-21T22:54:46 +0ms service=server status=started method=GET path=/session/status request
+INFO  2026-01-21T22:54:46 +1ms service=server status=completed duration=1 method=GET path=/session/status request
+INFO  2026-01-21T22:54:46 +0ms service=server method=GET path=/provider/auth request
+INFO  2026-01-21T22:54:46 +0ms service=server status=started method=GET path=/provider/auth request
+INFO  2026-01-21T22:54:46 +0ms service=server status=completed duration=0 method=GET path=/provider/auth request
+INFO  2026-01-21T22:54:46 +0ms service=server method=GET path=/vcs request
+INFO  2026-01-21T22:54:46 +0ms service=server status=started method=GET path=/vcs request
+INFO  2026-01-21T22:54:46 +0ms service=server status=completed duration=0 method=GET path=/vcs request
+INFO  2026-01-21T22:54:46 +0ms service=server method=GET path=/path request
+INFO  2026-01-21T22:54:46 +0ms service=server status=started method=GET path=/path request
+INFO  2026-01-21T22:54:46 +0ms service=server status=completed duration=0 method=GET path=/path request
+INFO  2026-01-21T22:54:46 +2ms service=server status=completed duration=4 method=GET path=/formatter request
+INFO  2026-01-21T22:54:53 +7197ms service=default worker shutting down
+INFO  2026-01-21T22:54:53 +3ms service=default disposing all instances
+INFO  2026-01-21T22:54:53 +1ms service=bus type=* unsubscribing
+INFO  2026-01-21T22:54:53 +0ms service=server event disconnected
+INFO  2026-01-21T22:54:53 +1ms service=default directory=/home/nixos disposing instance
+INFO  2026-01-21T22:54:53 +1ms service=state key=/home/nixos waiting for state disposal to complete
+INFO  2026-01-21T22:54:53 +0ms service=state key=/home/nixos state disposal completed

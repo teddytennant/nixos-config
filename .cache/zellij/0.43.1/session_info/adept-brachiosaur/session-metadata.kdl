@@ -1,0 +1,99 @@
+name "adept-brachiosaur"
+tabs {
+    tab {
+        position 0
+        name "Tab #1"
+        active false
+        panes_to_hide 0
+        is_fullscreen_active false
+        is_sync_panes_active false
+        are_floating_panes_visible false
+        viewport_rows 53
+        viewport_columns 75
+        display_area_columns 75
+        display_area_rows 55
+        is_swap_layout_dirty false
+        selectable_tiled_panes_count 1
+        selectable_floating_panes_count 0
+    }
+}
+panes {
+    pane {
+        id 0
+        is_plugin false
+        is_focused true
+        is_fullscreen false
+        is_floating false
+        is_suppressed false
+        title "[nixos] ~"
+        exited false
+        is_held false
+        pane_x 0
+        pane_content_x 1
+        pane_y 1
+        pane_content_y 2
+        pane_rows 53
+        pane_content_rows 51
+        pane_columns 75
+        pane_content_columns 73
+        cursor_coordinates_in_pane 16 6
+        is_selectable true
+        tab_position 0
+    }
+    pane {
+        id 0
+        is_plugin true
+        is_focused false
+        is_fullscreen false
+        is_floating false
+        is_suppressed false
+        title "tab-bar"
+        exited false
+        is_held false
+        pane_x 0
+        pane_content_x 0
+        pane_y 0
+        pane_content_y 0
+        pane_rows 1
+        pane_content_rows 1
+        pane_columns 75
+        pane_content_columns 75
+        plugin_url "tab-bar"
+        is_selectable false
+        tab_position 0
+    }
+    pane {
+        id 1
+        is_plugin true
+        is_focused false
+        is_fullscreen false
+        is_floating false
+        is_suppressed false
+        title "status-bar"
+        exited false
+        is_held false
+        pane_x 0
+        pane_content_x 0
+        pane_y 54
+        pane_content_y 54
+        pane_rows 1
+        pane_content_rows 1
+        pane_columns 75
+        pane_content_columns 75
+        plugin_url "status-bar"
+        is_selectable false
+        tab_position 0
+    }
+}
+connected_clients 0
+web_clients_allowed false
+web_client_count 0
+available_layouts {
+    default source="built-in"
+    classic source="built-in"
+    compact source="built-in"
+    disable-status-bar source="built-in"
+    strider source="built-in"
+}
+tab_history {
+}

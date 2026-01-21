@@ -1,0 +1,27 @@
+{
+  "id": "prt_be2fd5820001foP51VvTWGsWUm",
+  "sessionID": "ses_41d2eab5bffe7teP16TTgNK3Dn",
+  "messageID": "msg_be2fd4b8e001baIoRgux9qQlw1",
+  "type": "tool",
+  "callID": "call_MHxMUjdKTXB2NHpNQUtsWkwwNHU",
+  "tool": "bash",
+  "state": {
+    "status": "completed",
+    "input": {
+      "command": "git config --global user.email \"you@example.com\" && git config --global user.name \"Your Name\"",
+      "description": "Configure git user for commits"
+    },
+    "output": "",
+    "title": "Configure git user for commits",
+    "metadata": {
+      "output": "",
+      "exit": 0,
+      "description": "Configure git user for commits",
+      "truncated": false
+    },
+    "time": {
+      "start": 1769039812642,
+      "end": 1769039812647
+    }
+  }
+}

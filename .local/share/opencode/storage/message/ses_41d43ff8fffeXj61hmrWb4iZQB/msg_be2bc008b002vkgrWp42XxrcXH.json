@@ -1,0 +1,29 @@
+{
+  "id": "msg_be2bc008b002vkgrWp42XxrcXH",
+  "sessionID": "ses_41d43ff8fffeXj61hmrWb4iZQB",
+  "role": "assistant",
+  "time": {
+    "created": 1769035530379,
+    "completed": 1769035575460
+  },
+  "parentID": "msg_be2bc0079001TobdZu1FxMhV0f",
+  "modelID": "gemini-3-pro-preview",
+  "providerID": "github-copilot",
+  "mode": "plan",
+  "agent": "plan",
+  "path": {
+    "cwd": "/home/nixos",
+    "root": "/"
+  },
+  "cost": 0,
+  "tokens": {
+    "input": 10905,
+    "output": 44,
+    "reasoning": 0,
+    "cache": {
+      "read": 0,
+      "write": 0
+    }
+  },
+  "finish": "tool-calls"
+}

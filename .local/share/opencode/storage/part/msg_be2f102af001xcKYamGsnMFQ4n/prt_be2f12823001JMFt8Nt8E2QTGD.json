@@ -1,0 +1,27 @@
+{
+  "id": "prt_be2f12823001JMFt8Nt8E2QTGD",
+  "sessionID": "ses_41d0efd64ffe27hq5CQ87cu7or",
+  "messageID": "msg_be2f102af001xcKYamGsnMFQ4n",
+  "type": "tool",
+  "callID": "call_MHw5WWZVcU5JaXpVVXYwcE9leTI",
+  "tool": "bash",
+  "state": {
+    "status": "completed",
+    "input": {
+      "command": "git config --global user.name \"Teddy Tennant\" && git config --global user.email \"teddytennant@icloud.com\" && git config --global credential.username \"teddytennant\"",
+      "description": "Configure global Git credentials"
+    },
+    "output": "",
+    "title": "Configure global Git credentials",
+    "metadata": {
+      "output": "",
+      "exit": 0,
+      "description": "Configure global Git credentials",
+      "truncated": false
+    },
+    "time": {
+      "start": 1769039013931,
+      "end": 1769039013954
+    }
+  }
+}

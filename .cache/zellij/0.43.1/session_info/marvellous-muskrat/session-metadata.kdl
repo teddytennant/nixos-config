@@ -1,0 +1,122 @@
+name "marvellous-muskrat"
+tabs {
+    tab {
+        position 0
+        name "Tab #1"
+        active false
+        panes_to_hide 0
+        is_fullscreen_active false
+        is_sync_panes_active false
+        are_floating_panes_visible true
+        active_swap_layout_name "BASE"
+        viewport_rows 53
+        viewport_columns 234
+        display_area_columns 234
+        display_area_rows 55
+        is_swap_layout_dirty true
+        selectable_tiled_panes_count 1
+        selectable_floating_panes_count 1
+    }
+}
+panes {
+    pane {
+        id 0
+        is_plugin false
+        is_focused true
+        is_fullscreen false
+        is_floating false
+        is_suppressed false
+        title "nixos@nixos: ~"
+        exited false
+        is_held false
+        pane_x 0
+        pane_content_x 1
+        pane_y 1
+        pane_content_y 2
+        pane_rows 53
+        pane_content_rows 51
+        pane_columns 234
+        pane_content_columns 232
+        cursor_coordinates_in_pane 18 2
+        is_selectable true
+        tab_position 0
+    }
+    pane {
+        id 0
+        is_plugin true
+        is_focused false
+        is_fullscreen false
+        is_floating false
+        is_suppressed false
+        title "tab-bar"
+        exited false
+        is_held false
+        pane_x 0
+        pane_content_x 0
+        pane_y 0
+        pane_content_y 0
+        pane_rows 1
+        pane_content_rows 1
+        pane_columns 234
+        pane_content_columns 234
+        plugin_url "tab-bar"
+        is_selectable false
+        tab_position 0
+    }
+    pane {
+        id 1
+        is_plugin true
+        is_focused false
+        is_fullscreen false
+        is_floating false
+        is_suppressed false
+        title "status-bar"
+        exited false
+        is_held false
+        pane_x 0
+        pane_content_x 0
+        pane_y 54
+        pane_content_y 54
+        pane_rows 1
+        pane_content_rows 1
+        pane_columns 234
+        pane_content_columns 234
+        plugin_url "status-bar"
+        is_selectable false
+        tab_position 0
+    }
+    pane {
+        id 2
+        is_plugin true
+        is_focused true
+        is_fullscreen false
+        is_floating true
+        is_suppressed false
+        title "Release Notes 0.43.1"
+        exited false
+        is_held false
+        pane_x 72
+        pane_content_x 73
+        pane_y 17
+        pane_content_y 18
+        pane_rows 20
+        pane_content_rows 18
+        pane_columns 90
+        pane_content_columns 88
+        plugin_url "about"
+        is_selectable true
+        tab_position 0
+    }
+}
+connected_clients 0
+web_clients_allowed false
+web_client_count 0
+available_layouts {
+    default source="built-in"
+    classic source="built-in"
+    compact source="built-in"
+    disable-status-bar source="built-in"
+    strider source="built-in"
+}
+tab_history {
+}

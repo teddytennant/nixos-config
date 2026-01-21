@@ -1,0 +1,17 @@
+{
+  "id": "prt_be2f43fb8001R8bjeisj39NRCR",
+  "sessionID": "ses_41d0efd64ffe27hq5CQ87cu7or",
+  "messageID": "msg_be2f429bd001KO1CV64jPCY1pm",
+  "type": "step-finish",
+  "reason": "tool-calls",
+  "cost": 0,
+  "tokens": {
+    "input": 2554,
+    "output": 20,
+    "reasoning": 0,
+    "cache": {
+      "read": 11144,
+      "write": 0
+    }
+  }
+}

@@ -11,6 +11,9 @@
       ./nvim.nix
     ];
 
+  # Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
+
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -66,7 +69,11 @@
     # packages = with pkgs; [
     #   tree
     # ];
-    };
+    shell = pkgs.fish; # Set Fish as the default shell for the user
+  };
+
+  # Enable Fish shell
+  programs.fish.enable = true;
 
   # programs.firefox.enable = true;
 
@@ -77,7 +84,9 @@
     wget
     git
     gh
-    zellij
+    claude-code
+    zoxide
+    superfile
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

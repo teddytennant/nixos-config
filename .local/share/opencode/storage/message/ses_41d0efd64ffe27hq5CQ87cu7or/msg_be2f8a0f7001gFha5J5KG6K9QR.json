@@ -1,0 +1,17 @@
+{
+  "id": "msg_be2f8a0f7001gFha5J5KG6K9QR",
+  "sessionID": "ses_41d0efd64ffe27hq5CQ87cu7or",
+  "role": "user",
+  "time": {
+    "created": 1769039503615
+  },
+  "summary": {
+    "title": "zellij command not found on NixOS",
+    "diffs": []
+  },
+  "agent": "build",
+  "model": {
+    "providerID": "github-copilot",
+    "modelID": "gemini-3-pro-preview"
+  }
+}

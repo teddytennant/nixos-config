@@ -1,0 +1,17 @@
+{
+  "id": "msg_be2fce987001xNZT2XS0RFUMP5",
+  "sessionID": "ses_41d2eab5bffe7teP16TTgNK3Dn",
+  "role": "user",
+  "time": {
+    "created": 1769039784333
+  },
+  "summary": {
+    "title": "Correction: config not conf",
+    "diffs": []
+  },
+  "agent": "build",
+  "model": {
+    "providerID": "github-copilot",
+    "modelID": "gemini-3-pro-preview"
+  }
+}

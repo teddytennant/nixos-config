@@ -1,0 +1,14 @@
+[INFO  Wed 21 Jan 2026 11:52:18 PM UTC] ...zy/mason.nvim/lua/mason-core/installer/InstallRunner.lua:40: Executing installer for Package(name=stylua) {
+  debug = false,
+  force = false,
+  strict = false
+}
+[INFO  Wed 21 Jan 2026 11:52:18 PM UTC] ...zy/mason.nvim/lua/mason-core/installer/InstallRunner.lua:40: Executing installer for Package(name=shfmt) {
+  debug = false,
+  force = false,
+  strict = false
+}
+[INFO  Wed 21 Jan 2026 11:52:20 PM UTC] ...zy/mason.nvim/lua/mason-core/installer/InstallRunner.lua:86: Installation succeeded for Package(name=shfmt)
+[ERROR Wed 21 Jan 2026 11:52:21 PM UTC] ...al/share/nvim/lazy/mason.nvim/lua/mason-core/process.lua:226: Failed to spawn process. cmd="unzip", err="ENOENT: no such file or directory"
+[ERROR Wed 21 Jan 2026 11:52:21 PM UTC] ...zy/mason.nvim/lua/mason-core/installer/InstallRunner.lua:93: Installation failed for Package(name=stylua) error=spawn: unzip failed with exit code - and signal -. Could not find executable "unzip" in PATH.
+

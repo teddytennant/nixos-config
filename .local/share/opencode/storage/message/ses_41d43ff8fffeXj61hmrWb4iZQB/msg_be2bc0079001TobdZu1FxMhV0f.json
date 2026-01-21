@@ -1,0 +1,17 @@
+{
+  "id": "msg_be2bc0079001TobdZu1FxMhV0f",
+  "sessionID": "ses_41d43ff8fffeXj61hmrWb4iZQB",
+  "role": "user",
+  "time": {
+    "created": 1769035530371
+  },
+  "summary": {
+    "title": "Enable NixOS SSH access from MacBook",
+    "diffs": []
+  },
+  "agent": "plan",
+  "model": {
+    "providerID": "github-copilot",
+    "modelID": "gemini-3-pro-preview"
+  }
+}

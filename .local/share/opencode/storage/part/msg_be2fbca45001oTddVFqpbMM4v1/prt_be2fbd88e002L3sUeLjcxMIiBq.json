@@ -1,0 +1,11 @@
+{
+  "id": "prt_be2fbd88e002L3sUeLjcxMIiBq",
+  "sessionID": "ses_41d2eab5bffe7teP16TTgNK3Dn",
+  "messageID": "msg_be2fbca45001oTddVFqpbMM4v1",
+  "type": "text",
+  "text": "I have enabled the Fish shell for the user `nixos` and set it as the default shell. Fish shell comes with built-in powerful autosuggestions based on command history, which fulfills your request.\n\nYou can now start using Fish by running:\n```bash\nfish\n```\nTo verify that autosuggestions are working, try typing a command you've used before (e.g., `nixos-rebuild`), and you should see a grayed-out suggestion that you can accept with the Right Arrow key or `Ctrl+F`.\n\nLog out and back in for Fish to become your default shell automatically.",
+  "time": {
+    "start": 1769039715312,
+    "end": 1769039715312
+  }
+}

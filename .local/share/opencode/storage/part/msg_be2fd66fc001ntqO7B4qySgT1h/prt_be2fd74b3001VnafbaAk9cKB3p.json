@@ -1,0 +1,27 @@
+{
+  "id": "prt_be2fd74b3001VnafbaAk9cKB3p",
+  "sessionID": "ses_41d2eab5bffe7teP16TTgNK3Dn",
+  "messageID": "msg_be2fd66fc001ntqO7B4qySgT1h",
+  "type": "tool",
+  "callID": "call_MHxZWVAwcE01ZnpjSDd0ZVF3VlY",
+  "tool": "bash",
+  "state": {
+    "status": "completed",
+    "input": {
+      "command": "cd /home/nixos && git pull origin main",
+      "description": "Pull existing config if any"
+    },
+    "output": "From https://github.com/teddytennant/nixos-config\n * branch            main       -> FETCH_HEAD\n * [new branch]      main       -> origin/main\nerror: The following untracked working tree files would be overwritten by merge:\n\tconfiguration.nix\n\thardware-configuration.nix\n\tnvim.nix\nPlease move or remove them before you merge.\nAborting\n",
+    "title": "Pull existing config if any",
+    "metadata": {
+      "output": "From https://github.com/teddytennant/nixos-config\n * branch            main       -> FETCH_HEAD\n * [new branch]      main       -> origin/main\nerror: The following untracked working tree files would be overwritten by merge:\n\tconfiguration.nix\n\thardware-configuration.nix\n\tnvim.nix\nPlease move or remove them before you merge.\nAborting\n",
+      "exit": 1,
+      "description": "Pull existing config if any",
+      "truncated": false
+    },
+    "time": {
+      "start": 1769039819956,
+      "end": 1769039820460
+    }
+  }
+}

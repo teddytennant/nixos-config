@@ -1,0 +1,27 @@
+{
+  "id": "prt_be2f429a1001TpFZRK5cjcqPX1",
+  "sessionID": "ses_41d0efd64ffe27hq5CQ87cu7or",
+  "messageID": "msg_be2f406f3001iPW808WMVmLeFL",
+  "type": "tool",
+  "callID": "call_MHxTQzhacjdjMW5CT1ZYS3d2QzI",
+  "tool": "bash",
+  "state": {
+    "status": "completed",
+    "input": {
+      "command": "sudo -n true",
+      "description": "Check for passwordless sudo access"
+    },
+    "output": "sudo: a password is required\n",
+    "title": "Check for passwordless sudo access",
+    "metadata": {
+      "output": "sudo: a password is required\n",
+      "exit": 1,
+      "description": "Check for passwordless sudo access",
+      "truncated": false
+    },
+    "time": {
+      "start": 1769039210924,
+      "end": 1769039210935
+    }
+  }
+}

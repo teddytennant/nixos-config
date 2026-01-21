@@ -1,0 +1,43 @@
+{
+  "id": "prt_be2bd29b90011cENpVTdbWT8dK",
+  "sessionID": "ses_41d43ff8fffeXj61hmrWb4iZQB",
+  "messageID": "msg_be2bcf45a0010J9nOtzMGXa4f4",
+  "type": "tool",
+  "callID": "call_MHxJWjhnRVlhelRJSkRmdGFnZkg",
+  "tool": "question",
+  "state": {
+    "status": "completed",
+    "input": {
+      "questions": [
+        {
+          "header": "Plan",
+          "options": [
+            {
+              "description": "Proceed with the plan as described",
+              "label": "Yes, proceed"
+            },
+            {
+              "description": "Review or modify the plan first",
+              "label": "No, make changes"
+            }
+          ],
+          "question": "Shall I proceed with modifying your configuration?"
+        }
+      ]
+    },
+    "output": "User has answered your questions: \"Shall I proceed with modifying your configuration?\"=\"yes, but after I ssh how will authentication work?\". You can now continue with the user's answers in mind.",
+    "title": "Asked 1 question",
+    "metadata": {
+      "answers": [
+        [
+          "yes, but after I ssh how will authentication work?"
+        ]
+      ],
+      "truncated": false
+    },
+    "time": {
+      "start": 1769035606462,
+      "end": 1769035655808
+    }
+  }
+}

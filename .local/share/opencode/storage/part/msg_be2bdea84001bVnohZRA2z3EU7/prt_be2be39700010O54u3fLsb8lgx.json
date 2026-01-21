@@ -1,0 +1,21 @@
+{
+  "id": "prt_be2be39700010O54u3fLsb8lgx",
+  "sessionID": "ses_41d43ff8fffeXj61hmrWb4iZQB",
+  "messageID": "msg_be2bdea84001bVnohZRA2z3EU7",
+  "type": "tool",
+  "callID": "call_MHw3TmZLVVpwV0htNnJ6YzhPNmQ",
+  "tool": "edit",
+  "state": {
+    "status": "error",
+    "input": {
+      "filePath": "/etc/nixos/configuration.nix",
+      "newString": "  # Enable the OpenSSH daemon.\n  services.openssh.enable = true;\n\n  # Enable Tailscale\n  services.tailscale.enable = true;\n  # Trust the tailscale interface\n  networking.firewall.trustedInterfaces = [ \"tailscale0\" ];",
+      "oldString": "  # Enable the OpenSSH daemon.\n  # services.openssh.enable = true;"
+    },
+    "error": "Error: The user has specified a rule which prevents you from using this specific tool call. Here are some of the relevant rules [{\"permission\":\"*\",\"pattern\":\"*\",\"action\":\"allow\"},{\"permission\":\"edit\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"edit\",\"pattern\":\".opencode/plan/*.md\",\"action\":\"allow\"}]",
+    "time": {
+      "start": 1769035676021,
+      "end": 1769035734958
+    }
+  }
+}

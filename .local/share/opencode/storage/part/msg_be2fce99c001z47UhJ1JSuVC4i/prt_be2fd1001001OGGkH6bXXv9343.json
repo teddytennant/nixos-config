@@ -1,0 +1,27 @@
+{
+  "id": "prt_be2fd1001001OGGkH6bXXv9343",
+  "sessionID": "ses_41d2eab5bffe7teP16TTgNK3Dn",
+  "messageID": "msg_be2fce99c001z47UhJ1JSuVC4i",
+  "type": "tool",
+  "callID": "call_MHxJU2xxWU5YT1VmVGE0STBrUVU",
+  "tool": "bash",
+  "state": {
+    "status": "completed",
+    "input": {
+      "command": "nix-env -qaP '.*zoxide.*' '.*superfile.*'",
+      "description": "Search for zoxide and superfile packages"
+    },
+    "output": "evaluation warning: darwin.iproute2mac has been renamed to iproute2mac\nevaluation warning: 'dockerfile-language-server-nodejs' has been renamed to 'dockerfile-language-server'\nevaluation warning: beets-stable was aliased to beets, since upstream releases are frequent nowadays\nevaluation warning: beets-unstable was aliased to beets, since upstream releases are frequent nowadays\nevaluation warning: 'f3d' now build with egl support by default, so `f3d_egl` is deprecated, consider using 'f3d' instead.\nevaluation warning: beets-stable was aliased to beets, since upstream releases are frequent nowadays\nevaluation warning: beets-unstable was aliased to beets, since upstream releases are frequent nowadays\nevaluation warning: 'f3d' now build with egl support by default, so `f3d_egl` is deprecated, consider using 'f3d' instead.\nevaluation warning: 'hsa-amd-aqlprofile-bin' has been replaced by 'aqlprofile'.\nevaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'\nevaluation warning: 'ethersync' has been renamed to 'teamtype'\nevaluation warning: Please replace 'pure-lua' with 'moonlight-nvim' as this name was an error\nevaluation warning: windows.mingw_w64_pthreads is deprecated, windows.pthreads should be preferred\nnixos.superfile                    superfile-1.3.3\nnixos.vimPlugins.telescope-zoxide  vimplugin-telescope-zoxide-2024-08-28\nnixos.vimPlugins.zoxide-vim        vimplugin-zoxide.vim-2025-08-25\nnixos.zoxide                       zoxide-0.9.8\n",
+    "title": "Search for zoxide and superfile packages",
+    "metadata": {
+      "output": "evaluation warning: darwin.iproute2mac has been renamed to iproute2mac\nevaluation warning: 'dockerfile-language-server-nodejs' has been renamed to 'dockerfile-language-server'\nevaluation warning: beets-stable was aliased to beets, since upstream releases are frequent nowadays\nevaluation warning: beets-unstable was aliased to beets, since upstream releases are frequent nowadays\nevaluation warning: 'f3d' now build with egl support by default, so `f3d_egl` is deprecated, consider using 'f3d' instead.\nevaluation warning: beets-stable was aliased to beets, since upstream releases are frequent nowadays\nevaluation warning: beets-unstable was aliased to beets, since upstream releases are frequent nowadays\nevaluation warning: 'f3d' now build with egl support by default, so `f3d_egl` is deprecated, consider using 'f3d' instead.\nevaluation warning: 'hsa-amd-aqlprofile-bin' has been replaced by 'aqlprofile'.\nevaluation warning: 'system' has been renamed to/replaced by 'stdenv.hostPlatform.system'\nevaluation warning: 'ethersync' has been renamed to 'teamtype'\nevaluation warning: Please replace 'pure-lua' with 'moonlight-nvim' as this name was an error\nevaluation warning: windows.mingw_w64_pthreads is deprecated, windows.pthreads should be preferred\nnixos.superfile                    superfile-1.3.3\nnixos.vimPlugins.telescope-zoxide  vimplugin-telescope-zoxide-2024-08-28\nnixos.vimPlugins.zoxide-vim        vimplugin-zoxide.vim-2025-08-25\nnixos.zoxide                       zoxide-0.9.8\n",
+      "exit": 0,
+      "description": "Search for zoxide and superfile packages",
+      "truncated": false
+    },
+    "time": {
+      "start": 1769039794179,
+      "end": 1769039809414
+    }
+  }
+}

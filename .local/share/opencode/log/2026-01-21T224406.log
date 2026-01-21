@@ -1,0 +1,1051 @@
+INFO  2026-01-21T22:44:06 +45ms service=server method=GET path=/event request
+INFO  2026-01-21T22:44:06 +1ms service=server status=started method=GET path=/event request
+INFO  2026-01-21T22:44:06 +0ms service=default directory=/home/nixos creating instance
+INFO  2026-01-21T22:44:06 +0ms service=project directory=/home/nixos fromDirectory
+INFO  2026-01-21T22:44:06 +11ms service=storage index=0 running migration
+ERROR 2026-01-21T22:44:06 +1ms service=storage index=0 failed to run migration
+INFO  2026-01-21T22:44:06 +0ms service=storage index=1 running migration
+INFO  2026-01-21T22:44:06 +1ms service=default directory=/home/nixos bootstrapping
+INFO  2026-01-21T22:44:06 +2ms service=config path=/home/nixos/.config/opencode/config.json loading
+INFO  2026-01-21T22:44:06 +0ms service=config path=/home/nixos/.config/opencode/opencode.json loading
+INFO  2026-01-21T22:44:06 +0ms service=config path=/home/nixos/.config/opencode/opencode.jsonc loading
+INFO  2026-01-21T22:44:06 +1ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","add","@opencode-ai/plugin@1.1.14","--exact"] cwd=/home/nixos/.config/opencode running
+INFO  2026-01-21T22:44:07 +805ms service=server method=GET path=/session request
+INFO  2026-01-21T22:44:07 +1ms service=server status=started method=GET path=/session request
+INFO  2026-01-21T22:44:07 +0ms service=server method=GET path=/config/providers request
+INFO  2026-01-21T22:44:07 +0ms service=server status=started method=GET path=/config/providers request
+INFO  2026-01-21T22:44:07 +0ms service=server method=GET path=/provider request
+INFO  2026-01-21T22:44:07 +0ms service=server status=started method=GET path=/provider request
+INFO  2026-01-21T22:44:07 +0ms service=server method=GET path=/agent request
+INFO  2026-01-21T22:44:07 +0ms service=server status=started method=GET path=/agent request
+INFO  2026-01-21T22:44:07 +0ms service=server method=GET path=/config request
+INFO  2026-01-21T22:44:07 +0ms service=server status=started method=GET path=/config request
+INFO  2026-01-21T22:44:08 +743ms service=bun code=0 stdout=bun add v1.3.3 (274e01c7)
+
+installed @opencode-ai/plugin@1.1.14
+
+3 packages installed [1.54s]
+ stderr=Resolving dependencies
+Resolved, downloaded and extracted [12]
+Saved lockfile
+ done
+INFO  2026-01-21T22:44:08 +0ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","install"] cwd=/home/nixos/.config/opencode running
+INFO  2026-01-21T22:44:08 +8ms service=bun code=0 stdout=bun install v1.3.3 (274e01c7)
+
+Checked 3 installs across 4 packages (no changes) [0.00ms]
+ stderr= done
+INFO  2026-01-21T22:44:08 +4ms service=config path=/home/nixos/.opencode/opencode.jsonc loading
+INFO  2026-01-21T22:44:08 +1ms service=config path=/home/nixos/.opencode/opencode.json loading
+INFO  2026-01-21T22:44:08 +0ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","add","@opencode-ai/plugin@1.1.14","--exact"] cwd=/home/nixos/.opencode running
+INFO  2026-01-21T22:44:08 +22ms service=bun code=0 stdout=bun add v1.3.3 (274e01c7)
+
+installed @opencode-ai/plugin@1.1.14
+
+3 packages installed [18.00ms]
+ stderr=Saved lockfile
+ done
+INFO  2026-01-21T22:44:08 +1ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","install"] cwd=/home/nixos/.opencode running
+INFO  2026-01-21T22:44:08 +3ms service=bun code=0 stdout=bun install v1.3.3 (274e01c7)
+
+Checked 3 installs across 4 packages (no changes) [1.00ms]
+ stderr= done
+INFO  2026-01-21T22:44:08 +6ms service=plugin name=CodexAuthPlugin loading internal plugin
+INFO  2026-01-21T22:44:08 +0ms service=plugin path=opencode-copilot-auth@0.0.12 loading plugin
+INFO  2026-01-21T22:44:08 +1ms service=bun pkg=opencode-copilot-auth version=0.0.12 installing package using Bun's default registry resolution
+INFO  2026-01-21T22:44:08 +0ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","add","--force","--exact","--cwd","/home/nixos/.cache/opencode","opencode-copilot-auth@0.0.12"] cwd=/home/nixos/.cache/opencode running
+INFO  2026-01-21T22:44:08 +329ms service=bun code=0 stdout=bun add v1.3.3 (274e01c7)
+
+installed opencode-copilot-auth@0.0.12
+
+1 package installed [324.00ms]
+ stderr=Resolving dependencies
+Resolved, downloaded and extracted [4]
+Saved lockfile
+ done
+INFO  2026-01-21T22:44:08 +5ms service=plugin path=opencode-anthropic-auth@0.0.8 loading plugin
+INFO  2026-01-21T22:44:08 +0ms service=bun pkg=opencode-anthropic-auth version=0.0.8 installing package using Bun's default registry resolution
+INFO  2026-01-21T22:44:08 +0ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","add","--force","--exact","--cwd","/home/nixos/.cache/opencode","opencode-anthropic-auth@0.0.8"] cwd=/home/nixos/.cache/opencode running
+INFO  2026-01-21T22:44:09 +1242ms service=bun code=0 stdout=bun add v1.3.3 (274e01c7)
+
++ opencode-copilot-auth@0.0.12
+
+installed opencode-anthropic-auth@0.0.8
+
+14 packages installed [1237.00ms]
+ stderr=Resolving dependencies
+Resolved, downloaded and extracted [50]
+Saved lockfile
+ done
+INFO  2026-01-21T22:44:09 +15ms service=bus type=* subscribing
+INFO  2026-01-21T22:44:09 +0ms service=bus type=session.updated subscribing
+INFO  2026-01-21T22:44:09 +0ms service=bus type=message.updated subscribing
+INFO  2026-01-21T22:44:09 +0ms service=bus type=message.part.updated subscribing
+INFO  2026-01-21T22:44:09 +0ms service=bus type=session.updated subscribing
+INFO  2026-01-21T22:44:09 +0ms service=bus type=message.updated subscribing
+INFO  2026-01-21T22:44:09 +0ms service=bus type=message.part.updated subscribing
+INFO  2026-01-21T22:44:09 +0ms service=bus type=session.diff subscribing
+INFO  2026-01-21T22:44:09 +0ms service=format init
+INFO  2026-01-21T22:44:09 +0ms service=bus type=file.edited subscribing
+INFO  2026-01-21T22:44:09 +0ms service=lsp serverIds=deno, typescript, vue, eslint, oxlint, biome, gopls, ruby-lsp, pyright, elixir-ls, zls, csharp, fsharp, sourcekit-lsp, rust, clangd, svelte, astro, jdtls, kotlin-ls, yaml-ls, lua-ls, php intelephense, prisma, dart, ocaml-lsp, bash, terraform, texlab, dockerfile, gleam, clojure-lsp, nixd, tinymist, haskell-language-server enabled LSP servers
+INFO  2026-01-21T22:44:09 +1ms service=bus type=command.executed subscribing
+INFO  2026-01-21T22:44:09 +1ms service=server event connected
+INFO  2026-01-21T22:44:09 +1ms service=bus type=* subscribing
+INFO  2026-01-21T22:44:09 +1ms service=server status=started providers
+INFO  2026-01-21T22:44:09 +2ms service=provider status=started state
+INFO  2026-01-21T22:44:09 +2ms service=models.dev file={} refreshing
+INFO  2026-01-21T22:44:09 +0ms service=models.dev file={} refreshing
+INFO  2026-01-21T22:44:09 +1ms service=server status=completed duration=3212 method=GET path=/event request
+INFO  2026-01-21T22:44:09 +0ms service=server status=completed duration=2389 method=GET path=/config request
+INFO  2026-01-21T22:44:09 +1ms service=server status=completed duration=2390 method=GET path=/agent request
+INFO  2026-01-21T22:44:09 +7ms service=provider init
+INFO  2026-01-21T22:44:09 +2ms service=server status=completed duration=2399 method=GET path=/session request
+INFO  2026-01-21T22:44:09 +2ms service=provider providerID=opencode found
+INFO  2026-01-21T22:44:09 +0ms service=provider status=completed duration=15 state
+INFO  2026-01-21T22:44:09 +8ms service=server status=completed duration=25 providers
+INFO  2026-01-21T22:44:09 +0ms service=server status=completed duration=2409 method=GET path=/provider request
+INFO  2026-01-21T22:44:09 +0ms service=server status=completed duration=2409 method=GET path=/config/providers request
+INFO  2026-01-21T22:44:09 +21ms service=server method=GET path=/command request
+INFO  2026-01-21T22:44:09 +0ms service=server status=started method=GET path=/command request
+INFO  2026-01-21T22:44:09 +1ms service=server status=completed duration=1 method=GET path=/command request
+INFO  2026-01-21T22:44:09 +0ms service=server method=GET path=/lsp request
+INFO  2026-01-21T22:44:09 +0ms service=server status=started method=GET path=/lsp request
+INFO  2026-01-21T22:44:09 +0ms service=server status=completed duration=0 method=GET path=/lsp request
+INFO  2026-01-21T22:44:09 +0ms service=server method=GET path=/mcp request
+INFO  2026-01-21T22:44:09 +0ms service=server status=started method=GET path=/mcp request
+INFO  2026-01-21T22:44:09 +0ms service=server status=completed duration=0 method=GET path=/mcp request
+INFO  2026-01-21T22:44:09 +0ms service=server method=GET path=/experimental/resource request
+INFO  2026-01-21T22:44:09 +0ms service=server status=started method=GET path=/experimental/resource request
+INFO  2026-01-21T22:44:09 +1ms service=server status=completed duration=1 method=GET path=/experimental/resource request
+INFO  2026-01-21T22:44:09 +0ms service=server method=GET path=/formatter request
+INFO  2026-01-21T22:44:09 +0ms service=server status=started method=GET path=/formatter request
+INFO  2026-01-21T22:44:09 +1ms service=server method=GET path=/session/status request
+INFO  2026-01-21T22:44:09 +0ms service=server status=started method=GET path=/session/status request
+INFO  2026-01-21T22:44:09 +0ms service=server status=completed duration=0 method=GET path=/session/status request
+INFO  2026-01-21T22:44:09 +0ms service=server method=GET path=/provider/auth request
+INFO  2026-01-21T22:44:09 +0ms service=server status=started method=GET path=/provider/auth request
+INFO  2026-01-21T22:44:09 +1ms service=server status=completed duration=1 method=GET path=/provider/auth request
+INFO  2026-01-21T22:44:09 +0ms service=server method=GET path=/vcs request
+INFO  2026-01-21T22:44:09 +0ms service=server status=started method=GET path=/vcs request
+INFO  2026-01-21T22:44:09 +0ms service=server status=completed duration=0 method=GET path=/vcs request
+INFO  2026-01-21T22:44:09 +0ms service=server method=GET path=/path request
+INFO  2026-01-21T22:44:09 +0ms service=server status=started method=GET path=/path request
+INFO  2026-01-21T22:44:09 +0ms service=server status=completed duration=0 method=GET path=/path request
+INFO  2026-01-21T22:44:09 +1ms service=server status=completed duration=3 method=GET path=/formatter request
+INFO  2026-01-21T22:44:15 +5348ms service=server method=POST path=/provider/github-copilot/oauth/authorize request
+INFO  2026-01-21T22:44:15 +0ms service=server status=started method=POST path=/provider/github-copilot/oauth/authorize request
+INFO  2026-01-21T22:44:15 +222ms service=server status=completed duration=222 method=POST path=/provider/github-copilot/oauth/authorize request
+INFO  2026-01-21T22:44:15 +9ms service=server method=POST path=/provider/github-copilot/oauth/callback request
+INFO  2026-01-21T22:44:15 +0ms service=server status=started method=POST path=/provider/github-copilot/oauth/callback request
+INFO  2026-01-21T22:44:56 +40716ms service=server status=completed duration=40716 method=POST path=/provider/github-copilot/oauth/callback request
+INFO  2026-01-21T22:44:56 +3ms service=server method=POST path=/instance/dispose request
+INFO  2026-01-21T22:44:56 +1ms service=server status=started method=POST path=/instance/dispose request
+INFO  2026-01-21T22:44:56 +0ms service=default directory=/home/nixos disposing instance
+INFO  2026-01-21T22:44:56 +0ms service=state key=/home/nixos waiting for state disposal to complete
+INFO  2026-01-21T22:44:56 +1ms service=state key=/home/nixos state disposal completed
+INFO  2026-01-21T22:44:56 +1ms service=server status=completed duration=3 method=POST path=/instance/dispose request
+INFO  2026-01-21T22:44:56 +1ms service=server method=GET path=/session request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/session request
+INFO  2026-01-21T22:44:56 +0ms service=default directory=/home/nixos creating instance
+INFO  2026-01-21T22:44:56 +0ms service=project directory=/home/nixos fromDirectory
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/config/providers request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/config/providers request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/provider request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/provider request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/agent request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/agent request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/config request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/config request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/session request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/session request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/config/providers request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/config/providers request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/provider request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/provider request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/agent request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/agent request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/config request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/config request
+INFO  2026-01-21T22:44:56 +0ms service=default directory=/home/nixos bootstrapping
+INFO  2026-01-21T22:44:56 +1ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","add","@opencode-ai/plugin@1.1.14","--exact"] cwd=/home/nixos/.config/opencode running
+INFO  2026-01-21T22:44:56 +0ms service=config path=/home/nixos/.opencode/opencode.jsonc loading
+INFO  2026-01-21T22:44:56 +0ms service=config path=/home/nixos/.opencode/opencode.json loading
+INFO  2026-01-21T22:44:56 +0ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","add","@opencode-ai/plugin@1.1.14","--exact"] cwd=/home/nixos/.opencode running
+INFO  2026-01-21T22:44:56 +1ms service=plugin name=CodexAuthPlugin loading internal plugin
+INFO  2026-01-21T22:44:56 +0ms service=plugin path=opencode-copilot-auth@0.0.12 loading plugin
+INFO  2026-01-21T22:44:56 +0ms service=plugin path=opencode-anthropic-auth@0.0.8 loading plugin
+INFO  2026-01-21T22:44:56 +0ms service=bus type=* subscribing
+INFO  2026-01-21T22:44:56 +0ms service=bus type=session.updated subscribing
+INFO  2026-01-21T22:44:56 +0ms service=bus type=message.updated subscribing
+INFO  2026-01-21T22:44:56 +0ms service=bus type=message.part.updated subscribing
+INFO  2026-01-21T22:44:56 +0ms service=bus type=session.updated subscribing
+INFO  2026-01-21T22:44:56 +0ms service=bus type=message.updated subscribing
+INFO  2026-01-21T22:44:56 +0ms service=bus type=message.part.updated subscribing
+INFO  2026-01-21T22:44:56 +0ms service=bus type=session.diff subscribing
+INFO  2026-01-21T22:44:56 +0ms service=format init
+INFO  2026-01-21T22:44:56 +0ms service=bus type=file.edited subscribing
+INFO  2026-01-21T22:44:56 +0ms service=lsp serverIds=deno, typescript, vue, eslint, oxlint, biome, gopls, ruby-lsp, pyright, elixir-ls, zls, csharp, fsharp, sourcekit-lsp, rust, clangd, svelte, astro, jdtls, kotlin-ls, yaml-ls, lua-ls, php intelephense, prisma, dart, ocaml-lsp, bash, terraform, texlab, dockerfile, gleam, clojure-lsp, nixd, tinymist, haskell-language-server enabled LSP servers
+INFO  2026-01-21T22:44:56 +0ms service=bus type=command.executed subscribing
+INFO  2026-01-21T22:44:56 +0ms service=server status=started providers
+INFO  2026-01-21T22:44:56 +0ms service=provider status=started state
+INFO  2026-01-21T22:44:56 +1ms service=server status=started providers
+INFO  2026-01-21T22:44:56 +0ms service=models.dev file={} refreshing
+INFO  2026-01-21T22:44:56 +0ms service=models.dev file={} refreshing
+INFO  2026-01-21T22:44:56 +0ms service=models.dev file={} refreshing
+INFO  2026-01-21T22:44:56 +1ms service=server status=completed duration=4 method=GET path=/config request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=4 method=GET path=/config request
+INFO  2026-01-21T22:44:56 +1ms service=server status=completed duration=5 method=GET path=/agent request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=5 method=GET path=/agent request
+INFO  2026-01-21T22:44:56 +6ms service=server status=completed duration=11 method=GET path=/session request
+INFO  2026-01-21T22:44:56 +9ms service=provider init
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=20 method=GET path=/session request
+INFO  2026-01-21T22:44:56 +3ms service=bun code=0 stdout=bun add v1.3.3 (274e01c7)
+
+installed @opencode-ai/plugin@1.1.14
+
+[1.00ms] done
+ stderr=Saved lockfile
+ done
+INFO  2026-01-21T22:44:56 +0ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","install"] cwd=/home/nixos/.config/opencode running
+INFO  2026-01-21T22:44:56 +1ms service=bun code=0 stdout=bun add v1.3.3 (274e01c7)
+
+installed @opencode-ai/plugin@1.1.14
+
+[2.00ms] done
+ stderr=Saved lockfile
+ done
+INFO  2026-01-21T22:44:56 +0ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","install"] cwd=/home/nixos/.opencode running
+INFO  2026-01-21T22:44:56 +5ms service=bun code=0 stdout=bun install v1.3.3 (274e01c7)
+
+Checked 3 installs across 4 packages (no changes) [1.00ms]
+ stderr= done
+INFO  2026-01-21T22:44:56 +0ms service=bun code=0 stdout=bun install v1.3.3 (274e01c7)
+
+Checked 3 installs across 4 packages (no changes) [1.00ms]
+ stderr= done
+INFO  2026-01-21T22:44:56 +1ms service=provider providerID=github-copilot found
+INFO  2026-01-21T22:44:56 +0ms service=provider providerID=opencode found
+INFO  2026-01-21T22:44:56 +0ms service=provider status=completed duration=28 state
+INFO  2026-01-21T22:44:56 +34ms service=server status=completed duration=62 providers
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=61 providers
+INFO  2026-01-21T22:44:56 +2ms service=server status=completed duration=66 method=GET path=/provider request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=66 method=GET path=/provider request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=66 method=GET path=/config/providers request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=66 method=GET path=/config/providers request
+INFO  2026-01-21T22:44:56 +64ms service=server method=GET path=/command request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/command request
+INFO  2026-01-21T22:44:56 +1ms service=server status=completed duration=1 method=GET path=/command request
+INFO  2026-01-21T22:44:56 +1ms service=server method=GET path=/lsp request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/lsp request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=0 method=GET path=/lsp request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/mcp request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/mcp request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=0 method=GET path=/mcp request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/experimental/resource request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/experimental/resource request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=0 method=GET path=/experimental/resource request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/formatter request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/formatter request
+INFO  2026-01-21T22:44:56 +1ms service=server method=GET path=/session/status request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/session/status request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=0 method=GET path=/session/status request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/provider/auth request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/provider/auth request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=0 method=GET path=/provider/auth request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/vcs request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/vcs request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=0 method=GET path=/vcs request
+INFO  2026-01-21T22:44:56 +1ms service=server method=GET path=/path request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/path request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=0 method=GET path=/path request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/command request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/command request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=0 method=GET path=/command request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/lsp request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/lsp request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=0 method=GET path=/lsp request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/mcp request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/mcp request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=0 method=GET path=/mcp request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/experimental/resource request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/experimental/resource request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=0 method=GET path=/experimental/resource request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/formatter request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/formatter request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/session/status request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/session/status request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=0 method=GET path=/session/status request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/provider/auth request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/provider/auth request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=0 method=GET path=/provider/auth request
+INFO  2026-01-21T22:44:56 +1ms service=server method=GET path=/vcs request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/vcs request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=0 method=GET path=/vcs request
+INFO  2026-01-21T22:44:56 +0ms service=server method=GET path=/path request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/path request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=0 method=GET path=/path request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=1 method=GET path=/formatter request
+INFO  2026-01-21T22:44:56 +0ms service=server status=completed duration=3 method=GET path=/formatter request
+INFO  2026-01-21T22:44:56 +123ms service=server method=GET path=/event request
+INFO  2026-01-21T22:44:56 +0ms service=server status=started method=GET path=/event request
+INFO  2026-01-21T22:44:56 +0ms service=server event connected
+INFO  2026-01-21T22:44:56 +2ms service=bus type=* subscribing
+INFO  2026-01-21T22:44:56 +1ms service=server status=completed duration=3 method=GET path=/event request
+INFO  2026-01-21T22:45:30 +33844ms service=server method=POST path=/session request
+INFO  2026-01-21T22:45:30 +0ms service=server status=started method=POST path=/session request
+INFO  2026-01-21T22:45:30 +5ms service=session id=ses_41d43ff8fffeXj61hmrWb4iZQB version=1.1.14 projectID=global directory=/home/nixos title=New session - 2026-01-21T22:45:30.353Z time={"created":1769035530353,"updated":1769035530353} created
+INFO  2026-01-21T22:45:30 +1ms service=bus type=session.created publishing
+INFO  2026-01-21T22:45:30 +1ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:45:30 +5ms service=server status=completed duration=12 method=POST path=/session request
+INFO  2026-01-21T22:45:30 +5ms service=server method=POST path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB/message request
+INFO  2026-01-21T22:45:30 +0ms service=server status=started method=POST path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB/message request
+INFO  2026-01-21T22:45:30 +5ms service=server status=completed duration=5 method=POST path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB/message request
+INFO  2026-01-21T22:45:30 +3ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:45:30 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:45:30 +1ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:45:30 +2ms service=bus type=session.status publishing
+INFO  2026-01-21T22:45:30 +0ms service=session.prompt step=0 sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB loop
+INFO  2026-01-21T22:45:30 +4ms service=llm providerID=github-copilot modelID=gpt-5-mini sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB small=true agent=title stream
+INFO  2026-01-21T22:45:30 +1ms service=provider status=started providerID=github-copilot getSDK
+INFO  2026-01-21T22:45:30 +0ms service=provider providerID=github-copilot pkg=@ai-sdk/github-copilot using bundled provider
+INFO  2026-01-21T22:45:30 +0ms service=provider status=completed duration=0 providerID=github-copilot getSDK
+INFO  2026-01-21T22:45:30 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:45:30 +0ms service=session.prompt status=started resolveTools
+INFO  2026-01-21T22:45:30 +8ms service=tool.registry status=started invalid
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=started question
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=started bash
+INFO  2026-01-21T22:45:30 +0ms service=bash-tool shell=/run/current-system/sw/bin/bash bash tool using shell
+INFO  2026-01-21T22:45:30 +1ms service=tool.registry status=started read
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=started glob
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=started grep
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=started edit
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=started write
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=started task
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=started webfetch
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=started todowrite
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=started todoread
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=started skill
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=completed duration=1 invalid
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=completed duration=1 question
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=completed duration=0 read
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=completed duration=0 glob
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=completed duration=0 grep
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=completed duration=0 edit
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=completed duration=0 write
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=completed duration=0 webfetch
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=completed duration=0 todowrite
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=completed duration=0 todoread
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=completed duration=1 bash
+INFO  2026-01-21T22:45:30 +0ms service=permission permission=task pattern=general ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".opencode/plan/*.md","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:45:30 +1ms service=permission permission=task pattern=explore ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".opencode/plan/*.md","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:45:30 +0ms service=tool.registry status=completed duration=1 task
+INFO  2026-01-21T22:45:30 +2ms service=tool.registry status=completed duration=3 skill
+INFO  2026-01-21T22:45:30 +3ms service=session.prompt status=completed duration=15 resolveTools
+INFO  2026-01-21T22:45:30 +2ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:45:30 +0ms service=llm providerID=github-copilot modelID=gpt-5-mini sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB small=true agent=title stream
+INFO  2026-01-21T22:45:30 +0ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:45:30 +1ms service=bus type=session.diff publishing
+INFO  2026-01-21T22:45:30 +2ms service=session.processor process
+INFO  2026-01-21T22:45:30 +0ms service=llm providerID=github-copilot modelID=gemini-3-pro-preview sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB small=false agent=plan stream
+INFO  2026-01-21T22:45:30 +0ms service=provider status=started providerID=github-copilot getSDK
+INFO  2026-01-21T22:45:30 +0ms service=provider status=completed duration=0 providerID=github-copilot getSDK
+INFO  2026-01-21T22:45:30 +1ms service=bus type=session.status publishing
+INFO  2026-01-21T22:45:30 +32ms service=server method=GET path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB request
+INFO  2026-01-21T22:45:30 +0ms service=server status=started method=GET path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB request
+INFO  2026-01-21T22:45:30 +0ms service=server url=http://opencode.internal/session/ses_41d43ff8fffeXj61hmrWb4iZQB SEARCH
+INFO  2026-01-21T22:45:30 +1ms service=server method=GET path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB/message request
+INFO  2026-01-21T22:45:30 +0ms service=server status=started method=GET path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB/message request
+INFO  2026-01-21T22:45:30 +0ms service=server method=GET path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB/todo request
+INFO  2026-01-21T22:45:30 +0ms service=server status=started method=GET path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB/todo request
+INFO  2026-01-21T22:45:30 +1ms service=server method=GET path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB/diff request
+INFO  2026-01-21T22:45:30 +0ms service=server status=started method=GET path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB/diff request
+INFO  2026-01-21T22:45:30 +0ms service=server status=completed duration=2 method=GET path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB request
+INFO  2026-01-21T22:45:30 +1ms service=server status=completed duration=2 method=GET path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB/todo request
+INFO  2026-01-21T22:45:30 +0ms service=server status=completed duration=1 method=GET path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB/diff request
+INFO  2026-01-21T22:45:30 +0ms service=server status=completed duration=2 method=GET path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB/message request
+INFO  2026-01-21T22:45:30 +282ms service=server method=PUT path=/auth/github-copilot request
+INFO  2026-01-21T22:45:30 +0ms service=server status=started method=PUT path=/auth/github-copilot request
+INFO  2026-01-21T22:45:30 +2ms service=server method=PUT path=/auth/github-copilot request
+INFO  2026-01-21T22:45:30 +0ms service=server status=started method=PUT path=/auth/github-copilot request
+INFO  2026-01-21T22:45:30 +1ms service=server status=completed duration=3 method=PUT path=/auth/github-copilot request
+INFO  2026-01-21T22:45:30 +0ms service=server status=completed duration=1 method=PUT path=/auth/github-copilot request
+INFO  2026-01-21T22:45:30 +17ms service=server method=PUT path=/auth/github-copilot request
+INFO  2026-01-21T22:45:30 +0ms service=server status=started method=PUT path=/auth/github-copilot request
+INFO  2026-01-21T22:45:30 +2ms service=server status=completed duration=2 method=PUT path=/auth/github-copilot request
+INFO  2026-01-21T22:45:37 +6320ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:45:37 +572ms service=session.summary title=Enable NixOS SSH access from MacBook title
+INFO  2026-01-21T22:45:37 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:45:44 +7163ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:15 +30628ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:15 +8ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:15 +14ms service=permission permission=bash pattern=ls /etc/nixos/configuration.nix ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","pattern":"*","action":"allow"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".opencode/plan/*.md","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:46:15 +0ms service=permission permission=bash pattern=ls /etc/nixos/configuration.nix action={"permission":"*","pattern":"*","action":"allow"} evaluated
+INFO  2026-01-21T22:46:15 +2ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:15 +2ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:15 +3ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:15 +2ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:15 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:46:15 +2ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:46:15 +1ms service=bus type=session.status publishing
+INFO  2026-01-21T22:46:15 +0ms service=session.prompt step=1 sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB loop
+INFO  2026-01-21T22:46:15 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:46:15 +1ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:46:15 +0ms service=bus type=session.diff publishing
+INFO  2026-01-21T22:46:15 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:46:15 +0ms service=session.prompt status=started resolveTools
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=started invalid
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=started question
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=started bash
+INFO  2026-01-21T22:46:15 +0ms service=bash-tool shell=/run/current-system/sw/bin/bash bash tool using shell
+INFO  2026-01-21T22:46:15 +1ms service=tool.registry status=started read
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=started glob
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=started grep
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=started edit
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=started write
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=started task
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=started webfetch
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=started todowrite
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=started todoread
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=started skill
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=completed duration=1 invalid
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=completed duration=1 question
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=completed duration=0 read
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=completed duration=0 glob
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=completed duration=0 grep
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=completed duration=0 edit
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=completed duration=0 write
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=completed duration=0 webfetch
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=completed duration=0 todowrite
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=completed duration=0 todoread
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=completed duration=1 bash
+INFO  2026-01-21T22:46:15 +0ms service=tool.registry status=completed duration=0 skill
+INFO  2026-01-21T22:46:15 +0ms service=permission permission=task pattern=general ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".opencode/plan/*.md","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:46:15 +0ms service=permission permission=task pattern=explore ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".opencode/plan/*.md","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:46:15 +1ms service=tool.registry status=completed duration=1 task
+INFO  2026-01-21T22:46:15 +4ms service=session.prompt status=completed duration=6 resolveTools
+INFO  2026-01-21T22:46:15 +1ms service=session.processor process
+INFO  2026-01-21T22:46:15 +0ms service=llm providerID=github-copilot modelID=gemini-3-pro-preview sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB small=false agent=plan stream
+INFO  2026-01-21T22:46:15 +4ms service=bus type=session.status publishing
+INFO  2026-01-21T22:46:19 +3856ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:21 +1917ms service=permission permission=external_directory pattern=/etc/nixos/* ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","pattern":"*","action":"allow"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".opencode/plan/*.md","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:46:21 +0ms service=permission permission=external_directory pattern=/etc/nixos/* action={"permission":"external_directory","pattern":"*","action":"ask"} evaluated
+INFO  2026-01-21T22:46:21 +1ms service=bus type=permission.asked publishing
+INFO  2026-01-21T22:46:21 +0ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:21 +2ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:32 +11524ms service=server method=POST path=/permission/per_be2bcc740001X4OwsLCGDnzU3Q/reply request
+INFO  2026-01-21T22:46:32 +0ms service=server status=started method=POST path=/permission/per_be2bcc740001X4OwsLCGDnzU3Q/reply request
+INFO  2026-01-21T22:46:32 +5ms service=bus type=permission.replied publishing
+INFO  2026-01-21T22:46:32 +0ms service=permission permission=read pattern=/etc/nixos/configuration.nix ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","pattern":"*","action":"allow"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".opencode/plan/*.md","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:46:32 +0ms service=permission permission=read pattern=/etc/nixos/configuration.nix action={"permission":"read","pattern":"*","action":"allow"} evaluated
+INFO  2026-01-21T22:46:32 +0ms service=server status=completed duration=5 method=POST path=/permission/per_be2bcc740001X4OwsLCGDnzU3Q/reply request
+INFO  2026-01-21T22:46:32 +2ms service=lsp file=/etc/nixos/configuration.nix touching file
+INFO  2026-01-21T22:46:32 +0ms service=file.time sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB file=/etc/nixos/configuration.nix read
+INFO  2026-01-21T22:46:32 +2ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:32 +2ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:32 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:46:32 +2ms service=lsp.server nixd not found, please install nixd first
+INFO  2026-01-21T22:46:32 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:46:32 +0ms service=bus type=session.status publishing
+INFO  2026-01-21T22:46:32 +0ms service=session.prompt step=2 sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB loop
+INFO  2026-01-21T22:46:32 +2ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:46:32 +1ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:46:32 +0ms service=bus type=session.diff publishing
+INFO  2026-01-21T22:46:32 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:46:32 +0ms service=session.prompt status=started resolveTools
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=started invalid
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=started question
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=started bash
+INFO  2026-01-21T22:46:32 +0ms service=bash-tool shell=/run/current-system/sw/bin/bash bash tool using shell
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=started read
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=started glob
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=started grep
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=started edit
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=started write
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=started task
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=started webfetch
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=started todowrite
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=started todoread
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=started skill
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=completed duration=0 invalid
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=completed duration=0 question
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=completed duration=0 read
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=completed duration=0 glob
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=completed duration=0 grep
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=completed duration=0 edit
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=completed duration=0 write
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=completed duration=0 webfetch
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=completed duration=0 todowrite
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=completed duration=0 todoread
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=completed duration=0 bash
+INFO  2026-01-21T22:46:32 +1ms service=tool.registry status=completed duration=1 skill
+INFO  2026-01-21T22:46:32 +0ms service=permission permission=task pattern=general ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".opencode/plan/*.md","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:46:32 +0ms service=permission permission=task pattern=explore ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".opencode/plan/*.md","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:46:32 +0ms service=tool.registry status=completed duration=1 task
+INFO  2026-01-21T22:46:32 +1ms service=session.prompt status=completed duration=2 resolveTools
+INFO  2026-01-21T22:46:32 +3ms service=session.processor process
+INFO  2026-01-21T22:46:32 +0ms service=llm providerID=github-copilot modelID=gemini-3-pro-preview sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB small=false agent=plan stream
+INFO  2026-01-21T22:46:32 +1ms service=bus type=session.status publishing
+INFO  2026-01-21T22:46:36 +3452ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:45 +9671ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:45 +2ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:46 +531ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:46 +6ms service=question id=que_be2bd29be001921wu3hm8XdlUe questions=1 asking
+INFO  2026-01-21T22:46:46 +0ms service=bus type=question.asked publishing
+INFO  2026-01-21T22:46:46 +0ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:46 +0ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:46:46 +7ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:47:35 +49338ms service=server method=POST path=/question/que_be2bd29be001921wu3hm8XdlUe/reply request
+INFO  2026-01-21T22:47:35 +0ms service=server status=started method=POST path=/question/que_be2bd29be001921wu3hm8XdlUe/reply request
+INFO  2026-01-21T22:47:35 +0ms service=question requestID=que_be2bd29be001921wu3hm8XdlUe answers=[["yes, but after I ssh how will authentication work?"]] replied
+INFO  2026-01-21T22:47:35 +0ms service=bus type=question.replied publishing
+INFO  2026-01-21T22:47:35 +1ms service=server status=completed duration=1 method=POST path=/question/que_be2bd29be001921wu3hm8XdlUe/reply request
+INFO  2026-01-21T22:47:35 +0ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:47:35 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:47:35 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:47:35 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:47:35 +0ms service=bus type=session.status publishing
+INFO  2026-01-21T22:47:35 +0ms service=session.prompt step=3 sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB loop
+INFO  2026-01-21T22:47:35 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:47:35 +0ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:47:35 +0ms service=bus type=session.diff publishing
+INFO  2026-01-21T22:47:35 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:47:35 +0ms service=session.prompt status=started resolveTools
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=started invalid
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=started question
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=started bash
+INFO  2026-01-21T22:47:35 +0ms service=bash-tool shell=/run/current-system/sw/bin/bash bash tool using shell
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=started read
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=started glob
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=started grep
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=started edit
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=started write
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=started task
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=started webfetch
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=started todowrite
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=started todoread
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=started skill
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=completed duration=0 invalid
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=completed duration=0 question
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=completed duration=0 read
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=completed duration=0 glob
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=completed duration=0 grep
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=completed duration=0 edit
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=completed duration=0 write
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=completed duration=0 webfetch
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=completed duration=0 todowrite
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=completed duration=0 todoread
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=completed duration=0 bash
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=completed duration=0 skill
+INFO  2026-01-21T22:47:35 +0ms service=permission permission=task pattern=general ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".opencode/plan/*.md","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:47:35 +0ms service=permission permission=task pattern=explore ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".opencode/plan/*.md","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:47:35 +0ms service=tool.registry status=completed duration=0 task
+INFO  2026-01-21T22:47:35 +1ms service=session.prompt status=completed duration=1 resolveTools
+INFO  2026-01-21T22:47:35 +0ms service=session.processor process
+INFO  2026-01-21T22:47:35 +0ms service=llm providerID=github-copilot modelID=gemini-3-pro-preview sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB small=false agent=plan stream
+INFO  2026-01-21T22:47:35 +1ms service=bus type=session.status publishing
+INFO  2026-01-21T22:47:39 +3619ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:47:55 +15635ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:47:55 +363ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:47:56 +584ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:47:56 +5ms service=permission permission=external_directory pattern=/etc/nixos/* ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","pattern":"*","action":"allow"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".opencode/plan/*.md","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:47:56 +0ms service=permission permission=external_directory pattern=/etc/nixos/* action={"permission":"external_directory","pattern":"*","action":"ask"} evaluated
+INFO  2026-01-21T22:47:56 +0ms service=bus type=permission.asked publishing
+INFO  2026-01-21T22:47:56 +0ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:47:56 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:47:56 +9ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:48:54 +58918ms service=server method=POST path=/permission/per_be2be39740014BLoRyv74AY8Zn/reply request
+INFO  2026-01-21T22:48:54 +0ms service=server status=started method=POST path=/permission/per_be2be39740014BLoRyv74AY8Zn/reply request
+INFO  2026-01-21T22:48:54 +1ms service=bus type=permission.replied publishing
+INFO  2026-01-21T22:48:54 +1ms service=server status=completed duration=2 method=POST path=/permission/per_be2be39740014BLoRyv74AY8Zn/reply request
+INFO  2026-01-21T22:48:54 +7ms service=permission permission=edit pattern=etc/nixos/configuration.nix ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","pattern":"*","action":"allow"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".opencode/plan/*.md","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:48:54 +0ms service=permission permission=edit pattern=etc/nixos/configuration.nix action={"permission":"edit","pattern":"*","action":"deny"} evaluated
+INFO  2026-01-21T22:48:54 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:48:54 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:48:54 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:48:54 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:48:54 +0ms service=bus type=session.status publishing
+INFO  2026-01-21T22:48:54 +0ms service=session.prompt step=4 sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB loop
+INFO  2026-01-21T22:48:54 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:48:54 +0ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:48:54 +1ms service=bus type=session.diff publishing
+INFO  2026-01-21T22:48:54 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:48:54 +0ms service=session.prompt status=started resolveTools
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=started invalid
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=started question
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=started bash
+INFO  2026-01-21T22:48:54 +0ms service=bash-tool shell=/run/current-system/sw/bin/bash bash tool using shell
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=started read
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=started glob
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=started grep
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=started edit
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=started write
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=started task
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=started webfetch
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=started todowrite
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=started todoread
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=started skill
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=completed duration=0 invalid
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=completed duration=0 question
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=completed duration=0 read
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=completed duration=0 glob
+INFO  2026-01-21T22:48:54 +1ms service=tool.registry status=completed duration=1 grep
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=completed duration=1 edit
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=completed duration=1 write
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=completed duration=1 webfetch
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=completed duration=1 todowrite
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=completed duration=1 todoread
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=completed duration=1 bash
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=completed duration=1 skill
+INFO  2026-01-21T22:48:54 +0ms service=permission permission=task pattern=general ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".opencode/plan/*.md","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:48:54 +0ms service=permission permission=task pattern=explore ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"edit","pattern":"*","action":"deny"},{"permission":"edit","pattern":".opencode/plan/*.md","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:48:54 +0ms service=tool.registry status=completed duration=1 task
+INFO  2026-01-21T22:48:54 +0ms service=session.prompt status=completed duration=1 resolveTools
+INFO  2026-01-21T22:48:54 +1ms service=session.processor process
+INFO  2026-01-21T22:48:54 +0ms service=llm providerID=github-copilot modelID=gemini-3-pro-preview sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB small=false agent=plan stream
+INFO  2026-01-21T22:48:54 +2ms service=bus type=session.status publishing
+INFO  2026-01-21T22:48:58 +3660ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:49:19 +20557ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:49:19 +22ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:49:19 +729ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:49:20 +528ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:49:21 +656ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:49:21 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:49:21 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:49:21 +9ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:49:21 +3ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:49:21 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:49:21 +3ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:49:21 +1ms service=bus type=session.status publishing
+INFO  2026-01-21T22:49:21 +0ms service=session.prompt step=5 sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB loop
+INFO  2026-01-21T22:49:21 +5ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:49:21 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:49:21 +0ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:49:21 +0ms service=bus type=session.diff publishing
+INFO  2026-01-21T22:49:21 +1ms service=session.prompt sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB exiting loop
+INFO  2026-01-21T22:49:21 +0ms service=session.compaction pruning
+INFO  2026-01-21T22:49:21 +0ms service=session.prompt sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB cancel
+INFO  2026-01-21T22:49:21 +0ms service=bus type=session.status publishing
+INFO  2026-01-21T22:49:21 +0ms service=bus type=session.idle publishing
+INFO  2026-01-21T22:49:21 +2ms service=session.compaction pruned=0 total=0 found
+INFO  2026-01-21T22:50:42 +81557ms service=server method=POST path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB/message request
+INFO  2026-01-21T22:50:42 +0ms service=server status=started method=POST path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB/message request
+INFO  2026-01-21T22:50:42 +3ms service=server status=completed duration=3 method=POST path=/session/ses_41d43ff8fffeXj61hmrWb4iZQB/message request
+INFO  2026-01-21T22:50:42 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:50:42 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:50:42 +0ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:50:42 +0ms service=bus type=session.status publishing
+INFO  2026-01-21T22:50:42 +0ms service=session.prompt step=0 sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB loop
+INFO  2026-01-21T22:50:42 +2ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:50:42 +0ms service=session.prompt status=started resolveTools
+INFO  2026-01-21T22:50:42 +1ms service=tool.registry status=started invalid
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=started question
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=started bash
+INFO  2026-01-21T22:50:42 +0ms service=bash-tool shell=/run/current-system/sw/bin/bash bash tool using shell
+INFO  2026-01-21T22:50:42 +1ms service=tool.registry status=started read
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=started glob
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=started grep
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=started edit
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=started write
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=started task
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=started webfetch
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=started todowrite
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=started todoread
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=started skill
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=completed duration=1 invalid
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=completed duration=1 question
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=completed duration=0 read
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=completed duration=0 glob
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=completed duration=0 grep
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=completed duration=0 edit
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=completed duration=0 write
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=completed duration=0 webfetch
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=completed duration=0 todowrite
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=completed duration=0 todoread
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=completed duration=1 bash
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=completed duration=0 skill
+INFO  2026-01-21T22:50:42 +0ms service=permission permission=task pattern=general ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:50:42 +0ms service=permission permission=task pattern=explore ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:50:42 +0ms service=tool.registry status=completed duration=0 task
+INFO  2026-01-21T22:50:42 +2ms service=session.prompt status=completed duration=4 resolveTools
+INFO  2026-01-21T22:50:42 +2ms service=session.processor process
+INFO  2026-01-21T22:50:42 +0ms service=llm providerID=github-copilot modelID=gemini-3-pro-preview sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB small=false agent=build stream
+INFO  2026-01-21T22:50:42 +2ms service=bus type=session.status publishing
+INFO  2026-01-21T22:50:42 +3ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:50:42 +1ms service=llm providerID=github-copilot modelID=gpt-5-mini sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB small=true agent=title stream
+INFO  2026-01-21T22:50:42 +0ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:50:42 +0ms service=bus type=session.diff publishing
+INFO  2026-01-21T22:50:46 +3901ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:50:49 +2943ms service=permission permission=external_directory pattern=/etc/nixos/* ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","pattern":"*","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:50:49 +0ms service=permission permission=external_directory pattern=/etc/nixos/* action={"permission":"external_directory","pattern":"*","action":"ask"} evaluated
+INFO  2026-01-21T22:50:49 +0ms service=bus type=permission.asked publishing
+INFO  2026-01-21T22:50:49 +0ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:50:49 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:50:51 +1962ms service=session.summary title=Option A summary title
+INFO  2026-01-21T22:50:51 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:50:59 +7689ms service=server method=POST path=/permission/per_be2c0df5d001Jrn2Cg5t0Xp4Wk/reply request
+INFO  2026-01-21T22:50:59 +0ms service=server status=started method=POST path=/permission/per_be2c0df5d001Jrn2Cg5t0Xp4Wk/reply request
+INFO  2026-01-21T22:50:59 +1ms service=bus type=permission.replied publishing
+INFO  2026-01-21T22:50:59 +1ms service=server status=completed duration=2 method=POST path=/permission/per_be2c0df5d001Jrn2Cg5t0Xp4Wk/reply request
+INFO  2026-01-21T22:50:59 +3ms service=permission permission=edit pattern=etc/nixos/configuration.nix ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","pattern":"*","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:50:59 +0ms service=permission permission=edit pattern=etc/nixos/configuration.nix action={"permission":"*","pattern":"*","action":"allow"} evaluated
+INFO  2026-01-21T22:50:59 +3ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:50:59 +2ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:50:59 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:50:59 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:50:59 +0ms service=bus type=session.status publishing
+INFO  2026-01-21T22:50:59 +0ms service=session.prompt step=1 sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB loop
+INFO  2026-01-21T22:50:59 +2ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:50:59 +0ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:50:59 +0ms service=bus type=session.diff publishing
+INFO  2026-01-21T22:50:59 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:50:59 +0ms service=session.prompt status=started resolveTools
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=started invalid
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=started question
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=started bash
+INFO  2026-01-21T22:50:59 +0ms service=bash-tool shell=/run/current-system/sw/bin/bash bash tool using shell
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=started read
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=started glob
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=started grep
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=started edit
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=started write
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=started task
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=started webfetch
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=started todowrite
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=started todoread
+INFO  2026-01-21T22:50:59 +1ms service=tool.registry status=started skill
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=completed duration=1 invalid
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=completed duration=1 question
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=completed duration=1 read
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=completed duration=1 glob
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=completed duration=1 grep
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=completed duration=1 edit
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=completed duration=1 write
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=completed duration=1 webfetch
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=completed duration=1 todowrite
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=completed duration=1 todoread
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=completed duration=1 bash
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=completed duration=1 skill
+INFO  2026-01-21T22:50:59 +0ms service=permission permission=task pattern=general ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:50:59 +0ms service=permission permission=task pattern=explore ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:50:59 +0ms service=tool.registry status=completed duration=1 task
+INFO  2026-01-21T22:50:59 +1ms service=session.prompt status=completed duration=2 resolveTools
+INFO  2026-01-21T22:50:59 +1ms service=session.processor process
+INFO  2026-01-21T22:50:59 +0ms service=llm providerID=github-copilot modelID=gemini-3-pro-preview sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB small=false agent=build stream
+INFO  2026-01-21T22:50:59 +1ms service=bus type=session.status publishing
+INFO  2026-01-21T22:51:03 +3895ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:37 +34296ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:37 +3ms service=permission permission=edit pattern=home/nixos/configuration_new.nix ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","pattern":"*","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:51:37 +0ms service=permission permission=edit pattern=home/nixos/configuration_new.nix action={"permission":"*","pattern":"*","action":"allow"} evaluated
+INFO  2026-01-21T22:51:37 +0ms service=bus type=file.edited publishing
+INFO  2026-01-21T22:51:37 +1ms service=format file=/home/nixos/configuration_new.nix formatting
+INFO  2026-01-21T22:51:37 +0ms service=format name=zig ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=uv format ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=terraform ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=standardrb ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=shfmt ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=rustfmt ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=ruff ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=rubocop ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=air ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=prettier ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=oxfmt ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=ocamlformat ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=nixfmt ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=mix ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=latexindent ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=ktlint ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=htmlbeautifier ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=gofmt ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=gleam ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=dart ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=clang-format ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=cargofmt ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=format name=biome ext=.nix checking
+INFO  2026-01-21T22:51:37 +0ms service=file.time sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB file=/home/nixos/configuration_new.nix read
+INFO  2026-01-21T22:51:37 +0ms service=lsp file=/home/nixos/configuration_new.nix touching file
+INFO  2026-01-21T22:51:37 +0ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:37 +4ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:37 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:37 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:51:37 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:51:37 +0ms service=bus type=session.status publishing
+INFO  2026-01-21T22:51:37 +0ms service=session.prompt step=2 sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB loop
+INFO  2026-01-21T22:51:37 +2ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:51:37 +0ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:51:37 +0ms service=bus type=session.diff publishing
+INFO  2026-01-21T22:51:37 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:51:37 +0ms service=session.prompt status=started resolveTools
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=started invalid
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=started question
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=started bash
+INFO  2026-01-21T22:51:37 +0ms service=bash-tool shell=/run/current-system/sw/bin/bash bash tool using shell
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=started read
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=started glob
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=started grep
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=started edit
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=started write
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=started task
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=started webfetch
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=started todowrite
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=started todoread
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=started skill
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=completed duration=0 invalid
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=completed duration=0 question
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=completed duration=0 read
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=completed duration=0 glob
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=completed duration=0 grep
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=completed duration=0 edit
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=completed duration=0 write
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=completed duration=0 webfetch
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=completed duration=0 todowrite
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=completed duration=0 todoread
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=completed duration=0 bash
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=completed duration=0 skill
+INFO  2026-01-21T22:51:37 +0ms service=permission permission=task pattern=general ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:51:37 +0ms service=permission permission=task pattern=explore ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:51:37 +0ms service=tool.registry status=completed duration=0 task
+INFO  2026-01-21T22:51:37 +1ms service=session.prompt status=completed duration=1 resolveTools
+INFO  2026-01-21T22:51:37 +0ms service=session.processor process
+INFO  2026-01-21T22:51:37 +0ms service=llm providerID=github-copilot modelID=gemini-3-pro-preview sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB small=false agent=build stream
+INFO  2026-01-21T22:51:37 +2ms service=bus type=session.status publishing
+INFO  2026-01-21T22:51:41 +4231ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:42 +870ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:42 +0ms service=permission permission=bash pattern=sudo mv /home/nixos/configuration_new.nix /etc/nixos/configuration.nix ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","pattern":"*","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:51:42 +0ms service=permission permission=bash pattern=sudo mv /home/nixos/configuration_new.nix /etc/nixos/configuration.nix action={"permission":"*","pattern":"*","action":"allow"} evaluated
+INFO  2026-01-21T22:51:42 +0ms service=permission permission=bash pattern=sudo nixos-rebuild switch ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","pattern":"*","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:51:42 +0ms service=permission permission=bash pattern=sudo nixos-rebuild switch action={"permission":"*","pattern":"*","action":"allow"} evaluated
+INFO  2026-01-21T22:51:42 +2ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:42 +4ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:42 +0ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:42 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:42 +0ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:42 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:51:42 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:51:42 +0ms service=bus type=session.status publishing
+INFO  2026-01-21T22:51:42 +0ms service=session.prompt step=3 sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB loop
+INFO  2026-01-21T22:51:42 +2ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:51:42 +0ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:51:42 +0ms service=bus type=session.diff publishing
+INFO  2026-01-21T22:51:42 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:51:42 +0ms service=session.prompt status=started resolveTools
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=started invalid
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=started question
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=started bash
+INFO  2026-01-21T22:51:42 +0ms service=bash-tool shell=/run/current-system/sw/bin/bash bash tool using shell
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=started read
+INFO  2026-01-21T22:51:42 +1ms service=tool.registry status=started glob
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=started grep
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=started edit
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=started write
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=started task
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=started webfetch
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=started todowrite
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=started todoread
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=started skill
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=completed duration=1 invalid
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=completed duration=1 question
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=completed duration=1 read
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=completed duration=1 glob
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=completed duration=0 grep
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=completed duration=0 edit
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=completed duration=0 write
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=completed duration=0 webfetch
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=completed duration=0 todowrite
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=completed duration=0 todoread
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=completed duration=1 bash
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=completed duration=0 skill
+INFO  2026-01-21T22:51:42 +0ms service=permission permission=task pattern=general ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:51:42 +0ms service=permission permission=task pattern=explore ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:51:42 +0ms service=tool.registry status=completed duration=0 task
+INFO  2026-01-21T22:51:42 +0ms service=session.prompt status=completed duration=1 resolveTools
+INFO  2026-01-21T22:51:42 +1ms service=session.processor process
+INFO  2026-01-21T22:51:42 +0ms service=llm providerID=github-copilot modelID=gemini-3-pro-preview sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB small=false agent=build stream
+INFO  2026-01-21T22:51:42 +1ms service=bus type=session.status publishing
+INFO  2026-01-21T22:51:46 +3935ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:48 +2154ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:48 +1ms service=permission permission=bash pattern=whoami ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","pattern":"*","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:51:48 +0ms service=permission permission=bash pattern=whoami action={"permission":"*","pattern":"*","action":"allow"} evaluated
+INFO  2026-01-21T22:51:48 +0ms service=permission permission=bash pattern=sudo -l ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","pattern":"*","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:51:48 +0ms service=permission permission=bash pattern=sudo -l action={"permission":"*","pattern":"*","action":"allow"} evaluated
+INFO  2026-01-21T22:51:48 +2ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:48 +5ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:48 +2ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:48 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:48 +0ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:48 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:48 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:51:48 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:51:48 +0ms service=bus type=session.status publishing
+INFO  2026-01-21T22:51:48 +0ms service=session.prompt step=4 sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB loop
+INFO  2026-01-21T22:51:48 +2ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:51:48 +0ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:51:48 +0ms service=bus type=session.diff publishing
+INFO  2026-01-21T22:51:48 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:51:48 +0ms service=session.prompt status=started resolveTools
+INFO  2026-01-21T22:51:48 +1ms service=tool.registry status=started invalid
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=started question
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=started bash
+INFO  2026-01-21T22:51:48 +0ms service=bash-tool shell=/run/current-system/sw/bin/bash bash tool using shell
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=started read
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=started glob
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=started grep
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=started edit
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=started write
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=started task
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=started webfetch
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=started todowrite
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=started todoread
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=started skill
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=completed duration=0 invalid
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=completed duration=0 question
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=completed duration=0 read
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=completed duration=0 glob
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=completed duration=0 grep
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=completed duration=0 edit
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=completed duration=0 write
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=completed duration=0 webfetch
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=completed duration=0 todowrite
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=completed duration=0 todoread
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=completed duration=0 bash
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=completed duration=0 skill
+INFO  2026-01-21T22:51:48 +0ms service=permission permission=task pattern=general ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:51:48 +0ms service=permission permission=task pattern=explore ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:51:48 +0ms service=tool.registry status=completed duration=0 task
+INFO  2026-01-21T22:51:48 +0ms service=session.prompt status=completed duration=1 resolveTools
+INFO  2026-01-21T22:51:48 +1ms service=session.processor process
+INFO  2026-01-21T22:51:48 +0ms service=llm providerID=github-copilot modelID=gemini-3-pro-preview sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB small=false agent=build stream
+INFO  2026-01-21T22:51:48 +1ms service=bus type=session.status publishing
+INFO  2026-01-21T22:51:52 +3650ms service=permission permission=bash pattern=echo "nixos" ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","pattern":"*","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:51:52 +0ms service=permission permission=bash pattern=echo "nixos" action={"permission":"*","pattern":"*","action":"allow"} evaluated
+INFO  2026-01-21T22:51:52 +0ms service=permission permission=bash pattern=sudo -S mv /home/nixos/configuration_new.nix /etc/nixos/configuration.nix ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","pattern":"*","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:51:52 +0ms service=permission permission=bash pattern=sudo -S mv /home/nixos/configuration_new.nix /etc/nixos/configuration.nix action={"permission":"*","pattern":"*","action":"allow"} evaluated
+INFO  2026-01-21T22:51:52 +0ms service=permission permission=bash pattern=sudo -S nixos-rebuild switch ruleset=[{"permission":"*","pattern":"*","action":"allow"},{"permission":"doom_loop","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","pattern":"*","action":"deny"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","pattern":"*","action":"allow"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:51:52 +0ms service=permission permission=bash pattern=sudo -S nixos-rebuild switch action={"permission":"*","pattern":"*","action":"allow"} evaluated
+INFO  2026-01-21T22:51:52 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:52 +0ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:52 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:52 +7ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:53 +1260ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +2837ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +2ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +20ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +75ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +23ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +30ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +23ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +25ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +30ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +31ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +24ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +24ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +85ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +25ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +45ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +27ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +49ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:56 +25ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:57 +47ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:51:57 +48ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:03 +6388ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:03 +34ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:03 +26ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:03 +27ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:03 +307ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:04 +487ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:04 +31ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:04 +45ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:04 +47ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:04 +80ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:04 +30ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:04 +50ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:04 +45ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:05 +760ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:05 +522ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:06 +571ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:06 +66ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:06 +38ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:07 +604ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:07 +182ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:07 +23ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:09 +1885ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:09 +12ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:09 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:09 +12ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:09 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:09 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:52:09 +1ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:52:09 +0ms service=bus type=session.status publishing
+INFO  2026-01-21T22:52:09 +1ms service=session.prompt step=5 sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB loop
+INFO  2026-01-21T22:52:09 +2ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:52:09 +0ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:52:09 +0ms service=bus type=session.diff publishing
+INFO  2026-01-21T22:52:09 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:52:09 +0ms service=session.prompt status=started resolveTools
+INFO  2026-01-21T22:52:09 +1ms service=tool.registry status=started invalid
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=started question
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=started bash
+INFO  2026-01-21T22:52:09 +0ms service=bash-tool shell=/run/current-system/sw/bin/bash bash tool using shell
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=started read
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=started glob
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=started grep
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=started edit
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=started write
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=started task
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=started webfetch
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=started todowrite
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=started todoread
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=started skill
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=completed duration=0 invalid
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=completed duration=0 question
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=completed duration=0 read
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=completed duration=0 glob
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=completed duration=0 grep
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=completed duration=0 edit
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=completed duration=0 write
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=completed duration=0 webfetch
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=completed duration=0 todowrite
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=completed duration=0 todoread
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=completed duration=0 bash
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=completed duration=0 skill
+INFO  2026-01-21T22:52:09 +0ms service=permission permission=task pattern=general ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:52:09 +0ms service=permission permission=task pattern=explore ruleset=[{"permission":"*","action":"allow","pattern":"*"},{"permission":"doom_loop","action":"ask","pattern":"*"},{"permission":"external_directory","pattern":"*","action":"ask"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"},{"permission":"question","action":"deny","pattern":"*"},{"permission":"read","pattern":"*","action":"allow"},{"permission":"read","pattern":"*.env","action":"deny"},{"permission":"read","pattern":"*.env.*","action":"deny"},{"permission":"read","pattern":"*.env.example","action":"allow"},{"permission":"question","action":"allow","pattern":"*"},{"permission":"external_directory","pattern":"/home/nixos/.local/share/opencode/tool-output","action":"allow"}] evaluate
+INFO  2026-01-21T22:52:09 +0ms service=tool.registry status=completed duration=0 task
+INFO  2026-01-21T22:52:09 +0ms service=session.prompt status=completed duration=1 resolveTools
+INFO  2026-01-21T22:52:09 +1ms service=session.processor process
+INFO  2026-01-21T22:52:09 +0ms service=llm providerID=github-copilot modelID=gemini-3-pro-preview sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB small=false agent=build stream
+INFO  2026-01-21T22:52:09 +1ms service=bus type=session.status publishing
+INFO  2026-01-21T22:52:12 +3110ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:12 +0ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:12 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:12 +514ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:13 +327ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:13 +216ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:13 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:13 +1ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:13 +2ms service=bus type=message.part.updated publishing
+INFO  2026-01-21T22:52:13 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:52:13 +2ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:52:13 +1ms service=bus type=session.status publishing
+INFO  2026-01-21T22:52:13 +0ms service=session.prompt step=6 sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB loop
+INFO  2026-01-21T22:52:13 +8ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:52:13 +0ms service=bus type=message.updated publishing
+INFO  2026-01-21T22:52:13 +1ms service=bus type=session.updated publishing
+INFO  2026-01-21T22:52:13 +0ms service=bus type=session.diff publishing
+INFO  2026-01-21T22:52:13 +0ms service=session.prompt sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB exiting loop
+INFO  2026-01-21T22:52:13 +0ms service=session.compaction pruning
+INFO  2026-01-21T22:52:13 +0ms service=session.prompt sessionID=ses_41d43ff8fffeXj61hmrWb4iZQB cancel
+INFO  2026-01-21T22:52:13 +0ms service=bus type=session.status publishing
+INFO  2026-01-21T22:52:13 +0ms service=bus type=session.idle publishing
+INFO  2026-01-21T22:52:13 +1ms service=session.compaction pruned=0 total=0 found
+INFO  2026-01-21T22:52:36 +22551ms service=default worker shutting down
+INFO  2026-01-21T22:52:36 +2ms service=default disposing all instances
+INFO  2026-01-21T22:52:36 +1ms service=bus type=* unsubscribing
+INFO  2026-01-21T22:52:36 +0ms service=server event disconnected
+INFO  2026-01-21T22:52:36 +0ms service=default directory=/home/nixos disposing instance
+INFO  2026-01-21T22:52:36 +0ms service=state key=/home/nixos waiting for state disposal to complete
+INFO  2026-01-21T22:52:36 +1ms service=state key=/home/nixos state disposal completed
+INFO  2026-01-21T22:52:36 +1ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","add","@opencode-ai/plugin@1.1.14","--exact"] cwd=/home/nixos/.config/opencode running
+INFO  2026-01-21T22:52:36 +0ms service=config path=/home/nixos/.opencode/opencode.jsonc loading
+INFO  2026-01-21T22:52:36 +0ms service=config path=/home/nixos/.opencode/opencode.json loading
+INFO  2026-01-21T22:52:36 +0ms service=bun cmd=["/nix/store/3vjz7xkg5vwd5vypviwk59lvjdpqly4w-bun-1.3.3/bin/bun","add","@opencode-ai/plugin@1.1.14","--exact"] cwd=/home/nixos/.opencode running
+INFO  2026-01-21T22:52:36 +1ms service=plugin name=CodexAuthPlugin loading internal plugin
+INFO  2026-01-21T22:52:36 +0ms service=plugin path=opencode-copilot-auth@0.0.12 loading plugin

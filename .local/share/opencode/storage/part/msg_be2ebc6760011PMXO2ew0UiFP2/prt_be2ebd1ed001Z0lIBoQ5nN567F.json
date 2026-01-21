@@ -1,0 +1,27 @@
+{
+  "id": "prt_be2ebd1ed001Z0lIBoQ5nN567F",
+  "sessionID": "ses_41d2eab5bffe7teP16TTgNK3Dn",
+  "messageID": "msg_be2ebc6760011PMXO2ew0UiFP2",
+  "type": "tool",
+  "callID": "call_MHxaVzl3ajhCZnRtdVRHQktXOUU",
+  "tool": "bash",
+  "state": {
+    "status": "completed",
+    "input": {
+      "command": "nixos-rebuild switch -I nixos-config=/home/nixos/configuration.nix",
+      "description": "Switch to the new configuration"
+    },
+    "output": "building the system configuration...\nerror: creating symlink '/nix/var/nix/profiles/system-4-link.tmp-27695-1804289383' -> '/nix/store/f0m52y46cnfr82f34rgy5inysjljss2c-nixos-system-nixos-25.11.4420.3ceaaa8bc963': Permission denied\nCommand 'nix-env -p /nix/var/nix/profiles/system --set /nix/store/f0m52y46cnfr82f34rgy5inysjljss2c-nixos-system-nixos-25.11.4420.3ceaaa8bc963' returned non-zero exit status 1.\n",
+    "title": "Switch to the new configuration",
+    "metadata": {
+      "output": "building the system configuration...\nerror: creating symlink '/nix/var/nix/profiles/system-4-link.tmp-27695-1804289383' -> '/nix/store/f0m52y46cnfr82f34rgy5inysjljss2c-nixos-system-nixos-25.11.4420.3ceaaa8bc963': Permission denied\nCommand 'nix-env -p /nix/var/nix/profiles/system --set /nix/store/f0m52y46cnfr82f34rgy5inysjljss2c-nixos-system-nixos-25.11.4420.3ceaaa8bc963' returned non-zero exit status 1.\n",
+      "exit": 1,
+      "description": "Switch to the new configuration",
+      "truncated": false
+    },
+    "time": {
+      "start": 1769038664173,
+      "end": 1769038668264
+    }
+  }
+}
