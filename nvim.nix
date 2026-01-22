@@ -92,24 +92,32 @@ in
 
         -- Prevent lazy.nvim from attempting to generate helptags in read-only nix store
         -- This is a workaround for the Vim:E152 error
-        -- We override vim.cmd and vim.api.nvim_exec to silently ignore helptags commands
         local orig_cmd = vim.cmd
+        local function shim_cmd(command)
+          if type(command) == "string" and string.match(command, "helptags") then
+            return
+          end
+          return orig_cmd(command)
+        end
+        
+        -- Shim vim.cmd to catch both function calls and method calls like vim.cmd.helptags
         vim.cmd = setmetatable({}, {
-          __call = function(t, command)
-            if type(command) == "string" and string.match(command, "helptags") then
-              return
+          __call = function(_, command) return shim_cmd(command) end,
+          __index = function(_, key)
+            if key == "helptags" then
+              return function() end -- Return no-op function
             end
-            return orig_cmd(command)
-          end,
-          __index = orig_cmd
+            return orig_cmd[key]
+          end
         })
 
-        local orig_exec = vim.api.nvim_exec
-        vim.api.nvim_exec = function(cmd, output)
-          if type(cmd) == "string" and string.match(cmd, "helptags") then
-            return ""
+        -- Shim vim.api.nvim_command as well
+        local orig_api_command = vim.api.nvim_command
+        vim.api.nvim_command = function(command)
+          if type(command) == "string" and string.match(command, "helptags") then
+            return
           end
-          return orig_exec(cmd, output)
+          return orig_api_command(command)
         end
 
         require("lazy").setup({
@@ -177,9 +185,10 @@ in
         -- Enable transparency for floating windows and main window
         local set_transparency = function()
           vim.api.nvim_set_hl(0, "Normal", { bg = "none", ctermbg = "none" })
+          vim.api.nvim_set_hl(0, "NormalNC", { bg = "none", ctermbg = "none" })
           vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none", ctermbg = "none" })
           vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none", ctermbg = "none" })
-          vim.api.nvim_set_hl(0, "NormalNC", { bg = "none", ctermbg = "none" })
+          vim.api.nvim_set_hl(0, "Pmenu", { bg = "none", ctermbg = "none" })
         end
 
         -- Apply immediately
