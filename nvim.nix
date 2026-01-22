@@ -93,6 +93,11 @@ in
         require("lazy").setup({
           defaults = {
             lazy = true,
+            version = false, -- always use installed version
+            build = false, -- disable build steps (nix handles this)
+          },
+          install = {
+            missing = false, -- disable installing missing plugins
           },
           dev = {
             -- reuse files from pkgs.vimPlugins.*
@@ -106,7 +111,6 @@ in
             -- Disable treesitter auto-install and update checks
             {
               "nvim-treesitter/nvim-treesitter",
-              build = false,
               opts = {
                 auto_install = false,
                 ensure_installed = {},
