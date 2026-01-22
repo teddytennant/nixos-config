@@ -136,7 +136,7 @@ in
           },
         })
 
-        -- Set window opacity to 0.95
+        -- Set window opacity to 95%
         vim.opt.winblend = 5
         vim.opt.pumblend = 5
         vim.g.neovide_transparency = 0.95
