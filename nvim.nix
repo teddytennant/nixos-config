@@ -141,11 +141,22 @@ in
         vim.opt.pumblend = 5
         vim.g.neovide_transparency = 0.95
 
-        -- Enable transparency for floating windows
-        vim.api.nvim_set_hl(0, "Normal", { bg = "none", ctermbg = "none" })
-        vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none", ctermbg = "none" })
-        vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none", ctermbg = "none" })
-        vim.api.nvim_set_hl(0, "NormalNC", { bg = "none", ctermbg = "none" })
+        -- Enable transparency for floating windows and main window
+        local set_transparency = function()
+          vim.api.nvim_set_hl(0, "Normal", { bg = "none", ctermbg = "none" })
+          vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none", ctermbg = "none" })
+          vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none", ctermbg = "none" })
+          vim.api.nvim_set_hl(0, "NormalNC", { bg = "none", ctermbg = "none" })
+        end
+
+        -- Apply immediately
+        set_transparency()
+
+        -- Re-apply on colorscheme change (fixes theme overrides)
+        vim.api.nvim_create_autocmd("ColorScheme", {
+          pattern = "*",
+          callback = set_transparency,
+        })
         EOF
       '';
     };
