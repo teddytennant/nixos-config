@@ -52,7 +52,7 @@ let
     { name = "mini.pairs"; path = mini-nvim; }
     { name = "mini.surround"; path = mini-nvim; }
     # Copilot
-    { "github/copilot.vim" }
+    copilot-vim
   ];
   mkEntryFromDrv = drv:
     if lib.isDerivation drv then
