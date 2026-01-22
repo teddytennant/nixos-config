@@ -186,18 +186,22 @@ in
           },
         })
 
-        -- Set window opacity to 95%
-        vim.opt.winblend = 5
-        vim.opt.pumblend = 5
-        vim.g.neovide_transparency = 0.95
+        -- Set window opacity to fully transparent
+        vim.opt.winblend = 0
+        vim.opt.pumblend = 0
+        vim.g.neovide_transparency = 0.0
 
         -- Enable transparency for floating windows and main window
         local set_transparency = function()
-          vim.api.nvim_set_hl(0, "Normal", { bg = "none", ctermbg = "none" })
-          vim.api.nvim_set_hl(0, "NormalNC", { bg = "none", ctermbg = "none" })
-          vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none", ctermbg = "none" })
-          vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none", ctermbg = "none" })
-          vim.api.nvim_set_hl(0, "Pmenu", { bg = "none", ctermbg = "none" })
+          local groups = {
+            "Normal", "NormalNC", "NormalFloat", "FloatBorder", "Pmenu",
+            "NeoTreeNormal", "NeoTreeNormalNC", "NeoTreeWinSeparator",
+            "TelescopeNormal", "TelescopeBorder", "TelescopePromptNormal", "TelescopePromptBorder",
+            "WhichKeyFloat", "SignColumn", "FoldColumn", "EndOfBuffer",
+          }
+          for _, group in ipairs(groups) do
+             vim.api.nvim_set_hl(0, group, { bg = "none", ctermbg = "none" })
+          end
         end
 
         -- Apply immediately
