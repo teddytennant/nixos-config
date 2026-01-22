@@ -94,7 +94,7 @@ in
             path = "${lazyPath}",
             patterns = { "." },
             -- fallback to download
-            fallback = true,
+            fallback = false,
           },
           spec = {
             { "LazyVim/LazyVim", import = "lazyvim.plugins" },
@@ -116,6 +116,9 @@ in
                 "zipPlugin",
               },
             },
+          },
+          checker = {
+            enabled = false,
           },
         })
 
