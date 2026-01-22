@@ -92,16 +92,25 @@ in
 
         -- Prevent lazy.nvim from attempting to generate helptags in read-only nix store
         -- This is a workaround for the Vim:E152 error
-        local function disable_helptags()
-           local orig_cmd = vim.api.nvim_command
-           vim.api.nvim_command = function(cmd)
-             if cmd and string.match(cmd, "^helptags") then
-               return
-             end
-             return orig_cmd(cmd)
-           end
+        -- We override vim.cmd and vim.api.nvim_exec to silently ignore helptags commands
+        local orig_cmd = vim.cmd
+        vim.cmd = setmetatable({}, {
+          __call = function(t, command)
+            if type(command) == "string" and string.match(command, "helptags") then
+              return
+            end
+            return orig_cmd(command)
+          end,
+          __index = orig_cmd
+        })
+
+        local orig_exec = vim.api.nvim_exec
+        vim.api.nvim_exec = function(cmd, output)
+          if type(cmd) == "string" and string.match(cmd, "helptags") then
+            return ""
+          end
+          return orig_exec(cmd, output)
         end
-        disable_helptags()
 
         require("lazy").setup({
           defaults = {
