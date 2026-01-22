@@ -70,6 +70,8 @@ in
     # Telescope
     ripgrep
     fd
+    # Treesitter
+    tree-sitter
   ];
 
   programs.neovim = {
@@ -85,6 +87,9 @@ in
       
       customRC = ''
         lua << EOF
+        -- Disable treesitter auto-update checks
+        vim.fn.setenv("TREESITTER_AUTO_INSTALL", "false")
+
         require("lazy").setup({
           defaults = {
             lazy = true,
@@ -98,6 +103,15 @@ in
           },
           spec = {
             { "LazyVim/LazyVim", import = "lazyvim.plugins" },
+            -- Disable treesitter auto-install and update checks
+            {
+              "nvim-treesitter/nvim-treesitter",
+              build = false,
+              opts = {
+                auto_install = false,
+                ensure_installed = {},
+              },
+            },
             -- The following configs are needed for fixing lazyvim on nix
             -- force enable telescope-fzf-native.nvim
             { "nvim-telescope/telescope-fzf-native.nvim", enabled = true },
