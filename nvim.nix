@@ -139,11 +139,13 @@ in
         -- Set window opacity to 0.95
         vim.opt.winblend = 5
         vim.opt.pumblend = 5
+        vim.g.neovide_transparency = 0.95
 
         -- Enable transparency for floating windows
-        vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-        vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
-        vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none" })
+        vim.api.nvim_set_hl(0, "Normal", { bg = "none", ctermbg = "none" })
+        vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none", ctermbg = "none" })
+        vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none", ctermbg = "none" })
+        vim.api.nvim_set_hl(0, "NormalNC", { bg = "none", ctermbg = "none" })
         EOF
       '';
     };
