@@ -120,6 +120,15 @@ in
           return orig_api_command(command)
         end
 
+        -- Final brute force shim for vim.api.nvim_cmd which lazy.nvim uses directly
+        local orig_nvim_cmd = vim.api.nvim_cmd
+        vim.api.nvim_cmd = function(cmd, opts)
+          if cmd and cmd.cmd == "helptags" then
+            return ""
+          end
+          return orig_nvim_cmd(cmd, opts)
+        end
+
         require("lazy").setup({
           defaults = {
             lazy = true,
