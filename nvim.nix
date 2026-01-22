@@ -51,6 +51,8 @@ let
     { name = "mini.indentscope"; path = mini-nvim; }
     { name = "mini.pairs"; path = mini-nvim; }
     { name = "mini.surround"; path = mini-nvim; }
+    # Copilot
+    { "github/copilot.vim" }
   ];
   mkEntryFromDrv = drv:
     if lib.isDerivation drv then
