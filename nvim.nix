@@ -90,6 +90,19 @@ in
         -- Disable treesitter auto-update checks
         vim.fn.setenv("TREESITTER_AUTO_INSTALL", "false")
 
+        -- Prevent lazy.nvim from attempting to generate helptags in read-only nix store
+        -- This is a workaround for the Vim:E152 error
+        local function disable_helptags()
+           local orig_cmd = vim.api.nvim_command
+           vim.api.nvim_command = function(cmd)
+             if cmd and string.match(cmd, "^helptags") then
+               return
+             end
+             return orig_cmd(cmd)
+           end
+        end
+        disable_helptags()
+
         require("lazy").setup({
           defaults = {
             lazy = true,
@@ -98,6 +111,9 @@ in
           },
           install = {
             missing = false, -- disable installing missing plugins
+          },
+          readme = {
+            enabled = false, -- disable readme generation
           },
           dev = {
             -- reuse files from pkgs.vimPlugins.*
