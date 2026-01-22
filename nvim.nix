@@ -148,6 +148,15 @@ in
             -- fallback to download
             fallback = false,
           },
+          -- Disable all git operations
+          git = {
+            log = false, -- show log of changes
+            timeout = 120, -- kill processes that take more than 2 minutes
+            url_format = "https://github.com/%s.git",
+            filter = true,
+          },
+          -- Disable locking
+          lockfile = "/tmp/lazy-lock.json", -- use a temporary lockfile
           spec = {
             { "LazyVim/LazyVim", import = "lazyvim.plugins" },
             -- Disable treesitter auto-install and update checks
