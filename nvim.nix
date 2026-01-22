@@ -134,6 +134,10 @@ in
           checker = {
             enabled = false,
           },
+          change_detection = {
+            enabled = false,
+            notify = false,
+          },
         })
 
         -- Set window opacity to 95%
