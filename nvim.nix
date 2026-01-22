@@ -90,43 +90,12 @@ in
         -- Disable treesitter auto-update checks
         vim.fn.setenv("TREESITTER_AUTO_INSTALL", "false")
 
-        -- Prevent lazy.nvim from attempting to generate helptags in read-only nix store
-        -- This is a workaround for the Vim:E152 error
-        local orig_cmd = vim.cmd
-        local function shim_cmd(command)
-          if type(command) == "string" and string.match(command, "helptags") then
-            return
-          end
-          return orig_cmd(command)
-        end
-        
-        -- Shim vim.cmd to catch both function calls and method calls like vim.cmd.helptags
-        vim.cmd = setmetatable({}, {
-          __call = function(_, command) return shim_cmd(command) end,
-          __index = function(_, key)
-            if key == "helptags" then
-              return function() end -- Return no-op function
-            end
-            return orig_cmd[key]
-          end
-        })
-
-        -- Shim vim.api.nvim_command as well
-        local orig_api_command = vim.api.nvim_command
-        vim.api.nvim_command = function(command)
-          if type(command) == "string" and string.match(command, "helptags") then
-            return
-          end
-          return orig_api_command(command)
-        end
-
-        -- Final brute force shim for vim.api.nvim_cmd which lazy.nvim uses directly
-        local orig_nvim_cmd = vim.api.nvim_cmd
-        vim.api.nvim_cmd = function(cmd, opts)
-          if cmd and cmd.cmd == "helptags" then
-            return ""
-          end
-          return orig_nvim_cmd(cmd, opts)
+        -- Fix Vim:E152 by disabling lazy.nvim's doc generation directly
+        -- This prevents it from trying to write tags to the read-only nix store
+        local ok, plugin_task = pcall(require, "lazy.manage.task.plugin")
+        if ok then
+          plugin_task.docs.run = function() end
+          plugin_task.build.run = function() end
         end
 
         require("lazy").setup({
