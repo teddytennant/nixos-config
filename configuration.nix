@@ -93,6 +93,7 @@
     nodejs
     rustup
     python3
+    neofetch
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
