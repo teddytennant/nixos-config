@@ -3,5 +3,9 @@
 .cache/
 .npm/
 
+# Claude Code runtime state
+.claude.json
+.claude/
+
 # Nix build artifacts
 result
