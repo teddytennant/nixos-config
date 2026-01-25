@@ -1,7 +1,0 @@
-{
-  "id": "prt_be2f8a0f8001O0Tb3MllJ6mGa6",
-  "sessionID": "ses_41d0efd64ffe27hq5CQ87cu7or",
-  "messageID": "msg_be2f8a0f7001gFha5J5KG6K9QR",
-  "type": "text",
-  "text": "[nixos@nixos:~]$ zellij\n-bash: zellij: command not found\n\n[nixos@nixos:~]$ zellij\n-bash: zellij: command not found "
-}

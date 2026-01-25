@@ -5,7 +5,39 @@
 
 # Claude Code runtime state
 .claude.json
+.claude.json.backup
+.claude.json.corrupted.*
 .claude/
 
 # Nix build artifacts
 result
+
+# Fish shell runtime state
+.config/fish/fish_variables
+
+# User shell configs (managed by home-manager)
+.bash_profile
+.bashrc
+.profile
+.nix-channels
+
+# Home-manager generated configs
+.config/alacritty/
+.config/environment.d/
+.config/fish/conf.d/
+.config/fontconfig/
+.config/git/
+.config/glow/
+.config/starship.toml
+.config/systemd/
+.config/aerc/
+
+# Application state
+.config/superfile/
+.config/nvim/pack/
+.rustup/
+
+# Private data
+.ssh/
+ObsidianVault/
+projects/
