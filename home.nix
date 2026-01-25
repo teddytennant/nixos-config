@@ -122,6 +122,12 @@
     enable = true;
   };
 
+  # zoxide - a smarter cd command that tracks your most used directories
+  programs.zoxide = {
+    enable = true;
+    enableBashIntegration = true;
+  };
+
   # alacritty - a cross-platform, GPU-accelerated terminal emulator
   programs.alacritty = {
     enable = true;
