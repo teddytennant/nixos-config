@@ -96,6 +96,13 @@
     enable = true;
     userName = "Teddy Tennant";
     userEmail = "teddytennant@icloud.com";
+    extraConfig = {
+      credential = {
+        "https://github.com".helper = "!/run/current-system/sw/bin/gh auth git-credential";
+        "https://gist.github.com".helper = "!/run/current-system/sw/bin/gh auth git-credential";
+        username = "teddytennant";
+      };
+    };
   };
 
   # starship - an customizable prompt for many shells

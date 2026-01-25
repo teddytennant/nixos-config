@@ -50,7 +50,30 @@
       "projectOnboardingSeenCount": 1,
       "hasClaudeMdExternalIncludesApproved": false,
       "hasClaudeMdExternalIncludesWarningShown": false,
-      "exampleFiles": []
+      "exampleFiles": [],
+      "lastCost": 0.001642,
+      "lastAPIDuration": 3530,
+      "lastToolDuration": 0,
+      "lastDuration": 87416,
+      "lastLinesAdded": 0,
+      "lastLinesRemoved": 0,
+      "lastTotalInputTokens": 657,
+      "lastTotalOutputTokens": 197,
+      "lastTotalCacheCreationInputTokens": 0,
+      "lastTotalCacheReadInputTokens": 0,
+      "lastTotalWebSearchRequests": 0,
+      "lastSessionId": "78b4429f-1be4-431c-9d6b-71aa72847396"
+    },
+    "/": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": false,
+      "projectOnboardingSeenCount": 1,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false
     }
   },
   "s1mAccessCache": {
@@ -59,5 +82,6 @@
       "hasAccessNotAsDefault": false,
       "timestamp": 1769039639914
     }
-  }
+  },
+  "lastReleaseNotesSeen": "2.1.14"
 }
