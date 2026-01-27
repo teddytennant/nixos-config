@@ -102,7 +102,7 @@
     neofetch
     ollama
   ] ++ lib.optionals (inputs ? codex) [
-    (inputs.codex.packages.${pkgs.system}.codex-cli or inputs.codex.defaultPackage.${pkgs.system})
+    inputs.codex.packages.${pkgs.system}.codex-rs
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
