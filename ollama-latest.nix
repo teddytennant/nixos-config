@@ -1,4 +1,4 @@
-{ pkgs, lib, stdenv, autoPatchelfHook, makeWrapper, fetchurl, zstd }:
+{ pkgs, lib, stdenv, autoPatchelfHook, makeWrapper, fetchurl, zstd, zlib }:
 
 stdenv.mkDerivation rec {
   pname = "ollama";
@@ -13,7 +13,10 @@ stdenv.mkDerivation rec {
 
   nativeBuildInputs = [ autoPatchelfHook makeWrapper zstd ];
 
-  buildInputs = [ stdenv.cc.cc.lib ];
+  buildInputs = [ stdenv.cc.cc.lib zlib ];
+
+  # Ignore missing CUDA dependencies since we're using CPU mode
+  autoPatchelfIgnoreMissingDeps = [ "libcuda.so.1" ];
 
   unpackPhase = ''
     mkdir -p $sourceRoot
@@ -32,7 +35,7 @@ stdenv.mkDerivation rec {
 
   postFixup = ''
     wrapProgram $out/bin/ollama \
-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}"
+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}"
   '';
 
   meta = with lib; {
