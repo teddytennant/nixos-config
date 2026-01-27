@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, inputs ? {}, ... }:
 
 {
   imports =
@@ -96,8 +96,9 @@
     rustup
     python3
     neofetch
-    openai
     ollama
+  ] ++ lib.optionals (inputs ? codex) [
+    (inputs.codex.packages.${pkgs.system}.codex-cli or inputs.codex.defaultPackage.${pkgs.system})
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
