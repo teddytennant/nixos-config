@@ -129,9 +129,10 @@
     configDir = "/home/nixos/.config/syncthing";
   };
 
-  # Enable Ollama
+  # Enable Ollama with latest version
   services.ollama = {
     enable = true;
+    package = pkgs.callPackage ./ollama-latest.nix {};
     # For GPU acceleration, set package to pkgs.ollama-cuda, pkgs.ollama-rocm, or pkgs.ollama-vulkan
   };
 

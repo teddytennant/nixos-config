@@ -1,0 +1,44 @@
+{ pkgs, lib, stdenv, autoPatchelfHook, makeWrapper, fetchurl }:
+
+stdenv.mkDerivation rec {
+  pname = "ollama";
+  version = "0.15.2";
+
+  src = fetchurl {
+    url = "https://github.com/ollama/ollama/releases/download/v${version}/ollama-linux-amd64.tgz";
+    sha256 = "sha256-l1uKWCTz8lOr5LEQfJ0IM/xRlw3PF+jbZ0FsKg+7L5A=";
+  };
+
+  sourceRoot = ".";
+
+  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
+
+  buildInputs = [ stdenv.cc.cc.lib ];
+
+  unpackPhase = ''
+    mkdir -p $sourceRoot
+    cd $sourceRoot
+    tar -xzf $src
+  '';
+
+  installPhase = ''
+    mkdir -p $out
+    cp -r bin $out/
+    cp -r lib $out/ 2>/dev/null || true
+
+    chmod +x $out/bin/ollama
+  '';
+
+  postFixup = ''
+    wrapProgram $out/bin/ollama \
+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}"
+  '';
+
+  meta = with lib; {
+    description = "Get up and running with large language models locally";
+    homepage = "https://ollama.ai";
+    license = licenses.mit;
+    platforms = platforms.linux;
+    mainProgram = "ollama";
+  };
+}
