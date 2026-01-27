@@ -133,7 +133,7 @@
   # Enable Ollama
   services.ollama = {
     enable = true;
-    acceleration = null; # Change to "cuda", "rocm", or "vulkan" if you have GPU
+    # For GPU acceleration, set package to pkgs.ollama-cuda, pkgs.ollama-rocm, or pkgs.ollama-vulkan
   };
 
   # Open ports in the firewall.
