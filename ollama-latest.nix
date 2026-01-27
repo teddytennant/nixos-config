@@ -1,24 +1,25 @@
-{ pkgs, lib, stdenv, autoPatchelfHook, makeWrapper, fetchurl }:
+{ pkgs, lib, stdenv, autoPatchelfHook, makeWrapper, fetchurl, zstd }:
 
 stdenv.mkDerivation rec {
   pname = "ollama";
   version = "0.15.2";
 
   src = fetchurl {
-    url = "https://github.com/ollama/ollama/releases/download/v${version}/ollama-linux-amd64.tgz";
-    sha256 = "sha256-l1uKWCTz8lOr5LEQfJ0IM/xRlw3PF+jbZ0FsKg+7L5A=";
+    url = "https://github.com/ollama/ollama/releases/download/v${version}/ollama-linux-amd64.tar.zst";
+    sha256 = "sha256-RF+u48o7l8FY5CyZ5arrtgss7aGBMDl8F/qisk4Vbis=";
   };
 
   sourceRoot = ".";
 
-  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
+  nativeBuildInputs = [ autoPatchelfHook makeWrapper zstd ];
 
   buildInputs = [ stdenv.cc.cc.lib ];
 
   unpackPhase = ''
     mkdir -p $sourceRoot
     cd $sourceRoot
-    tar -xzf $src
+    zstd -d $src -o ollama.tar
+    tar -xf ollama.tar
   '';
 
   installPhase = ''
