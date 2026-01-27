@@ -97,6 +97,7 @@
     python3
     neofetch
     openai
+    ollama
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
