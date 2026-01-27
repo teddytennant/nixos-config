@@ -9,6 +9,8 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./nvim.nix
+      # Home Manager
+      "${fetchTarball "https://github.com/nix-community/home-manager/archive/release-25.11.tar.gz"}/nixos"
     ];
 
   # Allow unfree packages
@@ -65,18 +67,18 @@
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
+  # Define a user account. Don't forget to set a password with 'passwd'.
   users.users.nixos = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
-    # packages = with pkgs; [
-    #   tree
-    # ];
+    extraGroups = [ "wheel" ]; # Enable 'sudo' for the user.
     shell = pkgs.fish; # Set Fish as the default shell for the user
   };
 
   # Enable Fish shell
   programs.fish.enable = true;
+
+  # Home Manager configuration
+  home-manager.users.nixos = import ./home.nix;
 
   # programs.firefox.enable = true;
 
@@ -112,6 +114,20 @@
   # Enable Tailscale
   services.tailscale.enable = true;
   networking.firewall.trustedInterfaces = [ "tailscale0" ];
+
+  # Enable Syncthing
+  services.syncthing = {
+    enable = true;
+    user = "nixos";
+    dataDir = "/home/nixos/ObsidianVault";
+    configDir = "/home/nixos/.config/syncthing";
+  };
+
+  # Enable Ollama
+  services.ollama = {
+    enable = true;
+    acceleration = "cpu"; # Change to "cuda" or "rocm" if you have GPU
+  };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
