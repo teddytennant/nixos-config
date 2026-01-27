@@ -94,9 +94,11 @@
   # basic configuration of git
   programs.git = {
     enable = true;
-    userName = "Teddy Tennant";
-    userEmail = "teddytennant@icloud.com";
-    extraConfig = {
+    settings = {
+      user = {
+        name = "Teddy Tennant";
+        email = "teddytennant@icloud.com";
+      };
       credential = {
         "https://github.com".helper = "!/run/current-system/sw/bin/gh auth git-credential";
         "https://gist.github.com".helper = "!/run/current-system/sw/bin/gh auth git-credential";
@@ -126,6 +128,11 @@
   programs.zoxide = {
     enable = true;
     enableBashIntegration = true;
+  };
+
+  # tmux - terminal multiplexer
+  programs.tmux = {
+    enable = true;
   };
 
   # alacritty - a cross-platform, GPU-accelerated terminal emulator

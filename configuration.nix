@@ -101,8 +101,7 @@
     python3
     neofetch
     ollama
-  ] ++ lib.optionals (inputs ? codex) [
-    inputs.codex.packages.${pkgs.system}.codex-rs
+    codex
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
