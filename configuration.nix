@@ -128,7 +128,7 @@
   # Enable Ollama
   services.ollama = {
     enable = true;
-    acceleration = "cpu"; # Change to "cuda" or "rocm" if you have GPU
+    acceleration = null; # Change to "cuda", "rocm", or "vulkan" if you have GPU
   };
 
   # Open ports in the firewall.
