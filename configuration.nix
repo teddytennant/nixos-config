@@ -100,7 +100,7 @@
     rustup
     python3
     neofetch
-    ollama
+    (pkgs.callPackage ./ollama-latest.nix {})
     codex
   ];
 
