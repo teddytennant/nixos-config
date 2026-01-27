@@ -72,6 +72,12 @@
     shell = pkgs.fish; # Set Fish as the default shell for the user
   };
 
+  # Enable passwordless sudo for wheel group
+  security.sudo = {
+    enable = true;
+    wheelNeedsPassword = false;
+  };
+
   # Enable Fish shell
   programs.fish.enable = true;
 
