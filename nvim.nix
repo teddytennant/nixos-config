@@ -51,8 +51,12 @@ let
     { name = "mini.indentscope"; path = mini-nvim; }
     { name = "mini.pairs"; path = mini-nvim; }
     { name = "mini.surround"; path = mini-nvim; }
-    # Copilot
-    copilot-vim
+    # Copilot (Lua version)
+    copilot-lua
+    copilot-cmp
+    # LazyVim core dependencies
+    snacks-nvim
+    ts-comments-nvim
   ];
   mkEntryFromDrv = drv:
     if lib.isDerivation drv then
@@ -139,6 +143,50 @@ in
             -- The following configs are needed for fixing lazyvim on nix
             -- force enable telescope-fzf-native.nvim
             { "nvim-telescope/telescope-fzf-native.nvim", enabled = true },
+            -- Disable mason (NixOS manages LSP servers via Nix)
+            { "mason-org/mason.nvim", enabled = false },
+            { "mason-org/mason-lspconfig.nvim", enabled = false },
+            -- GitHub Copilot (Lua version)
+            {
+              "copilot.lua",
+              dev = true,
+              cmd = "Copilot",
+              event = "InsertEnter",
+              config = function()
+                require("copilot").setup({
+                  suggestion = {
+                    enabled = true,
+                    auto_trigger = true,
+                    keymap = {
+                      accept = "<C-J>",
+                      accept_word = false,
+                      accept_line = false,
+                      next = "<M-]>",
+                      prev = "<M-[>",
+                      dismiss = "<C-]>",
+                    },
+                  },
+                  panel = { enabled = false },
+                  filetypes = {
+                    yaml = false,
+                    markdown = false,
+                    help = false,
+                    gitcommit = false,
+                    gitrebase = false,
+                    ["."] = false,
+                  },
+                })
+              end,
+            },
+            -- Copilot CMP integration
+            {
+              "copilot-cmp",
+              dev = true,
+              dependencies = { "copilot.lua" },
+              config = function()
+                require("copilot_cmp").setup()
+              end,
+            },
           },
           performance = {
             rtp = {
