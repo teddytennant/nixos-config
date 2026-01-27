@@ -4,8 +4,8 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !/run/current-system/sw/bin/gh auth git-credential
-[user]
-	name = Your Name
-	email = you@example.com
 [credential]
 	username = teddytennant
+[user]
+	name = Teddy Tennant
+	email = teddytennant@icloud.com
