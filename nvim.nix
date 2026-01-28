@@ -51,6 +51,8 @@ let
     # LazyVim core dependencies
     snacks-nvim
     ts-comments-nvim
+    # Obsidian integration
+    obsidian-nvim
   ];
   mkEntryFromDrv = drv:
     if lib.isDerivation drv then
@@ -171,6 +173,30 @@ in
                     gitrebase = false,
                     ["."] = false,
                   },
+                })
+              end,
+            },
+            -- Obsidian.nvim
+            {
+              "obsidian-nvim",
+              dev = true,
+              ft = "markdown",
+              dependencies = { "nvim-lua/plenary.nvim" },
+              config = function()
+                require("obsidian").setup({
+                  workspaces = {
+                    {
+                      name = "vault",
+                      path = "~/ObsidianVault",
+                    },
+                  },
+                  completion = {
+                    nvim_cmp = false,
+                  },
+                  new_notes_location = "current_dir",
+                  wiki_link_func = function(opts)
+                    return string.format("[[%s]]", opts.path)
+                  end,
                 })
               end,
             },
