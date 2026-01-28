@@ -5,10 +5,6 @@ let
     # LazyVim
     LazyVim
     bufferline-nvim
-    cmp-buffer
-    cmp-nvim-lsp
-    cmp-path
-    cmp_luasnip
     conform-nvim
     dashboard-nvim
     dressing-nvim
@@ -22,7 +18,6 @@ let
     neodev-nvim
     noice-nvim
     nui-nvim
-    nvim-cmp
     nvim-lint
     nvim-lspconfig
     nvim-notify
@@ -53,7 +48,6 @@ let
     { name = "mini.surround"; path = mini-nvim; }
     # Copilot (Lua version)
     copilot-lua
-    copilot-cmp
     # LazyVim core dependencies
     snacks-nvim
     ts-comments-nvim
@@ -146,6 +140,8 @@ in
             -- Disable mason (NixOS manages LSP servers via Nix)
             { "mason-org/mason.nvim", enabled = false },
             { "mason-org/mason-lspconfig.nvim", enabled = false },
+            -- Disable nvim-cmp (using Copilot inline suggestions instead)
+            { "hrsh7th/nvim-cmp", enabled = false },
             -- GitHub Copilot (Lua version)
             {
               "copilot.lua",
@@ -158,7 +154,7 @@ in
                     enabled = true,
                     auto_trigger = true,
                     keymap = {
-                      accept = "<C-J>",
+                      accept = "<Tab>",
                       accept_word = false,
                       accept_line = false,
                       next = "<M-]>",
@@ -176,15 +172,6 @@ in
                     ["."] = false,
                   },
                 })
-              end,
-            },
-            -- Copilot CMP integration
-            {
-              "copilot-cmp",
-              dev = true,
-              dependencies = { "copilot.lua" },
-              config = function()
-                require("copilot_cmp").setup()
               end,
             },
           },
