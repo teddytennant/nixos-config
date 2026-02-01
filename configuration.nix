@@ -81,6 +81,9 @@
   # Enable Fish shell
   programs.fish.enable = true;
 
+  # Enable nix-ld for dynamically linked executables
+  programs.nix-ld.enable = true;
+
   # Home Manager configuration
   home-manager.users.nixos = import ./home.nix;
 
@@ -102,6 +105,7 @@
     neofetch
     (pkgs.callPackage ./ollama-latest.nix {})
     codex
+    openrgb
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -135,6 +139,9 @@
     package = pkgs.callPackage ./ollama-latest.nix {};
     # For GPU acceleration, set package to pkgs.ollama-cuda, pkgs.ollama-rocm, or pkgs.ollama-vulkan
   };
+
+  # Enable OpenRGB
+  services.hardware.openrgb.enable = true;
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
