@@ -56,3 +56,24 @@ agents.md
 .ssh/
 ObsidianVault/
 projects/
+
+# OpenRGB config
+.config/OpenRGB/
+
+# Bun cache
+.bun/
+
+# Claude backups (additional patterns)
+.claude.json.backup.*
+
+# all-my-repos
+all-my-repos/
+
+# Neofetch config
+.config/neofetch/
+
+# NextJS NodeJS config
+.config/nextjs-nodejs/
+
+# w3m
+.w3m/
