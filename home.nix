@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   home.username = "nixos";
@@ -163,8 +163,13 @@
       k = "kubectl";
       urldecode = "python3 -c 'import sys, urllib.parse as ul; print(ul.unquote_plus(sys.stdin.read()))'";
       urlencode = "python3 -c 'import sys, urllib.parse as ul; print(ul.quote_plus(sys.stdin.read()))'";
-    };
-  };
+     };
+   };
+ 
+   # Load OpenRGB white profile after home-manager activation
+  home.activation.load-openrgb-profile = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    ${pkgs.openrgb}/bin/openrgb -p ${config.home.homeDirectory}/white_profile.orp
+  '';
 
   # This value determines the Home Manager release that your
   # configuration is compatible with. This helps avoid breakage
