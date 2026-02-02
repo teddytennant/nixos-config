@@ -143,6 +143,18 @@
   # Enable OpenRGB
   services.hardware.openrgb.enable = true;
 
+  # Load OpenRGB white profile on boot
+  systemd.services.load-openrgb-profile = {
+    description = "Load OpenRGB white profile on boot";
+    after = [ "openrgb.service" ];
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "/run/current-system/sw/bin/openrgb -p /home/nixos/white_profile.orp";
+      User = "nixos";
+    };
+  };
+
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
