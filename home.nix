@@ -86,6 +86,7 @@
     # system tools
     sysstat
     lm_sensors # for `sensors` command
+    powertop # power consumption monitoring
     ethtool
     pciutils # lspci
     usbutils # lsusb
