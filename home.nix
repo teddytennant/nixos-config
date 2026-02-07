@@ -74,7 +74,6 @@
     hugo # static site generator
     glow # markdown previewer in terminal
 
-    htop  # process and system monitor
     iotop # io monitoring
     iftop # network monitoring
 
