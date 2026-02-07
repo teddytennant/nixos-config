@@ -1,7 +1,7 @@
 # Claude Agent Guidelines
 
 ## Workflow Protocol
-- **Always Commit & Push:** After completing any task, immediately commit the changes and push them to the remote repository.
+ - **Always Atomic Commit & Push:** After completing any task, immediately make atomic commits (one commit per file changed) and push them to the remote repository.
 - **Commit Messages:** Write concise, descriptive commit messages focusing on the "why".
 
 ## Identity & Authorship
@@ -54,6 +54,6 @@ sudo nixos-rebuild switch -I nixos-config=/home/nixos/configuration.nix
 
 ### Workflow
 1. Edit configuration files in `/home/nixos/`
-2. Commit changes to git
+ 2. Make atomic commits for changed files to git
 3. Rebuild with: `sudo nixos-rebuild switch -I nixos-config=/home/nixos/configuration.nix`
 4. Push changes to remote repository
