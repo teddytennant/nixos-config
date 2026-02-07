@@ -74,7 +74,7 @@
     hugo # static site generator
     glow # markdown previewer in terminal
 
-    btop  # replacement of htop/nmon
+    htop  # process and system monitor
     iotop # io monitoring
     iftop # network monitoring
 
