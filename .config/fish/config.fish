@@ -6,3 +6,4 @@ alias claudel="ANTHROPIC_AUTH_TOKEN=ollama ANTHROPIC_BASE_URL=http://localhost:1
 alias rgboff="openrgb --mode off"
 alias rgbred="openrgb --mode static --color FF0000"
 alias rgbblue="openrgb --mode static --color 0000FF"
+alias rgbgreen="openrgb --mode static --color 00FF00"
