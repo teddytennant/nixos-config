@@ -106,6 +106,7 @@
     (pkgs.callPackage ./ollama-latest.nix {})
     codex
     openrgb
+    ghostty # Terminfo for Ghostty terminal (needed for SSH from Mac)
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
