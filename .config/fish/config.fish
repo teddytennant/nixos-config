@@ -4,3 +4,4 @@ end
 alias spf='superfile'
 alias claudel="ANTHROPIC_AUTH_TOKEN=ollama ANTHROPIC_BASE_URL=http://localhost:11434 claude --model glm-4.7-flash:latest --dangerously-skip-permissions"
 alias rgboff="openrgb --mode off"
+alias rgbred="openrgb --mode static --color FF0000"
