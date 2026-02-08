@@ -225,16 +225,17 @@ in
           },
         })
 
-        -- Clipboard: use OSC 52 (works in modern terminals, over SSH, etc.)
+        -- Clipboard: use OSC 52 via shell command (works over SSH + Zellij + Ghostty)
+        -- Uses /dev/tty to write directly to the terminal, same path as printf
         vim.g.clipboard = {
           name = "OSC 52",
           copy = {
-            ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
-            ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+            ["+"] = {"sh", "-c", "encoded=$(base64 | tr -d '\\n') && printf '\\033]52;c;%s\\033\\\\' \"$encoded\" > /dev/tty"},
+            ["*"] = {"sh", "-c", "encoded=$(base64 | tr -d '\\n') && printf '\\033]52;c;%s\\033\\\\' \"$encoded\" > /dev/tty"},
           },
           paste = {
-            ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
-            ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
+            ["+"] = {"sh", "-c", "printf ''"},
+            ["*"] = {"sh", "-c", "printf ''"},
           },
         }
         vim.opt.clipboard = "unnamedplus"
