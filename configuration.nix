@@ -84,9 +84,6 @@
   # Enable nix-ld for dynamically linked executables
   programs.nix-ld.enable = true;
 
-  # Home Manager configuration
-  home-manager.users.nixos = import ./home.nix;
-
   # programs.firefox.enable = true;
 
   # List packages installed in system profile.

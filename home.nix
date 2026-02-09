@@ -166,7 +166,36 @@
      };
    };
  
-   # Load OpenRGB white profile after home-manager activation
+   # ObsidianVault auto-sync: commit and push every 10 minutes
+  systemd.user.services.obsidian-sync = {
+    Unit.Description = "Auto-commit and push ObsidianVault changes";
+    Service = {
+      Type = "oneshot";
+      WorkingDirectory = "/home/nixos/ObsidianVault";
+      Environment = [
+        "GIT_AUTHOR_NAME=Teddy Tennant"
+        "GIT_AUTHOR_EMAIL=teddytennant@icloud.com"
+        "GIT_COMMITTER_NAME=Teddy Tennant"
+        "GIT_COMMITTER_EMAIL=teddytennant@icloud.com"
+        "PATH=${lib.makeBinPath [ pkgs.git pkgs.coreutils ]}"
+      ];
+      ExecStart = toString (pkgs.writeShellScript "obsidian-sync" ''
+        git add -A
+        git diff --cached --quiet || git commit -m "vault auto-sync: $(date +%Y-%m-%d\ %H:%M)" && git push
+      '');
+    };
+  };
+
+  systemd.user.timers.obsidian-sync = {
+    Unit.Description = "Run ObsidianVault auto-sync every 10 minutes";
+    Timer = {
+      OnBootSec = "5min";
+      OnUnitActiveSec = "10min";
+    };
+    Install.WantedBy = [ "timers.target" ];
+  };
+
+  # Load OpenRGB white profile after home-manager activation
   home.activation.load-openrgb-profile = lib.hm.dag.entryAfter ["writeBoundary"] ''
     ${pkgs.openrgb}/bin/openrgb -p ${config.home.homeDirectory}/white_profile.orp
   '';

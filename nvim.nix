@@ -234,8 +234,8 @@ in
             ["*"] = {"sh", "-c", "encoded=$(base64 | tr -d '\\n') && printf '\\033]52;c;%s\\033\\\\' \"$encoded\" > /dev/tty"},
           },
           paste = {
-            ["+"] = {"sh", "-c", "printf ''"},
-            ["*"] = {"sh", "-c", "printf ''"},
+            ["+"] = {"sh", "-c", "printf '''"},
+            ["*"] = {"sh", "-c", "printf '''"},
           },
         }
         vim.opt.clipboard = "unnamedplus"
