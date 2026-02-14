@@ -95,7 +95,7 @@
     gh
     claude-code
     zoxide
-    superfile
+    (pkgs.callPackage ./superfile-latest.nix {})
     nodejs
     rustup
     python3
