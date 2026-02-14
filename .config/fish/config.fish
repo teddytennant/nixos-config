@@ -1,7 +1,14 @@
 if status is-interactive
     fish_vi_key_bindings
 end
-alias spf='superfile'
+function spf
+    command superfile $argv
+    set -l lastdir "$HOME/.local/state/superfile/lastdir"
+    if test -f "$lastdir"
+        source "$lastdir"
+        rm -f "$lastdir"
+    end
+end
 alias claudel="ANTHROPIC_AUTH_TOKEN=ollama ANTHROPIC_BASE_URL=http://localhost:11434 claude --model glm-4.7-flash:latest --dangerously-skip-permissions"
 alias rgboff="openrgb --mode off"
 alias rgbred="openrgb --mode static --color FF0000"
