@@ -95,6 +95,7 @@
     gh
     claude-code
     zoxide
+    superfile
     nodejs
     rustup
     python3

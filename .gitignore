@@ -33,6 +33,7 @@ result
 .config/aerc/
 
 # Application state
+.config/superfile/
 .config/nvim/pack/
 .config/nvim/lazy-lock.json
 .config/btop/
