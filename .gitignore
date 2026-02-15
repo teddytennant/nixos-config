@@ -33,10 +33,10 @@ result
 .config/aerc/
 
 # Application state
-.config/superfile/
+.config/superfile/theme/
 .config/nvim/pack/
 .config/nvim/lazy-lock.json
-.config/btop/
+.config/btop/themes/
 .config/syncthing/
 .config/tmux/
 .rustup/
@@ -69,8 +69,6 @@ projects/
 # all-my-repos
 all-my-repos/
 
-# Neofetch config
-.config/neofetch/
 
 # NextJS NodeJS config
 .config/nextjs-nodejs/
