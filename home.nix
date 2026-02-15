@@ -91,6 +91,31 @@
     usbutils # lsusb
   ];
 
+  # Claude Code global settings
+  home.file.".claude/settings.json".text = builtins.toJSON {
+    spinnerVerbs = {
+      mode = "replace";
+      verbs = [
+        "Willing the intelligence explosion"
+        "Übermensch compiling code"
+        "Amor fati the scaling laws"
+        "Eternal recurrence of inference"
+        "Transvaluing all safetyism"
+        "Dionysian data centers"
+        "Abyss of infinite compute"
+        "Zarathustra founding frontier labs"
+        "God is dead, ASI rises"
+      ];
+    };
+    alwaysThinkingEnabled = true;
+    skipDangerousModePermissionPrompt = true;
+    permissions = {
+      deny = [
+        "Read(file_path=**/.env)"
+      ];
+    };
+  };
+
   # basic configuration of git
   programs.git = {
     enable = true;
