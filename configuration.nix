@@ -98,11 +98,18 @@
     (pkgs.callPackage ./superfile-latest.nix {})
     nodejs
     rustup
-    python3
+    (python3.withPackages (ps: with ps; [
+      pynvim
+      jupyter-client
+      jupytext
+      ipykernel
+    ]))
+    imagemagick
     neofetch
     (pkgs.callPackage ./ollama-latest.nix {})
     codex
     openrgb
+    cmatrix
     ghostty # Terminfo for Ghostty terminal (needed for SSH from Mac)
   ];
 
