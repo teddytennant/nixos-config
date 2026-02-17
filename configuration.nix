@@ -23,6 +23,12 @@
 
   # networking.hostName = "nixos"; # Define your hostname.
 
+  # Enable zram swap (compressed RAM-based swap)
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
+  };
+
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
 
@@ -160,11 +166,12 @@
     };
   };
 
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
+  # Firewall — enabled by default, allow Tailscale and Syncthing
+  networking.firewall = {
+    enable = true;
+    allowedTCPPorts = [ 22000 ]; # Syncthing transfer
+    allowedUDPPorts = [ 22000 21027 ]; # Syncthing transfer + discovery
+  };
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you

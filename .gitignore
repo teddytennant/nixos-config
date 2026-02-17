@@ -46,6 +46,7 @@ result
 
 # Backup files
 *.bak
+*.bak-*
 *.new
 nvim-fixed.nix
 
@@ -75,3 +76,10 @@ all-my-repos/
 
 # w3m
 .w3m/
+
+# Scratch files
+Nietzsche/
+Untitled
+test_notebook.ipynb
+test_notebook.py
+.claude.json.tmp.*
