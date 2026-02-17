@@ -1,58 +1,124 @@
 # nixos-config
 
-My NixOS system configuration with declarative package management and application setup.
-
-## Overview
-
-This repository contains a complete NixOS system configuration that manages:
-- System packages and tools
-- Neovim with LazyVim framework
-- Fish shell configuration
-- Terminal and application settings
-- Development tools and language servers
+My NixOS system configuration using Nix flakes and home-manager for fully declarative system and user-level management.
 
 ## Structure
 
-- `configuration.nix` - Main NixOS system configuration
-- `nvim.nix` - Neovim setup with LazyVim and plugins
-- `hardware-configuration.nix` - Auto-generated hardware configuration
-- `.config/` - User-level configuration files for various applications
+```
+flake.nix                 # Flake inputs (nixpkgs unstable, home-manager)
+configuration.nix         # System config: packages, services, users, boot
+hardware-configuration.nix # Auto-generated hardware config (do not edit)
+home.nix                  # Home-manager: user packages, dotfiles, services
+nvim.nix                  # Neovim with LazyVim, all plugins managed by Nix
+ollama-latest.nix         # Custom derivation for Ollama 0.15.2
+superfile-latest.nix      # Custom derivation for Superfile 1.5.0
+.config/fish/config.fish  # Fish shell: vi bindings, aliases, superfile wrapper
+```
 
 ## Features
 
 ### Neovim
-- LazyVim framework for modern Lua-based configuration
-- Language servers (LSP) via Mason
-- Treesitter for syntax highlighting and code analysis
-- Telescope for fuzzy finding
-- GitHub Copilot integration
-- Multiple theme options (Tokyo Night, Catppuccin)
-- Smart completion with blink.cmp and nvim-cmp
-- Window transparency at 0.95 opacity
+
+- LazyVim framework with all 58 plugins managed declaratively by Nix
+- Mason disabled — LSP servers installed via Nix (lua-language-server, etc.)
+- Treesitter with Nix-managed parsers (no auto-install)
+- Telescope with fzf-native for fuzzy finding
+- GitHub Copilot for inline completions (blink.cmp and nvim-cmp disabled)
+- Catppuccin theme with transparent backgrounds (winblend/pumblend = 0)
+- Jupyter notebook support via molten.nvim, jupytext.nvim, and image.nvim
+- OSC 52 clipboard integration for yank over SSH
 
 ### System Tools
-- Git and GitHub CLI
+
+- Git and GitHub CLI (gh)
 - Claude Code for AI-assisted development
-- Node.js, Rust, and Python development environments
-- Zoxide for directory navigation
-- Superfile for file management
-- Ripgrep and fd for fast searching
+- Node.js, Rust (rustup), and Python 3 (with pynvim, jupyter-client, jupytext)
+- Fish shell with vi key bindings and Starship prompt
+- Zoxide for smart directory navigation
+- Superfile for terminal file management
+- Ripgrep, fd, fzf, jq, eza for searching and utilities
+- Ollama for local LLM inference
+- OpenRGB for hardware lighting control
+- Ghostty terminal emulator
 
 ### Services
-- OpenSSH for remote access
-- Tailscale for secure networking
-- NetworkManager for network connections
 
-## Building
+- **OpenSSH** — remote access
+- **Tailscale** — secure networking (trusted firewall interface)
+- **Syncthing** — ObsidianVault auto-sync
+- **Ollama** — local LLM runtime
+- **OpenRGB** — loads lighting profile on boot
+- **obsidian-sync** — user systemd timer that auto-commits and pushes ObsidianVault every 10 minutes
 
-To apply this configuration:
+### System
+
+- Systemd-boot (EFI)
+- Zram swap (50% of RAM)
+- Firewall enabled with Syncthing ports open (TCP 22000, UDP 22000/21027)
+- Intel CPU with microcode updates
+- Passwordless sudo for the `nixos` user
+
+## Setup on a Fresh NixOS Install
+
+### 1. Boot into a minimal NixOS installation
+
+Complete the standard NixOS installer. You should have a working system with networking and a user account.
+
+### 2. Install git (temporarily)
 
 ```bash
-sudo nixos-rebuild switch -I nixos-config=/home/nixos/nixos-config/configuration.nix
+nix-shell -p git
 ```
 
-## Development
+### 3. Clone this repo to your home directory
 
-The Neovim configuration uses Nix to manage all plugins, ensuring reproducible and declarative setups. Lazy.nvim is configured to use only Nix-managed plugins with update checks disabled to prevent conflicts.
+```bash
+cd ~
+git clone https://github.com/YOUR_USERNAME/nixos-config.git temp-config
+```
 
-All Treesitter parsers are managed by Nix rather than auto-installed to maintain consistency with the declarative approach.
+Move the files into your home directory (the flake expects to live at `/home/nixos`):
+
+```bash
+shopt -s dotglob
+mv temp-config/* ~/
+mv temp-config/.git ~/
+mv temp-config/.gitignore ~/
+rm -r temp-config
+```
+
+### 4. Replace the hardware configuration
+
+The `hardware-configuration.nix` in this repo is specific to the original machine. Replace it with your own:
+
+```bash
+sudo nixos-generate-config --show-hardware-config > ~/hardware-configuration.nix
+```
+
+### 5. Enable flakes (if not already enabled)
+
+If your fresh install doesn't have flakes enabled yet, temporarily enable them:
+
+```bash
+export NIX_CONFIG="experimental-features = nix-command flakes"
+```
+
+### 6. Build and switch
+
+```bash
+sudo nixos-rebuild switch --flake /home/nixos#nixos
+```
+
+### 7. Post-install
+
+- Log out and back in (or reboot) to pick up Fish shell and all environment changes
+- Run `gh auth login` to authenticate GitHub CLI
+- Run `tailscale up` to connect to your Tailscale network
+- Neovim plugins are already installed via Nix — just run `nvim`
+- Copilot: run `:Copilot auth` inside Neovim to authenticate
+
+## Rebuilding After Changes
+
+```bash
+sudo nixos-rebuild switch --flake /home/nixos#nixos
+```

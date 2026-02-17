@@ -1,8 +1,8 @@
 { config, lib, pkgs, ... }:
 
 {
-  home.username = "nixos";
-  home.homeDirectory = "/home/nixos";
+  home.username = "gradient";
+  home.homeDirectory = "/home/gradient";
 
   # Link the configuration file in current directory to the specified location in home directory
   # home.file.".config/i3/wallpaper.jpg".source = ./wallpaper.jpg;
@@ -239,7 +239,7 @@
     Unit.Description = "Auto-commit and push ObsidianVault changes";
     Service = {
       Type = "oneshot";
-      WorkingDirectory = "/home/nixos/ObsidianVault";
+      WorkingDirectory = "/home/gradient/ObsidianVault";
       Environment = [
         "GIT_AUTHOR_NAME=Teddy Tennant"
         "GIT_AUTHOR_EMAIL=teddytennant@icloud.com"

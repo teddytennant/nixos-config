@@ -3,7 +3,7 @@
 ## System
 
 - Passwordless sudo is configured - run commands directly without prompting
-- NixOS flake-based config. Rebuild with: `sudo nixos-rebuild switch --flake /home/nixos#nixos`
+- NixOS flake-based config. Rebuild with: `sudo nixos-rebuild switch --flake /home/gradient#gradient`
 
 ## Git
 

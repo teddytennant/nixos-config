@@ -21,7 +21,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # networking.hostName = "nixos"; # Define your hostname.
+  networking.hostName = "gradient"; # Define your hostname.
 
   # Enable zram swap (compressed RAM-based swap)
   zramSwap = {
@@ -72,8 +72,9 @@
   # services.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with 'passwd'.
-  users.users.nixos = {
+  users.users.gradient = {
     isNormalUser = true;
+    uid = 1000;
     extraGroups = [ "wheel" ]; # Enable 'sudo' for the user.
     shell = pkgs.fish; # Set Fish as the default shell for the user
   };
@@ -139,9 +140,9 @@
   # Enable Syncthing
   services.syncthing = {
     enable = true;
-    user = "nixos";
-    dataDir = "/home/nixos/ObsidianVault";
-    configDir = "/home/nixos/.config/syncthing";
+    user = "gradient";
+    dataDir = "/home/gradient/ObsidianVault";
+    configDir = "/home/gradient/.config/syncthing";
   };
 
   # Enable Ollama with latest version
@@ -161,8 +162,8 @@
     wantedBy = [ "multi-user.target" ];
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "/run/current-system/sw/bin/openrgb -p /home/nixos/white_profile.orp";
-      User = "nixos";
+      ExecStart = "/run/current-system/sw/bin/openrgb -p /home/gradient/white_profile.orp";
+      User = "gradient";
     };
   };
 
