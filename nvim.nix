@@ -46,6 +46,10 @@ let
     { name = "mini.indentscope"; path = mini-nvim; }
     { name = "mini.pairs"; path = mini-nvim; }
     { name = "mini.surround"; path = mini-nvim; }
+    # Jupyter notebook support
+    molten-nvim
+    image-nvim
+    jupytext-nvim
     # Copilot (Lua version)
     copilot-lua
     # LazyVim core dependencies
@@ -141,8 +145,9 @@ in
             -- Disable mason (NixOS manages LSP servers via Nix)
             { "mason-org/mason.nvim", enabled = false },
             { "mason-org/mason-lspconfig.nvim", enabled = false },
-            -- Disable nvim-cmp (using Copilot inline suggestions instead)
+            -- Disable completion plugins (using Copilot inline suggestions instead)
             { "hrsh7th/nvim-cmp", enabled = false },
+            { "saghen/blink.cmp", enabled = false },
             -- GitHub Copilot (Lua version)
             {
               "copilot.lua",
@@ -175,6 +180,54 @@ in
                 })
               end,
             },
+            -- Molten.nvim: run Jupyter cells inline in Neovim
+            {
+              "molten-nvim",
+              dev = true,
+              ft = { "python", "quarto" },
+              init = function()
+                vim.g.molten_image_provider = "image.nvim"
+                vim.g.molten_output_win_max_height = 20
+                vim.g.molten_auto_open_output = false
+                vim.g.molten_virt_text_output = true
+              end,
+              config = function()
+                vim.keymap.set("n", "<leader>mi", ":MoltenInit<CR>", { desc = "Molten init kernel" })
+                vim.keymap.set("n", "<leader>me", ":MoltenEvaluateOperator<CR>", { desc = "Molten eval operator" })
+                vim.keymap.set("n", "<leader>ml", ":MoltenEvaluateLine<CR>", { desc = "Molten eval line" })
+                vim.keymap.set("v", "<leader>me", ":<C-u>MoltenEvaluateVisual<CR>gv", { desc = "Molten eval visual" })
+                vim.keymap.set("n", "<leader>mr", ":MoltenReevaluateCell<CR>", { desc = "Molten re-eval cell" })
+                vim.keymap.set("n", "<leader>mo", ":MoltenShowOutput<CR>", { desc = "Molten show output" })
+                vim.keymap.set("n", "<leader>mh", ":MoltenHideOutput<CR>", { desc = "Molten hide output" })
+                vim.keymap.set("n", "<leader>md", ":MoltenDelete<CR>", { desc = "Molten delete cell" })
+              end,
+            },
+            -- Image.nvim: render images in terminal (Ghostty supports Kitty protocol)
+            {
+              "image.nvim",
+              dev = true,
+              config = function()
+                require("image").setup({
+                  backend = "kitty",
+                  max_width = 100,
+                  max_height = 20,
+                  integrations = {
+                    markdown = { enabled = false },
+                  },
+                })
+              end,
+            },
+            -- Jupytext: auto-convert .ipynb to editable .py on open
+            {
+              "jupytext.nvim",
+              dev = true,
+              config = function()
+                require("jupytext").setup({
+                  style = "percent",
+                  output_extension = "auto",
+                })
+              end,
+            },
           },
           performance = {
             rtp = {
@@ -200,17 +253,16 @@ in
           },
         })
 
-        -- Clipboard: use OSC 52 via shell command (works over SSH + Zellij + Ghostty)
-        -- Uses /dev/tty to write directly to the terminal, same path as printf
+        -- Clipboard: use Neovim's built-in OSC 52 (works over SSH + Zellij + Ghostty)
         vim.g.clipboard = {
           name = "OSC 52",
           copy = {
-            ["+"] = {"sh", "-c", "encoded=$(base64 | tr -d '\\n') && printf '\\033]52;c;%s\\033\\\\' \"$encoded\" > /dev/tty"},
-            ["*"] = {"sh", "-c", "encoded=$(base64 | tr -d '\\n') && printf '\\033]52;c;%s\\033\\\\' \"$encoded\" > /dev/tty"},
+            ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
+            ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
           },
           paste = {
-            ["+"] = {"sh", "-c", "printf '''"},
-            ["*"] = {"sh", "-c", "printf '''"},
+            ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
+            ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
           },
         }
         vim.opt.clipboard = "unnamedplus"
