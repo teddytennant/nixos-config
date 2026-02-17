@@ -93,6 +93,20 @@ in
         -- Disable treesitter auto-update checks
         vim.fn.setenv("TREESITTER_AUTO_INSTALL", "false")
 
+        -- Use system Python (has jupyter-client, pynvim, etc. for molten.nvim)
+        vim.g.python3_host_prog = "${pkgs.python3.withPackages (ps: with ps; [ pynvim jupyter-client jupytext ipykernel cairosvg pnglatex ])}/bin/python3"
+
+        -- Auto-regenerate remote plugin manifest if missing (needed for molten.nvim)
+        local rplugin_manifest = vim.fn.stdpath("data") .. "/rplugin.vim"
+        if vim.fn.filereadable(rplugin_manifest) == 0 or vim.fn.readfile(rplugin_manifest) == {} then
+          vim.api.nvim_create_autocmd("VimEnter", {
+            once = true,
+            callback = function()
+              vim.cmd("UpdateRemotePlugins")
+            end,
+          })
+        end
+
         -- Fix Vim:E152 by disabling lazy.nvim's doc generation directly
         -- This prevents it from trying to write tags to the read-only nix store
         local ok, plugin_task = pcall(require, "lazy.manage.task.plugin")
@@ -207,6 +221,7 @@ in
             {
               "image.nvim",
               dev = true,
+              lazy = false,
               config = function()
                 require("image").setup({
                   backend = "kitty",
@@ -222,6 +237,7 @@ in
             {
               "jupytext.nvim",
               dev = true,
+              lazy = false,
               config = function()
                 require("jupytext").setup({
                   style = "percent",
@@ -267,6 +283,11 @@ in
           },
         }
         vim.opt.clipboard = "unnamedplus"
+
+        -- Enhanced command-line completion
+        vim.opt.wildmenu = true
+        vim.opt.wildmode = "longest:full,full"
+        vim.opt.wildoptions = "pum"
 
         -- System copy/paste shortcuts (Ctrl+C, Ctrl+V, Ctrl+X)
         vim.keymap.set("v", "<C-c>", '"+y', { desc = "Copy to system clipboard" })
