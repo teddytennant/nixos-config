@@ -292,16 +292,29 @@ in
           },
         })
 
-        -- Clipboard: use Neovim's built-in OSC 52 (works over SSH + Zellij + Ghostty)
+        -- Clipboard: use shell script to send OSC 52 directly to SSH_TTY
         vim.g.clipboard = {
-          name = "OSC 52",
+          name = "osc52-ssh",
           copy = {
-            ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
-            ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+            ["+"] = {"osc52-copy"},
+            ["*"] = {"osc52-copy"},
           },
           paste = {
-            ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
-            ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
+            ["+"] = function()
+              -- OSC 52 paste often fails over SSH; fall back to internal register
+              local ok, content = pcall(vim.fn.getreg, "0")
+              if ok and content ~= "" then
+                return vim.split(content, "\n")
+              end
+              return {""}
+            end,
+            ["*"] = function()
+              local ok, content = pcall(vim.fn.getreg, "0")
+              if ok and content ~= "" then
+                return vim.split(content, "\n")
+              end
+              return {""}
+            end,
           },
         }
         vim.opt.clipboard = "unnamedplus"
