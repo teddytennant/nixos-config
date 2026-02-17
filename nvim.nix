@@ -185,6 +185,7 @@ in
               "molten-nvim",
               dev = true,
               ft = { "python", "quarto" },
+              cmd = { "MoltenInit", "MoltenEvaluateLine", "MoltenEvaluateOperator", "MoltenEvaluateVisual", "MoltenReevaluateCell", "MoltenShowOutput", "MoltenHideOutput", "MoltenDelete" },
               init = function()
                 vim.g.molten_image_provider = "image.nvim"
                 vim.g.molten_output_win_max_height = 20
