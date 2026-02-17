@@ -292,32 +292,16 @@ in
           },
         })
 
-        -- Clipboard: use shell script to send OSC 52 directly to SSH_TTY
-        vim.g.clipboard = {
-          name = "osc52-ssh",
-          copy = {
-            ["+"] = {"osc52-copy"},
-            ["*"] = {"osc52-copy"},
-          },
-          paste = {
-            ["+"] = function()
-              -- OSC 52 paste often fails over SSH; fall back to internal register
-              local ok, content = pcall(vim.fn.getreg, "0")
-              if ok and content ~= "" then
-                return vim.split(content, "\n")
-              end
-              return {""}
-            end,
-            ["*"] = function()
-              local ok, content = pcall(vim.fn.getreg, "0")
-              if ok and content ~= "" then
-                return vim.split(content, "\n")
-              end
-              return {""}
-            end,
-          },
-        }
-        vim.opt.clipboard = "unnamedplus"
+        -- Clipboard: send yanks to Mac clipboard via OSC 52, paste uses internal register
+        -- Don't use clipboard=unnamedplus (breaks p/P), just sync on yank
+        vim.api.nvim_create_autocmd("TextYankPost", {
+          callback = function()
+            local text = vim.fn.getreg('"')
+            if text ~= "" then
+              vim.fn.system("osc52-copy", text)
+            end
+          end,
+        })
 
         -- Enhanced command-line completion
         vim.opt.wildmenu = true
