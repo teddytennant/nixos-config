@@ -201,10 +201,21 @@ in
               ft = { "python", "quarto" },
               cmd = { "MoltenInit", "MoltenEvaluateLine", "MoltenEvaluateOperator", "MoltenEvaluateVisual", "MoltenReevaluateCell", "MoltenShowOutput", "MoltenHideOutput", "MoltenDelete" },
               init = function()
-                vim.g.molten_image_provider = "image.nvim"
                 vim.g.molten_output_win_max_height = 20
                 vim.g.molten_auto_open_output = false
                 vim.g.molten_virt_text_output = true
+                -- Only use image.nvim if it loads successfully
+                vim.g.molten_image_provider = ""
+                vim.api.nvim_create_autocmd("User", {
+                  pattern = "MoltenInitPost",
+                  once = true,
+                  callback = function()
+                    local ok = pcall(require, "image")
+                    if ok then
+                      vim.g.molten_image_provider = "image.nvim"
+                    end
+                  end,
+                })
               end,
               config = function()
                 vim.keymap.set("n", "<leader>mi", ":MoltenInit<CR>", { desc = "Molten init kernel" })
@@ -221,16 +232,19 @@ in
             {
               "image.nvim",
               dev = true,
-              lazy = false,
+              lazy = true,
               config = function()
-                require("image").setup({
-                  backend = "kitty",
-                  max_width = 100,
-                  max_height = 20,
-                  integrations = {
-                    markdown = { enabled = false },
-                  },
-                })
+                local ok, image = pcall(require, "image")
+                if ok then
+                  pcall(image.setup, {
+                    backend = "kitty",
+                    max_width = 100,
+                    max_height = 20,
+                    integrations = {
+                      markdown = { enabled = false },
+                    },
+                  })
+                end
               end,
             },
             -- Jupytext: auto-convert .ipynb to editable .py on open
