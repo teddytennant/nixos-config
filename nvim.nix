@@ -22,10 +22,14 @@ let
     nvim-lspconfig
     nvim-notify
     nvim-spectre
-    nvim-treesitter
+    { name = "nvim-treesitter"; path = nvim-treesitter.withPlugins (p: with p; [
+      python rust c markdown markdown_inline
+      lua vim vimdoc bash json toml yaml
+    ]); }
     nvim-treesitter-context
     nvim-treesitter-textobjects
     nvim-ts-autotag
+    render-markdown-nvim
     nvim-ts-context-commentstring
     nvim-web-devicons
     persistence-nvim
@@ -75,6 +79,12 @@ in
     fd
     # Treesitter
     tree-sitter
+    # LSP servers (Mason disabled on NixOS, install via Nix instead)
+    pyright
+    rust-analyzer
+    clang-tools
+    marksman
+    ruff
   ];
 
   programs.neovim = {
@@ -156,6 +166,13 @@ in
             -- The following configs are needed for fixing lazyvim on nix
             -- force enable telescope-fzf-native.nvim
             { "nvim-telescope/telescope-fzf-native.nvim", enabled = true },
+            -- Markdown rendering (replaces plain text editing experience)
+            {
+              "render-markdown.nvim",
+              dev = true,
+              ft = { "markdown" },
+              opts = { enabled = true },
+            },
             -- Disable mason (NixOS manages LSP servers via Nix)
             { "mason-org/mason.nvim", enabled = false },
             { "mason-org/mason-lspconfig.nvim", enabled = false },
@@ -185,7 +202,6 @@ in
                   panel = { enabled = false },
                   filetypes = {
                     yaml = false,
-                    markdown = false,
                     help = false,
                     gitcommit = false,
                     gitrebase = false,
@@ -290,6 +306,20 @@ in
             enabled = false,
             notify = false,
           },
+        })
+
+        -- Setup LSP servers (installed as Nix packages, Mason disabled)
+        vim.api.nvim_create_autocmd("User", {
+          pattern = "LazyDone",
+          once = true,
+          callback = function()
+            local ok, lspconfig = pcall(require, "lspconfig")
+            if not ok then return end
+            lspconfig.pyright.setup({})
+            lspconfig.rust_analyzer.setup({})
+            lspconfig.clangd.setup({})
+            lspconfig.marksman.setup({})
+          end,
         })
 
         -- Clipboard: send yanks to Mac clipboard via OSC 52, paste uses internal register
