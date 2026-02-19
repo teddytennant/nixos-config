@@ -196,6 +196,7 @@
   programs.zoxide = {
     enable = true;
     enableBashIntegration = true;
+    enableFishIntegration = true;
   };
 
   # tmux - terminal multiplexer
