@@ -13,3 +13,8 @@
 ## Shell Configuration
 
 Fish shell config: `~/.config/fish/config.fish`
+
+## Workflow
+
+- After completing a task on the project, run the tests if applicable
+- After tests pass, commit and push to GitHub
