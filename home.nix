@@ -89,6 +89,17 @@
     ethtool
     pciutils # lspci
     usbutils # lsusb
+
+    # messaging
+    signal-cli
+    # Patch scli: urwid 3.x uses EpollSelector by default, which fails with
+    # EPERM on certain fds. Force PollSelector instead (urwid#1025).
+    (scli.overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        sed -i '1a import selectors; selectors.DefaultSelector = selectors.PollSelector' scli
+      '';
+    }))
+    qrencode
   ];
 
   # Claude Code global settings
