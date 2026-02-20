@@ -155,14 +155,15 @@
   # Enable OpenRGB
   services.hardware.openrgb.enable = true;
 
-  # Load OpenRGB white profile on boot
-  systemd.services.load-openrgb-profile = {
-    description = "Load OpenRGB white profile on boot";
+  # Turn off all RGB on boot
+  systemd.services.openrgb-off = {
+    description = "Turn off all RGB lighting";
     after = [ "openrgb.service" ];
     wantedBy = [ "multi-user.target" ];
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "/run/current-system/sw/bin/openrgb -p /home/gradient/white_profile.orp";
+      ExecStartPre = "/run/current-system/sw/bin/sleep 2";
+      ExecStart = "/run/current-system/sw/bin/openrgb --mode static --color 000000";
       User = "gradient";
     };
   };
