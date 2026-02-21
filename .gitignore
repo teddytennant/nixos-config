@@ -58,6 +58,11 @@ agents.md
 ObsidianVault/
 projects/
 
+# Credentials and secrets
+.config/github-copilot/apps.json
+.config/gh/hosts.yml
+.bash_history
+
 # OpenRGB config
 .config/OpenRGB/
 
