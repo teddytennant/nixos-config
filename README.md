@@ -10,8 +10,8 @@ configuration.nix         # System config: packages, services, users, boot
 hardware-configuration.nix # Auto-generated hardware config (do not edit)
 home.nix                  # Home-manager: user packages, dotfiles, services
 nvim.nix                  # Neovim with LazyVim, all plugins managed by Nix
-ollama-latest.nix         # Custom derivation for Ollama 0.15.2
-superfile-latest.nix      # Custom derivation for Superfile 1.5.0
+ollama-latest.nix         # Custom derivation for latest Ollama
+superfile-latest.nix      # Custom derivation for latest Superfile
 .config/fish/config.fish  # Fish shell: vi bindings, aliases, superfile wrapper
 ```
 
@@ -19,35 +19,35 @@ superfile-latest.nix      # Custom derivation for Superfile 1.5.0
 
 ### Neovim
 
-- LazyVim framework with all 58 plugins managed declaratively by Nix
+- LazyVim framework with all plugins managed declaratively by Nix
 - Mason disabled — LSP servers installed via Nix (lua-language-server, etc.)
 - Treesitter with Nix-managed parsers (no auto-install)
 - Telescope with fzf-native for fuzzy finding
-- GitHub Copilot for inline completions (blink.cmp and nvim-cmp disabled)
-- Catppuccin theme with transparent backgrounds (winblend/pumblend = 0)
+- GitHub Copilot for inline completions
+- Catppuccin theme with transparent backgrounds
 - Jupyter notebook support via molten.nvim, jupytext.nvim, and image.nvim
 - OSC 52 clipboard integration for yank over SSH
 
 ### System Tools
 
 - Git and GitHub CLI (gh)
-- Claude Code for AI-assisted development
+- Claude Code and Codex for AI-assisted development
 - Node.js, Rust (rustup), and Python 3 (with pynvim, jupyter-client, jupytext)
 - Fish shell with vi key bindings and Starship prompt
 - Zoxide for smart directory navigation
 - Superfile for terminal file management
-- Ripgrep, fd, fzf, jq, eza for searching and utilities
+- Ripgrep, fzf, jq, eza for searching and utilities
 - Ollama for local LLM inference
-- OpenRGB for hardware lighting control
+- OpenRGB for hardware lighting control (all RGB off on boot)
 - Ghostty terminal emulator
 
 ### Services
 
 - **OpenSSH** — remote access
 - **Tailscale** — secure networking (trusted firewall interface)
-- **Syncthing** — ObsidianVault auto-sync
+- **Syncthing** — ObsidianVault file sync
 - **Ollama** — local LLM runtime
-- **OpenRGB** — loads lighting profile on boot
+- **OpenRGB** — turns off all RGB lighting on boot
 - **obsidian-sync** — user systemd timer that auto-commits and pushes ObsidianVault every 10 minutes
 
 ### System
@@ -55,8 +55,8 @@ superfile-latest.nix      # Custom derivation for Superfile 1.5.0
 - Systemd-boot (EFI)
 - Zram swap (50% of RAM)
 - Firewall enabled with Syncthing ports open (TCP 22000, UDP 22000/21027)
-- Intel CPU with microcode updates
-- Passwordless sudo for the `nixos` user
+- Passwordless sudo for the `gradient` user
+- nix-ld enabled for dynamically linked executables
 
 ## Setup on a Fresh NixOS Install
 
@@ -74,10 +74,10 @@ nix-shell -p git
 
 ```bash
 cd ~
-git clone https://github.com/YOUR_USERNAME/nixos-config.git temp-config
+git clone https://github.com/teddytennant/nixos-config.git temp-config
 ```
 
-Move the files into your home directory (the flake expects to live at `/home/nixos`):
+Move the files into your home directory (the flake expects to live at `/home/gradient`):
 
 ```bash
 shopt -s dotglob
@@ -106,7 +106,7 @@ export NIX_CONFIG="experimental-features = nix-command flakes"
 ### 6. Build and switch
 
 ```bash
-sudo nixos-rebuild switch --flake /home/nixos#nixos
+sudo nixos-rebuild switch --flake /home/gradient#gradient
 ```
 
 ### 7. Post-install
@@ -120,5 +120,5 @@ sudo nixos-rebuild switch --flake /home/nixos#nixos
 ## Rebuilding After Changes
 
 ```bash
-sudo nixos-rebuild switch --flake /home/nixos#nixos
+sudo nixos-rebuild switch --flake /home/gradient#gradient
 ```
