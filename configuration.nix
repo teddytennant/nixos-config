@@ -112,7 +112,7 @@
       ipykernel
     ]))
     imagemagick
-    neofetch
+    fastfetch
     (pkgs.callPackage ./ollama-latest.nix {})
     codex
     openrgb

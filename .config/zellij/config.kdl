@@ -269,18 +269,18 @@ load_plugins {
 
 // Theme definitions
 themes {
-    catppuccin-macchiato {
-        bg "#24273a"
-        fg "#cad3f5"
-        red "#ed8796"
-        green "#a6da95"
-        blue "#8aadf4"
-        yellow "#eed49f"
-        magenta "#c6a0f6"
-        orange "#f5a97f"
-        cyan "#8bd5ca"
-        black "#1e2030"
-        white "#cad3f5"
+    catppuccin-mocha {
+        bg "#1e1e2e"
+        fg "#cdd6f4"
+        red "#f38ba8"
+        green "#a6e3a1"
+        blue "#89b4fa"
+        yellow "#f9e2af"
+        magenta "#cba6f7"
+        orange "#fab387"
+        cyan "#94e2d5"
+        black "#181825"
+        white "#cdd6f4"
     }
 }
 
@@ -298,7 +298,7 @@ web_client {
 // Choose the theme that is specified in the themes section.
 // Default: default
 //
-theme "catppuccin-macchiato"
+theme "catppuccin-mocha"
  
 // Choose the base input mode of zellij.
 // Default: normal

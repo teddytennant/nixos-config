@@ -170,6 +170,17 @@
     };
   };
 
+  # delta - syntax-highlighting pager for git
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
+    options = {
+      navigate = true;
+      side-by-side = true;
+      line-numbers = true;
+    };
+  };
+
   # basic configuration of git
   programs.git = {
     enable = true;
@@ -208,11 +219,6 @@
     enable = true;
     enableBashIntegration = true;
     enableFishIntegration = true;
-  };
-
-  # tmux - terminal multiplexer
-  programs.tmux = {
-    enable = true;
   };
 
   # alacritty - a cross-platform, GPU-accelerated terminal emulator
