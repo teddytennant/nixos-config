@@ -5,8 +5,8 @@ wtf:
       focused: orange
       normal: gray
   grid:
-    columns: [32, 32, 32]
-    rows: [10, 10, 10]
+    columns: [45, 45, 45]
+    rows: [13, 13]
   refreshInterval: 1
   mods:
     resources:
@@ -16,7 +16,7 @@ wtf:
         top: 0
         left: 0
         height: 1
-        width: 2
+        width: 1
       refreshInterval: 1
     disk:
       type: cmdrunner
@@ -24,6 +24,18 @@ wtf:
       title: "Disk Usage"
       cmd: "df"
       args: ["-h", "--output=target,size,used,avail,pcent", "/", "/nix/store"]
+      position:
+        top: 0
+        left: 1
+        height: 1
+        width: 1
+      refreshInterval: 30
+    sysinfo:
+      type: cmdrunner
+      enabled: true
+      title: "System Info"
+      cmd: "fastfetch"
+      args: ["--pipe"]
       position:
         top: 0
         left: 2
@@ -66,27 +78,3 @@ wtf:
         height: 1
         width: 1
       refreshInterval: 10
-    nixgc:
-      type: cmdrunner
-      enabled: true
-      title: "Nix GC Timer"
-      cmd: "systemctl"
-      args: ["status", "nix-gc.timer", "--no-pager"]
-      position:
-        top: 2
-        left: 0
-        height: 1
-        width: 1
-      refreshInterval: 60
-    uptime:
-      type: cmdrunner
-      enabled: true
-      title: "System Info"
-      cmd: "fastfetch"
-      args: ["--pipe"]
-      position:
-        top: 2
-        left: 1
-        height: 1
-        width: 2
-      refreshInterval: 30
