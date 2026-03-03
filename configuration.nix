@@ -17,6 +17,19 @@
   # Enable experimental features
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+  # Automatic garbage collection
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+  };
+
+  # Deduplicate nix store
+  nix.optimise = {
+    automatic = true;
+    dates = [ "weekly" ];
+  };
+
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -168,10 +181,73 @@
     };
   };
 
+  # Homepage dashboard
+  services.homepage-dashboard = {
+    enable = true;
+    listenPort = 8082;
+    settings = {
+      title = "Gradient";
+      favicon = "https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/nixos.png";
+      theme = "dark";
+      color = "slate";
+      headerStyle = "clean";
+    };
+    services = [
+      {
+        "Services" = [
+          {
+            "Ollama" = {
+              icon = "ollama";
+              href = "http://{{HOMEPAGE_VAR_HOST}}:11434";
+              description = "Local LLM inference";
+              widget = {
+                type = "ollama";
+                url = "http://localhost:11434";
+              };
+            };
+          }
+          {
+            "Syncthing" = {
+              icon = "syncthing";
+              href = "http://{{HOMEPAGE_VAR_HOST}}:8384";
+              description = "File synchronisation";
+            };
+          }
+        ];
+      }
+      {
+        "Infrastructure" = [
+          {
+            "Tailscale" = {
+              icon = "tailscale";
+              href = "https://login.tailscale.com/admin/machines";
+              description = "Mesh VPN";
+            };
+          }
+          {
+            "SSH" = {
+              icon = "terminal";
+              description = "OpenSSH server";
+            };
+          }
+        ];
+      }
+    ];
+    widgets = [
+      { resources = { cpu = true; memory = true; disk = "/"; }; }
+      {
+        search = {
+          provider = "duckduckgo";
+          target = "_blank";
+        };
+      }
+    ];
+  };
+
   # Firewall — enabled by default, allow Tailscale and Syncthing
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [ 22000 ]; # Syncthing transfer
+    allowedTCPPorts = [ 8082 22000 ]; # Homepage dashboard, Syncthing transfer
     allowedUDPPorts = [ 22000 21027 ]; # Syncthing transfer + discovery
   };
 
