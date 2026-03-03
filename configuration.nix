@@ -131,7 +131,8 @@
     openrgb
     cmatrix
     ghostty # Terminfo for Ghostty terminal (needed for SSH from Mac)
-    wtfutil # Terminal dashboard
+    btop # Terminal dashboard (responsive, CPU/RAM/temp/disk/network)
+    lm_sensors # Hardware temperature sensors
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
