@@ -131,6 +131,7 @@
     openrgb
     cmatrix
     ghostty # Terminfo for Ghostty terminal (needed for SSH from Mac)
+    wtfutil # Terminal dashboard
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -181,73 +182,10 @@
     };
   };
 
-  # Homepage dashboard
-  services.homepage-dashboard = {
-    enable = true;
-    listenPort = 8082;
-    settings = {
-      title = "Gradient";
-      favicon = "https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/nixos.png";
-      theme = "dark";
-      color = "slate";
-      headerStyle = "clean";
-    };
-    services = [
-      {
-        "Services" = [
-          {
-            "Ollama" = {
-              icon = "ollama";
-              href = "http://{{HOMEPAGE_VAR_HOST}}:11434";
-              description = "Local LLM inference";
-              widget = {
-                type = "ollama";
-                url = "http://localhost:11434";
-              };
-            };
-          }
-          {
-            "Syncthing" = {
-              icon = "syncthing";
-              href = "http://{{HOMEPAGE_VAR_HOST}}:8384";
-              description = "File synchronisation";
-            };
-          }
-        ];
-      }
-      {
-        "Infrastructure" = [
-          {
-            "Tailscale" = {
-              icon = "tailscale";
-              href = "https://login.tailscale.com/admin/machines";
-              description = "Mesh VPN";
-            };
-          }
-          {
-            "SSH" = {
-              icon = "terminal";
-              description = "OpenSSH server";
-            };
-          }
-        ];
-      }
-    ];
-    widgets = [
-      { resources = { cpu = true; memory = true; disk = "/"; }; }
-      {
-        search = {
-          provider = "duckduckgo";
-          target = "_blank";
-        };
-      }
-    ];
-  };
-
   # Firewall — enabled by default, allow Tailscale and Syncthing
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [ 8082 22000 ]; # Homepage dashboard, Syncthing transfer
+    allowedTCPPorts = [ 22000 ]; # Syncthing transfer
     allowedUDPPorts = [ 22000 21027 ]; # Syncthing transfer + discovery
   };
 
