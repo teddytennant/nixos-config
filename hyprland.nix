@@ -96,7 +96,7 @@
 
       bind = [
         "$mod, Return, exec, ghostty"
-        "$mod, Space, exec, fuzzel"
+        "$mod, Space, exec, rofi -show drun -show-icons"
         "$mod, Q, killactive,"
         "$mod SHIFT, E, exit,"
         "$mod, F, fullscreen,"

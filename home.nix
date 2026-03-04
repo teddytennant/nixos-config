@@ -100,7 +100,7 @@
     slurp
     mako
     swww
-    ulauncher
+    rofi
     brave
 
     # messaging

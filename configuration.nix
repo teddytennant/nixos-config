@@ -156,7 +156,7 @@
     ghostty # Terminfo for Ghostty terminal (needed for SSH from Mac)
     btop # Terminal dashboard (responsive, CPU/RAM/temp/disk/network)
     lm_sensors # Hardware temperature sensors
-    fuzzel # Wayland-native app launcher
+    rofi # Wayland-native app launcher
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
