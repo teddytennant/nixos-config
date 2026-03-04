@@ -54,7 +54,7 @@
         };
 
         memory = {
-          format = "󰍛 {percentage}%";
+          format = "󰍛 {used:0.1f} GB";
           interval = 5;
         };
 
