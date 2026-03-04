@@ -8,6 +8,13 @@
   home.username = "gradient";
   home.homeDirectory = "/home/gradient";
 
+  home.pointerCursor = {
+    name = "macOS";
+    package = pkgs.apple-cursor;
+    size = 24;
+    gtk.enable = true;
+  };
+
   # Link the configuration file in current directory to the specified location in home directory
   # home.file.".config/i3/wallpaper.jpg".source = ./wallpaper.jpg;
 
