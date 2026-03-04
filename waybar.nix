@@ -77,7 +77,7 @@
 
       window#waybar {
         background: @base;
-        color: @subtext0;
+        color: @text;
       }
 
       #workspaces,
@@ -101,35 +101,11 @@
       }
 
       #workspaces button.active {
-        color: @lavender;
+        color: @text;
       }
 
       #workspaces button:hover {
         color: @text;
-      }
-
-      #clock {
-        color: @text;
-      }
-
-      #temperature {
-        color: @green;
-      }
-
-      #temperature.critical {
-        color: @red;
-      }
-
-      #memory {
-        color: @peach;
-      }
-
-      #network {
-        color: @blue;
-      }
-
-      #bluetooth {
-        color: @lavender;
       }
     '';
   };
