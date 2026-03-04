@@ -101,6 +101,7 @@
     mako
     swww
     ulauncher
+    brave
 
     # messaging
     signal-cli
