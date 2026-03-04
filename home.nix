@@ -1,6 +1,10 @@
 { config, lib, pkgs, ... }:
 
 {
+  imports = [
+    ./hyprland.nix
+    ./waybar.nix
+  ];
   home.username = "gradient";
   home.homeDirectory = "/home/gradient";
 
@@ -89,6 +93,14 @@
     ethtool
     pciutils # lspci
     usbutils # lsusb
+
+    # desktop / Wayland
+    wl-clipboard
+    grim
+    slurp
+    mako
+    swww
+    ulauncher
 
     # messaging
     signal-cli
