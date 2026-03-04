@@ -105,8 +105,8 @@
     wl-clipboard
     grim
     slurp
-    mako
     swww
+    libnotify
     rofi
     brave
 
@@ -188,6 +188,39 @@
       deny = [
         "Read(file_path=**/.env)"
       ];
+    };
+  };
+
+  # mako - Wayland notification daemon (Catppuccin Mocha)
+  services.mako = {
+    enable = true;
+    settings = {
+      "" = {
+        font = "JetBrainsMono Nerd Font 11";
+        background-color = "#1e1e2edd";
+        text-color = "#cdd6f4";
+        border-color = "#b4befe";
+        progress-color = "over #313244";
+        border-size = 2;
+        border-radius = 0;
+        padding = "12";
+        margin = "14";
+        default-timeout = 5000;
+        max-visible = 3;
+        layer = "overlay";
+        anchor = "top-right";
+        width = 350;
+        height = 120;
+        icon-path = "";
+        max-icon-size = 48;
+      };
+      "urgency=low" = {
+        border-color = "#6c7086";
+      };
+      "urgency=critical" = {
+        border-color = "#f38ba8";
+        default-timeout = 0;
+      };
     };
   };
 
