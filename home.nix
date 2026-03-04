@@ -111,6 +111,7 @@
     brave
 
     # messaging
+    signal-desktop
     signal-cli
     # Patch scli: urwid 3.x uses EpollSelector by default, which fails with
     # EPERM on certain fds. Force PollSelector instead (urwid#1025).
