@@ -12,7 +12,7 @@
 
         modules-left = [ "hyprland/workspaces" ];
         modules-center = [ "clock" ];
-        modules-right = [ "network" "bluetooth" "cpu" "temperature" "memory" "battery" ];
+        modules-right = [ "network" "bluetooth" "cpu" "temperature" "memory" ];
 
         "hyprland/workspaces" = {
           format = "{id}";
@@ -58,12 +58,7 @@
           interval = 5;
         };
 
-        battery = {
-          format = "{icon} {capacity}%";
-          format-icons = [ "󰂎" "󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰂂" "󰁹" ];
-          format-charging = "󰂄 {capacity}%";
-          interval = 30;
-        };
+
       };
     };
 
@@ -99,8 +94,7 @@
       #temperature,
       #memory,
       #network,
-      #bluetooth,
-      #battery {
+      #bluetooth {
         background: transparent;
         padding: 0 10px;
       }
