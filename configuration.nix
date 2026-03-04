@@ -74,6 +74,18 @@
     };
   };
 
+  # Bluetooth
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+    settings = {
+      General = {
+        JustWorksRepairing = "always";
+      };
+    };
+  };
+  services.blueman.enable = true;
+
   # PipeWire audio
   services.pipewire = {
     enable = true;
@@ -144,6 +156,7 @@
     ghostty # Terminfo for Ghostty terminal (needed for SSH from Mac)
     btop # Terminal dashboard (responsive, CPU/RAM/temp/disk/network)
     lm_sensors # Hardware temperature sensors
+    fuzzel # Wayland-native app launcher
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

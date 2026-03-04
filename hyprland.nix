@@ -96,7 +96,7 @@
 
       bind = [
         "$mod, Return, exec, ghostty"
-        "$mod, Space, exec, ulauncher-toggle"
+        "$mod, Space, exec, fuzzel"
         "$mod, Q, killactive,"
         "$mod SHIFT, E, exit,"
         "$mod, F, fullscreen,"
