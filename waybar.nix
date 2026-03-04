@@ -12,12 +12,28 @@
 
         modules-left = [ "hyprland/workspaces" ];
         modules-center = [ "clock" ];
-        modules-right = [ "temperature" "memory" ];
+        modules-right = [ "network" "bluetooth" "temperature" "memory" ];
 
         "hyprland/workspaces" = {
           format = "{id}";
           on-click = "activate";
           sort-by-number = true;
+          persistent-workspaces = {
+            "*" = 10;
+          };
+        };
+
+        network = {
+          format-wifi = "{essid}";
+          format-disconnected = "offline";
+          tooltip-format-wifi = "{signalStrength}% {ipaddr}";
+        };
+
+        bluetooth = {
+          format-on = "bt on";
+          format-off = "bt off";
+          format-connected = "bt {device_alias}";
+          tooltip-format-connected = "{device_enumerate}";
         };
 
         clock = {
@@ -41,7 +57,9 @@
     style = ''
       @define-color base      #1e1e2e;
       @define-color surface0  #313244;
+      @define-color surface2  #585b70;
       @define-color overlay0  #6c7086;
+      @define-color blue      #89b4fa;
       @define-color text      #cdd6f4;
       @define-color subtext0  #a6adc8;
       @define-color lavender  #b4befe;
@@ -65,15 +83,21 @@
       #workspaces,
       #clock,
       #temperature,
-      #memory {
+      #memory,
+      #network,
+      #bluetooth {
         background: transparent;
         padding: 0 10px;
       }
 
       #workspaces button {
-        color: @overlay0;
+        color: @surface2;
         padding: 0 5px;
         background: transparent;
+      }
+
+      #workspaces button.empty {
+        color: @surface0;
       }
 
       #workspaces button.active {
@@ -98,6 +122,14 @@
 
       #memory {
         color: @peach;
+      }
+
+      #network {
+        color: @blue;
+      }
+
+      #bluetooth {
+        color: @lavender;
       }
     '';
   };
