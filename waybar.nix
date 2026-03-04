@@ -12,7 +12,7 @@
 
         modules-left = [ "hyprland/workspaces" ];
         modules-center = [ "clock" ];
-        modules-right = [ "network" "bluetooth" "cpu" "temperature" "memory" ];
+        modules-right = [ "network" "bluetooth" "temperature" "cpu" "memory" ];
 
         "hyprland/workspaces" = {
           format = "{id}";
