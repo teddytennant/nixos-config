@@ -12,7 +12,7 @@
 
         modules-left = [ "hyprland/workspaces" ];
         modules-center = [ "clock" ];
-        modules-right = [ "network" "bluetooth" "temperature" "cpu" "memory" ];
+        modules-right = [ "network" "bluetooth" "cpu" "memory" ];
 
         "hyprland/workspaces" = {
           format = "{id}";
@@ -47,11 +47,6 @@
           tooltip-format = "{:%Y-%m-%d}";
         };
 
-        temperature = {
-          format = " {temperatureC}°C";
-          critical-threshold = 80;
-          format-critical = " {temperatureC}°C";
-        };
 
         memory = {
           format = "󰍛 {used:0.1f} GB";
@@ -91,7 +86,6 @@
       #workspaces,
       #clock,
       #cpu,
-      #temperature,
       #memory,
       #network,
       #bluetooth {
