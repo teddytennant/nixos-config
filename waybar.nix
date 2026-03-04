@@ -12,7 +12,7 @@
 
         modules-left = [ "hyprland/workspaces" ];
         modules-center = [ "clock" ];
-        modules-right = [ "network" "bluetooth" "temperature" "memory" ];
+        modules-right = [ "network" "bluetooth" "cpu" "temperature" "memory" "battery" ];
 
         "hyprland/workspaces" = {
           format = "{id}";
@@ -24,32 +24,45 @@
         };
 
         network = {
-          format-wifi = "{essid}";
-          format-disconnected = "offline";
+          format-wifi = "󰤨 {essid}";
+          format-disconnected = "󰤭 offline";
+          format-ethernet = "󰈀 {ipaddr}";
           tooltip-format-wifi = "{signalStrength}% {ipaddr}";
         };
 
         bluetooth = {
-          format-on = "bt on";
-          format-off = "bt off";
-          format-connected = "bt {device_alias}";
+          format-on = "󰂯";
+          format-off = "󰂲";
+          format-connected = "󰂱 {device_alias}";
           tooltip-format-connected = "{device_enumerate}";
         };
 
+        cpu = {
+          format = " {usage}%";
+          interval = 5;
+        };
+
         clock = {
-          format = "{:%a %b %d  %I:%M %p}";
+          format = "󰥔 {:%a %b %d  %I:%M %p}";
           tooltip-format = "{:%Y-%m-%d}";
         };
 
         temperature = {
-          format = "{temperatureC}°C";
+          format = " {temperatureC}°C";
           critical-threshold = 80;
-          format-critical = "{temperatureC}°C";
+          format-critical = " {temperatureC}°C";
         };
 
         memory = {
-          format = "{percentage}%";
+          format = "󰍛 {percentage}%";
           interval = 5;
+        };
+
+        battery = {
+          format = "{icon} {capacity}%";
+          format-icons = [ "󰂎" "󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰂂" "󰁹" ];
+          format-charging = "󰂄 {capacity}%";
+          interval = 30;
         };
       };
     };
@@ -82,10 +95,12 @@
 
       #workspaces,
       #clock,
+      #cpu,
       #temperature,
       #memory,
       #network,
-      #bluetooth {
+      #bluetooth,
+      #battery {
         background: transparent;
         padding: 0 10px;
       }
