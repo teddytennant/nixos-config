@@ -151,7 +151,7 @@
       # ── Autostart ─────────────────────────────────────────────
       exec-once = [
         "waybar"
-        "swww-daemon"
+        "swww-daemon && sleep 1 && swww img ~/wallpaper.webp"
         "mako"
       ];
 
