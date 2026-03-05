@@ -187,12 +187,6 @@
       # ── Window rules ─────────────────────────────────────────
       windowrule = [
         "opacity 0.90 0.85, match:class brave-browser"
-        "float on, match:class bluetooth-tui"
-        "size 600 400, match:class bluetooth-tui"
-        "center on, match:class bluetooth-tui"
-        "float on, match:class wifi-tui"
-        "size 600 400, match:class wifi-tui"
-        "center on, match:class wifi-tui"
       ];
 
       # ── Misc ──────────────────────────────────────────────────
