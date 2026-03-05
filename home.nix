@@ -110,6 +110,9 @@
     rofi
     brave
 
+    # knowledge management
+    obsidian
+
     # messaging
     signal-desktop
     signal-cli
