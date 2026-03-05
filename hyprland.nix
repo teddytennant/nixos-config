@@ -185,14 +185,14 @@
       ];
 
       # ── Window rules ─────────────────────────────────────────
-      windowrulev2 = [
-        "opacity 0.90 0.85, class:brave-browser"
-        "float, class:bluetooth-tui"
-        "size 600 400, class:bluetooth-tui"
-        "center, class:bluetooth-tui"
-        "float, class:wifi-tui"
-        "size 600 400, class:wifi-tui"
-        "center, class:wifi-tui"
+      windowrule = [
+        "opacity 0.90 0.85, match:class brave-browser"
+        "float on, match:class bluetooth-tui"
+        "size 600 400, match:class bluetooth-tui"
+        "center on, match:class bluetooth-tui"
+        "float on, match:class wifi-tui"
+        "size 600 400, match:class wifi-tui"
+        "center on, match:class wifi-tui"
       ];
 
       # ── Misc ──────────────────────────────────────────────────
