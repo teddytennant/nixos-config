@@ -35,6 +35,12 @@
       "$mantle"    = "rgb(181825)";
       "$crust"     = "rgb(11111b)";
 
+      # ── Environment ────────────────────────────────────────────
+      env = [
+        "XCURSOR_THEME,macOS"
+        "XCURSOR_SIZE,24"
+      ];
+
       # ── Cursor ─────────────────────────────────────────────────
       cursor = {
         inactive_timeout = 5;
@@ -57,8 +63,8 @@
         inactive_opacity = 0.92;
         blur = {
           enabled = true;
-          size = 5;
-          passes = 3;
+          size = 3;
+          passes = 1;
           new_optimizations = true;
         };
         shadow = {
@@ -88,6 +94,7 @@
       input = {
         follow_mouse = 1;
         sensitivity = 0;
+        natural_scroll = true;
       };
 
       # ── Dwindle layout ────────────────────────────────────────
@@ -101,13 +108,16 @@
 
       bind = [
         "$mod, Return, exec, ghostty"
-        "$mod, Space, exec, rofi -show drun -show-icons"
+        "$mod, Space, exec, rofi -show drun -show-icons -auto-select"
         "$mod, Q, killactive,"
         "$mod SHIFT, E, exit,"
         "$mod, F, fullscreen,"
-        "$mod, V, togglefloating,"
+        "$mod, bracketleft, togglefloating,"
         "$mod, P, pseudo,"
         "$mod, S, togglesplit,"
+        "$mod, C, exec, wtype -M ctrl -P c -p c -m ctrl"
+        "$mod, V, exec, wtype -M ctrl -P v -p v -m ctrl"
+        "$mod, B, exec, brave"
 
         # Move focus
         "$mod, H, movefocus, l"
@@ -137,9 +147,28 @@
         "$mod SHIFT, 8, movetoworkspace, 8"
         "$mod SHIFT, 9, movetoworkspace, 9"
 
+        # Screenshot (region select → clipboard)
+        "CTRL SHIFT, 4, exec, grim -g \"$(slurp)\" - | wl-copy"
+
+        # Lock screen
+        "CTRL ALT, Q, exec, hyprlock"
+
         # Scroll through workspaces
         "$mod, mouse_down, workspace, e+1"
         "$mod, mouse_up, workspace, e-1"
+      ];
+
+      # Volume / media (triggers swayosd overlay)
+      bindel = [
+        ", XF86AudioRaiseVolume, exec, swayosd-client --output-volume raise"
+        ", XF86AudioLowerVolume, exec, swayosd-client --output-volume lower"
+      ];
+
+      bindl = [
+        ", XF86AudioMute, exec, swayosd-client --output-volume mute-toggle"
+        ", XF86AudioPlay, exec, playerctl play-pause"
+        ", XF86AudioNext, exec, playerctl next"
+        ", XF86AudioPrev, exec, playerctl previous"
       ];
 
       # Move/resize with mouse
@@ -150,9 +179,20 @@
 
       # ── Autostart ─────────────────────────────────────────────
       exec-once = [
+        "swayosd-server"
         "waybar"
         "swww-daemon && sleep 1 && swww img ~/wallpaper.webp"
-        "mako"
+      ];
+
+      # ── Window rules ─────────────────────────────────────────
+      windowrule = [
+        "opacity 0.90 0.85, match:class brave-browser"
+        "float, match:class bluetooth-tui"
+        "size 600 400, match:class bluetooth-tui"
+        "center, match:class bluetooth-tui"
+        "float, match:class wifi-tui"
+        "size 600 400, match:class wifi-tui"
+        "center, match:class wifi-tui"
       ];
 
       # ── Misc ──────────────────────────────────────────────────

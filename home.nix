@@ -102,6 +102,9 @@
     usbutils # lsusb
 
     # desktop / Wayland
+    playerctl
+    swayosd
+    wtype
     wl-clipboard
     grim
     slurp
@@ -114,8 +117,10 @@
     obsidian
 
     # messaging
+    hyprlock
     signal-desktop
     signal-cli
+    bluetuith
     # Patch scli: urwid 3.x uses EpollSelector by default, which fails with
     # EPERM on certain fds. Force PollSelector instead (urwid#1025).
     (scli.overrideAttrs (old: {
@@ -226,6 +231,100 @@
       };
     };
   };
+
+  # swayosd - Catppuccin Mocha volume/brightness OSD
+  home.file.".config/swayosd/style.css".text = ''
+    window {
+      background: alpha(#1e1e2e, 0.85);
+      border-radius: 8px;
+      border: 2px solid #b4befe;
+      padding: 12px 20px;
+      color: #cdd6f4;
+    }
+
+    progressbar:disabled,
+    image:disabled {
+      opacity: 0.5;
+    }
+
+    progressbar {
+      min-height: 6px;
+      border-radius: 999px;
+      background: transparent;
+    }
+
+    trough {
+      min-height: 6px;
+      border-radius: 999px;
+      background: #313244;
+    }
+
+    progress {
+      min-height: 6px;
+      border-radius: 999px;
+      background: #b4befe;
+    }
+  '';
+
+  # hyprlock - Catppuccin Mocha lock screen
+  home.file.".config/hypr/hyprlock.conf".text = ''
+    general {
+      hide_cursor = true
+      grace = 0
+    }
+
+    background {
+      monitor =
+      path = /home/gradient/wallpaper.webp
+      blur_passes = 3
+      blur_size = 6
+      brightness = 0.6
+    }
+
+    input-field {
+      monitor =
+      size = 300, 50
+      outline_thickness = 2
+      dots_size = 0.25
+      dots_spacing = 0.3
+      dots_center = true
+      outer_color = rgb(b4befe)
+      inner_color = rgb(1e1e2e)
+      font_color = rgb(cdd6f4)
+      fade_on_empty = false
+      placeholder_text = <span foreground="##6c7086">password</span>
+      hide_input = false
+      check_color = rgb(a6e3a1)
+      fail_color = rgb(f38ba8)
+      fail_text = <span foreground="##f38ba8">$FAIL</span>
+      capslock_color = rgb(fab387)
+      position = 0, -100
+      halign = center
+      valign = center
+    }
+
+    label {
+      monitor =
+      text = $TIME
+      color = rgb(cdd6f4)
+      font_size = 90
+      font_family = JetBrainsMono Nerd Font
+      position = 0, 100
+      halign = center
+      valign = center
+    }
+
+    label {
+      monitor =
+      text = cmd[update:3600000] date +"%A, %B %d"
+      color = rgb(b4befe)
+      font_size = 20
+      font_family = JetBrainsMono Nerd Font
+      position = 0, 30
+      halign = center
+      valign = center
+    }
+  '';
 
   # delta - syntax-highlighting pager for git
   programs.delta = {
