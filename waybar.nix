@@ -28,7 +28,7 @@
           format-disconnected = "󰤭 offline";
           format-ethernet = "󰈀 {ipaddr}";
           tooltip-format-wifi = "{signalStrength}% {ipaddr}";
-          on-click = "networkmanager_dmenu";
+          on-click = "ghostty --class=wifi-tui -e impala";
         };
 
         bluetooth = {
@@ -36,7 +36,7 @@
           format-off = "󰂲";
           format-connected = "󰂱 {device_alias}";
           tooltip-format-connected = "{device_enumerate}";
-          on-click = "rofi-bluetooth";
+          on-click = "ghostty --class=bluetooth-tui -e bluetui";
         };
 
         cpu = {

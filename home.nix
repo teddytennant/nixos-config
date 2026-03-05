@@ -120,9 +120,8 @@
     hyprlock
     signal-desktop
     signal-cli
-    bluetuith
-    rofi-bluetooth
-    networkmanager_dmenu
+    bluetui
+    impala
     # Patch scli: urwid 3.x uses EpollSelector by default, which fails with
     # EPERM on certain fds. Force PollSelector instead (urwid#1025).
     (scli.overrideAttrs (old: {
@@ -200,15 +199,6 @@
       ];
     };
   };
-
-  # networkmanager_dmenu - use rofi as the menu
-  home.file.".config/networkmanager-dmenu/config.ini".text = ''
-    [dmenu]
-    dmenu_command = rofi -dmenu -i
-    [editor]
-    terminal = ghostty
-    gui_if_available = False
-  '';
 
   # mako - Wayland notification daemon (Catppuccin Mocha)
   services.mako = {
