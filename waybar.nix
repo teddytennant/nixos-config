@@ -19,7 +19,7 @@
           on-click = "activate";
           sort-by-number = true;
           persistent-workspaces = {
-            "*" = 10;
+            "*" = 9;
           };
         };
 
