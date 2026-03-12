@@ -58,28 +58,178 @@ superfile-latest.nix      # Custom derivation for latest Superfile
 - Passwordless sudo for the `gradient` user
 - nix-ld enabled for dynamically linked executables
 
-## Setup on a Fresh NixOS Install
+## Setup on a Fresh Machine (From Scratch)
 
-### 1. Boot into a minimal NixOS installation
+This walks you through everything — from downloading NixOS to a fully working system with this config. Nothing is assumed except a working internet connection.
 
-Complete the standard NixOS installer. You should have a working system with networking and a user account.
+---
 
-### 2. Install git (temporarily)
+### 1. Download the NixOS ISO
+
+Go to [nixos.org/download](https://nixos.org/download/) and download the **NixOS Minimal ISO image** (under "NixOS: the Linux distribution" → "Minimal ISO image"). Pick the 64-bit Intel/AMD version (`x86_64`).
+
+> **Why minimal?** This config replaces everything the graphical installer would set up anyway. The minimal ISO is smaller and faster.
+
+### 2. Create a bootable USB
+
+Flash the ISO to a USB drive using one of these tools:
+
+| OS | Tool |
+|---|---|
+| Windows | [Rufus](https://rufus.ie) or [balenaEtcher](https://etcher.balena.io) |
+| macOS | [balenaEtcher](https://etcher.balena.io) or `dd` (see below) |
+| Linux | [balenaEtcher](https://etcher.balena.io) or `dd` (see below) |
+
+**Using `dd` on macOS/Linux** (replace `/dev/sdX` with your USB device — use `lsblk` on Linux or `diskutil list` on macOS to find it):
 
 ```bash
-nix-shell -p git
+sudo dd if=nixos-minimal-*.iso of=/dev/sdX bs=4M status=progress
+sync
 ```
 
-### 3. Clone this repo to your home directory
+> **Warning:** Double-check the device name. `dd` will overwrite whatever you point it at with zero confirmation.
+
+### 3. Boot from the USB
+
+1. Plug the USB into the target machine
+2. Restart and enter the BIOS/UEFI boot menu (usually by pressing **F12**, **F2**, **Del**, or **Esc** during boot — depends on your motherboard)
+3. Select the USB drive as the boot device
+4. NixOS will boot into a root terminal
+
+### 4. Connect to the internet
+
+**Wired (ethernet):** Should work automatically. Verify with:
 
 ```bash
+ping -c 3 nixos.org
+```
+
+**Wi-Fi:**
+
+```bash
+# List wireless interfaces
+iwconfig
+
+# Connect (replace with your network name and password)
+wpa_supplicant -B -i wlan0 -c <(wpa_passphrase "YourNetworkName" "YourPassword")
+dhcpcd wlan0
+
+# Verify
+ping -c 3 nixos.org
+```
+
+### 5. Partition and format the disk
+
+> **Warning:** This erases everything on the target disk. Make sure you pick the right one.
+
+Find your disk:
+
+```bash
+lsblk
+```
+
+Look for your main drive (e.g. `nvme0n1` for NVMe, `sda` for SATA). The examples below use `nvme0n1` — **replace this with your actual disk**.
+
+#### Partition the disk
+
+```bash
+# Open the partitioner
+parted /dev/nvme0n1 -- mklabel gpt
+
+# Create the EFI boot partition (512MB)
+parted /dev/nvme0n1 -- mkpart ESP fat32 1MB 512MB
+parted /dev/nvme0n1 -- set 1 esp on
+
+# Create the root partition (rest of the disk)
+parted /dev/nvme0n1 -- mkpart primary 512MB 100%
+```
+
+#### Format the partitions
+
+```bash
+# Format the boot partition as FAT32
+mkfs.fat -F 32 -n boot /dev/nvme0n1p1
+
+# Format the root partition as ext4
+mkfs.ext4 -L nixos /dev/nvme0n1p2
+```
+
+#### Mount the partitions
+
+```bash
+mount /dev/disk/by-label/nixos /mnt
+mkdir -p /mnt/boot
+mount /dev/disk/by-label/boot /mnt/boot
+```
+
+### 6. Generate the base NixOS config
+
+```bash
+nixos-generate-config --root /mnt
+```
+
+This creates `/mnt/etc/nixos/configuration.nix` and `/mnt/etc/nixos/hardware-configuration.nix`. You only need the hardware file — the rest comes from this repo.
+
+### 7. Install a minimal NixOS first
+
+Before cloning this config, you need a basic working system with a user account. Edit the generated config to set up the bare minimum:
+
+```bash
+nano /mnt/etc/nixos/configuration.nix
+```
+
+Make sure it includes at a minimum:
+
+```nix
+{ config, pkgs, ... }:
+{
+  imports = [ ./hardware-configuration.nix ];
+
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  networking.hostName = "gradient";
+
+  users.users.gradient = {
+    isNormalUser = true;
+    extraGroups = [ "wheel" ];
+    initialPassword = "changeme";
+  };
+
+  environment.systemPackages = with pkgs; [ git ];
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  system.stateVersion = "24.11"; # Use the version the installer generated
+}
+```
+
+> **Important:** Set `system.stateVersion` to whatever the installer generated — don't change it.
+
+Now install:
+
+```bash
+nixos-install
+```
+
+When prompted, set the root password. Then reboot:
+
+```bash
+reboot
+```
+
+Remove the USB drive when the machine restarts.
+
+### 8. Log in and clone this config
+
+Log in as `gradient` (password: `changeme` or whatever you set).
+
+```bash
+# Clone the config into your home directory
 cd ~
 git clone https://github.com/teddytennant/nixos-config.git temp-config
-```
 
-Move the files into your home directory (the flake expects to live at `/home/gradient`):
-
-```bash
+# Move everything into place
 shopt -s dotglob
 mv temp-config/* ~/
 mv temp-config/.git ~/
@@ -87,37 +237,64 @@ mv temp-config/.gitignore ~/
 rm -r temp-config
 ```
 
-### 4. Replace the hardware configuration
+### 9. Replace the hardware configuration
 
-The `hardware-configuration.nix` in this repo is specific to the original machine. Replace it with your own:
+The `hardware-configuration.nix` in this repo is specific to the original machine. Generate one for your hardware:
 
 ```bash
 sudo nixos-generate-config --show-hardware-config > ~/hardware-configuration.nix
 ```
 
-### 5. Enable flakes (if not already enabled)
+> This file is `.gitignore`-d so it won't overwrite the repo version when you commit.
 
-If your fresh install doesn't have flakes enabled yet, temporarily enable them:
-
-```bash
-export NIX_CONFIG="experimental-features = nix-command flakes"
-```
-
-### 6. Build and switch
+### 10. Build and switch to the full config
 
 ```bash
 sudo nixos-rebuild switch --flake /home/gradient#gradient
 ```
 
-### 7. Post-install
+This will download and build everything — Hyprland, Neovim, Fish, all system packages and services. It takes a while on the first run.
 
-- Log out and back in (or reboot) to pick up Fish shell and all environment changes
-- Run `gh auth login` to authenticate GitHub CLI
-- Run `tailscale up` to connect to your Tailscale network
-- Neovim plugins are already installed via Nix — just run `nvim`
-- Copilot: run `:Copilot auth` inside Neovim to authenticate
+> **If flakes aren't enabled yet** (you'll get an error about "experimental feature"), run this first:
+> ```bash
+> export NIX_CONFIG="experimental-features = nix-command flakes"
+> ```
+> Then re-run the `nixos-rebuild` command above.
+
+### 11. Reboot
+
+```bash
+sudo reboot
+```
+
+### 12. Post-install setup
+
+After rebooting, log in and take care of these one-time setup steps:
+
+```bash
+# Change your password from the temporary one
+passwd
+
+# Authenticate GitHub CLI
+gh auth login
+
+# Connect to Tailscale
+sudo tailscale up
+
+# Open Neovim (plugins are pre-installed via Nix, nothing to wait for)
+nvim
+
+# Inside Neovim, authenticate Copilot
+# Run the Ex command:   :Copilot auth
+```
+
+Syncthing, Ollama, and OpenRGB services start automatically — no action needed.
+
+---
 
 ## Rebuilding After Changes
+
+After editing any `.nix` file:
 
 ```bash
 sudo nixos-rebuild switch --flake /home/gradient#gradient
