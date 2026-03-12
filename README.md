@@ -68,7 +68,7 @@ This walks you through everything — from downloading NixOS to a fully working 
 
 Go to [nixos.org/download](https://nixos.org/download/) and download the **NixOS Minimal ISO image** (under "NixOS: the Linux distribution" → "Minimal ISO image"). Pick the 64-bit Intel/AMD version (`x86_64`).
 
-> **Why minimal?** This config replaces everything the graphical installer would set up anyway. The minimal ISO is smaller and faster.
+> **Why minimal instead of graphical?** This config replaces everything the graphical installer would set up. The minimal ISO is smaller, faster, and gives you full control over disk partitioning — which matters a lot if you're dual-booting. The graphical installer's partitioner can be unreliable when you need to preserve existing partitions.
 
 ### 2. Create a bootable USB
 
@@ -120,8 +120,6 @@ ping -c 3 nixos.org
 
 ### 5. Partition and format the disk
 
-> **Warning:** This erases everything on the target disk. Make sure you pick the right one.
-
 Find your disk:
 
 ```bash
@@ -130,10 +128,19 @@ lsblk
 
 Look for your main drive (e.g. `nvme0n1` for NVMe, `sda` for SATA). The examples below use `nvme0n1` — **replace this with your actual disk**.
 
+Pick the option that matches your situation:
+
+---
+
+<details>
+<summary><strong>Option A: NixOS only (wipe the whole disk)</strong></summary>
+
+> **Warning:** This erases everything on the target disk. Make sure you pick the right one.
+
 #### Partition the disk
 
 ```bash
-# Open the partitioner
+# Create a fresh GPT partition table (wipes all existing partitions)
 parted /dev/nvme0n1 -- mklabel gpt
 
 # Create the EFI boot partition (512MB)
@@ -161,6 +168,160 @@ mount /dev/disk/by-label/nixos /mnt
 mkdir -p /mnt/boot
 mount /dev/disk/by-label/boot /mnt/boot
 ```
+
+</details>
+
+<details>
+<summary><strong>Option B: Dual boot alongside Windows</strong></summary>
+
+> **Important:** Install Windows **first** if you haven't already. Windows likes to own the bootloader and will overwrite NixOS's boot entry if installed after.
+
+Windows already created an EFI partition (usually 100MB, partition 1). You'll reuse that and add a NixOS root partition in the free space.
+
+#### Before you start
+
+Boot into Windows and shrink your main partition to make room for NixOS:
+
+1. Open **Disk Management** (right-click Start → Disk Management)
+2. Right-click your main Windows partition (usually `C:`) → **Shrink Volume**
+3. Shrink by however much space you want for NixOS (minimum ~50GB recommended, more is better)
+4. Leave the resulting free space **unallocated** — do not format it
+5. Shut down Windows (not restart — **shut down**, so it doesn't hold locks on the disk)
+
+Also make sure:
+- **Fast Startup** is disabled (Settings → Power → "Choose what the power buttons do" → uncheck "Turn on fast startup"). Fast Startup locks the disk and can corrupt data.
+- **BitLocker** is off on the partition you're shrinking, or you've saved your recovery key. NixOS can't read BitLocker-encrypted partitions.
+- **Secure Boot** — this config works with Secure Boot disabled. You can turn it off in BIOS if you run into boot issues.
+
+#### Find your partitions
+
+Now boot from the NixOS USB and identify the existing layout:
+
+```bash
+lsblk -f
+```
+
+You should see something like:
+
+```
+nvme0n1
+├─nvme0n1p1  vfat   EFI        # <-- Windows EFI partition (DO NOT format this)
+├─nvme0n1p2         Microsoft   # <-- Windows reserved (small, ignore it)
+├─nvme0n1p3  ntfs   Windows     # <-- Windows C: drive (DO NOT touch this)
+└─nvme0n1p4                     # <-- Free space (or it might not show up yet)
+```
+
+The partition numbers will vary. The key thing: identify which partition is the **EFI partition** (small, FAT32/vfat) and which is your **free space**.
+
+#### Create the NixOS root partition
+
+```bash
+# Create a new partition in the free space
+# Replace 'nvme0n1' with your disk and adjust the partition number
+parted /dev/nvme0n1 -- mkpart primary ext4 <START> 100%
+```
+
+For `<START>`, use the end point of the last existing partition. You can find this by running:
+
+```bash
+parted /dev/nvme0n1 -- print
+```
+
+Look at the "End" column of the last partition and use that value. For example, if the last partition ends at `200GB`:
+
+```bash
+parted /dev/nvme0n1 -- mkpart primary ext4 200GB 100%
+```
+
+#### Format only the NixOS partition
+
+```bash
+# Replace nvme0n1p4 with whatever partition number was created above
+# Check with: lsblk
+mkfs.ext4 -L nixos /dev/nvme0n1p4
+```
+
+> **Do NOT format the EFI partition.** Windows boot files live there. You'll mount it as-is.
+
+#### Mount the partitions
+
+```bash
+# Mount the new NixOS root partition
+mount /dev/disk/by-label/nixos /mnt
+
+# Mount the EXISTING Windows EFI partition (do NOT format it)
+mkdir -p /mnt/boot
+mount /dev/nvme0n1p1 /mnt/boot
+```
+
+> Replace `nvme0n1p1` with your actual EFI partition if it's different. You can confirm it's the right one: `file -sL /dev/nvme0n1p1` should say "DOS/MBR boot sector" and `ls /mnt/boot/EFI/Microsoft` should exist after mounting.
+
+</details>
+
+<details>
+<summary><strong>Option C: Dual boot alongside another Linux distro</strong></summary>
+
+The concept is the same as the Windows dual boot — reuse the existing EFI partition and create a new root partition in free space.
+
+#### Free up space from the existing distro
+
+Boot into your existing Linux and shrink its root partition. Use `gparted` (graphical) or do it from the NixOS live USB:
+
+```bash
+# Install gparted in the NixOS live environment
+nix-shell -p gparted
+gparted
+```
+
+Shrink the existing Linux root partition and leave unallocated space for NixOS (50GB+ recommended).
+
+#### Find your partitions
+
+```bash
+lsblk -f
+```
+
+Identify:
+- The **EFI partition** (small, FAT32/vfat, usually the first partition)
+- The **free space** where NixOS will go
+
+#### Create the NixOS root partition
+
+```bash
+# Find where free space starts
+parted /dev/nvme0n1 -- print
+
+# Create the partition (replace <START> with the end of the last partition)
+parted /dev/nvme0n1 -- mkpart primary ext4 <START> 100%
+```
+
+#### Format only the NixOS partition
+
+```bash
+# Replace nvme0n1p4 with your actual new partition number
+mkfs.ext4 -L nixos /dev/nvme0n1p4
+```
+
+> **Do NOT format the EFI partition.** The other distro's bootloader lives there.
+
+#### Mount the partitions
+
+```bash
+mount /dev/disk/by-label/nixos /mnt
+mkdir -p /mnt/boot
+mount /dev/nvme0n1p1 /mnt/boot   # existing EFI partition — do NOT format
+```
+
+</details>
+
+---
+
+> **After partitioning and mounting (all options):** Verify everything is mounted correctly before continuing:
+> ```bash
+> findmnt /mnt
+> findmnt /mnt/boot
+> ```
+> You should see your NixOS root on `/mnt` and the EFI partition on `/mnt/boot`.
 
 ### 6. Generate the base NixOS config
 
@@ -205,6 +366,8 @@ Make sure it includes at a minimum:
 ```
 
 > **Important:** Set `system.stateVersion` to whatever the installer generated — don't change it.
+
+> **Dual-boot note:** If you're dual-booting, `systemd-boot` automatically detects other operating systems on the EFI partition. After install, you'll see Windows / your other Linux distro in the boot menu alongside NixOS — no extra configuration needed.
 
 Now install:
 
@@ -289,6 +452,17 @@ nvim
 ```
 
 Syncthing, Ollama, and OpenRGB services start automatically — no action needed.
+
+**If dual-booting:** On first reboot, you should see a systemd-boot menu listing NixOS and your other OS(es). If the menu doesn't appear (it boots straight into one OS), hold **Space** during boot to force the menu. To change the default OS or timeout, edit `/boot/loader/loader.conf`:
+
+```bash
+sudo nano /boot/loader/loader.conf
+```
+
+```ini
+timeout 5        # seconds to wait at boot menu (0 = no menu unless you hold Space)
+default nixos-*  # or "auto-windows" to default to Windows
+```
 
 ---
 
