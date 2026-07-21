@@ -74,3 +74,7 @@ nh os switch
 - Secrets stay out of this repo (API keys, wifi 802.1X creds, SSH keys). `scripts/eduroam-setup` prompts interactively and writes to `/var/lib/iwd`.
 - Git `user.name` / `user.email` are not set in this config; configure them locally or in `home.nix`.
 - Passwordless sudo for `wheel` is intentional on this machine - tighten if that isn't what you want.
+
+## License
+
+[MIT](LICENSE) - use, copy, and modify freely.
