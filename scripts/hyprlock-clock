@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# hyprlock-clock — render a minimal analog clock PNG for the lockscreen.
+# Used as `reload_cmd` for the hyprlock image widget; prints path on stdout.
+set -euo pipefail
+
+out="$HOME/.cache/hyprlock/analog.png"
+mkdir -p "$(dirname "$out")"
+
+theme=$(cat "$HOME/.current-theme" 2>/dev/null || echo catppuccin)
+case "$theme" in
+    catppuccin|retro) accent="#b4befe"; text="#cdd6f4" ;;
+    grayscale|mono)   accent="#ffffff"; text="#e0e0e0" ;;
+    everforest)       accent="#a7c080"; text="#d3c6aa" ;;
+    overman)          accent="#e8dcc0"; text="#f0e6cc" ;;
+    fight)            accent="#e53030"; text="#f0f0f5" ;;
+    *)                accent="#b4befe"; text="#cdd6f4" ;;
+esac
+
+python3 - "$accent" "$text" <<'PYEOF' | magick -background none svg:- "$out"
+import sys, math, time
+accent, text = sys.argv[1], sys.argv[2]
+t = time.localtime()
+H, M, S = t.tm_hour, t.tm_min, t.tm_sec
+size = 480
+cx = cy = size / 2
+r = 215
+
+def pt(angle_deg, dist):
+    a = math.radians(angle_deg - 90)
+    return cx + dist * math.cos(a), cy + dist * math.sin(a)
+
+hour_a = ((H % 12) + (M + S / 60) / 60) * 30
+min_a  = (M + S / 60) * 6
+sec_a  = S * 6
+hx, hy = pt(hour_a, 108)
+mx, my = pt(min_a, 168)
+sx, sy = pt(sec_a, 188)
+# Counterweight tail for the seconds hand
+sx2, sy2 = pt(sec_a + 180, 28)
+
+parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}">']
+# Tick marks only — no disc, no rings
+for i in range(60):
+    if i % 5 == 0:
+        sw, length, opacity = 3, 18, 1.0
+    else:
+        sw, length, opacity = 1.2, 6, 0.5
+    r1 = r
+    r2 = r1 - length
+    x1, y1 = pt(i * 6, r1)
+    x2, y2 = pt(i * 6, r2)
+    parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{text}" stroke-width="{sw}" stroke-linecap="square" opacity="{opacity}"/>')
+# Hands
+parts.append(f'<line x1="{cx}" y1="{cy}" x2="{hx:.1f}" y2="{hy:.1f}" stroke="{text}" stroke-width="7" stroke-linecap="round"/>')
+parts.append(f'<line x1="{cx}" y1="{cy}" x2="{mx:.1f}" y2="{my:.1f}" stroke="{text}" stroke-width="4" stroke-linecap="round"/>')
+# Seconds hand — accent-colored, thin, with short tail
+parts.append(f'<line x1="{sx2:.1f}" y1="{sy2:.1f}" x2="{sx:.1f}" y2="{sy:.1f}" stroke="{accent}" stroke-width="2" stroke-linecap="round"/>')
+# Center dot
+parts.append(f'<circle cx="{cx}" cy="{cy}" r="6" fill="{text}"/>')
+parts.append(f'<circle cx="{cx}" cy="{cy}" r="3" fill="{accent}"/>')
+parts.append('</svg>')
+print(''.join(parts))
+PYEOF
+
+echo "$out"

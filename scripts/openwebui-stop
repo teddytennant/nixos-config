@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Stop the Open WebUI container to free resources.
+# (`pkill openwebui` won't work — it runs inside Docker.)
+
+set -eu
+
+CONTAINER=open-webui
+
+if docker inspect -f '{{.State.Status}}' "$CONTAINER" 2>/dev/null | grep -q running; then
+    docker stop "$CONTAINER" >/dev/null
+    command -v notify-send >/dev/null 2>&1 && notify-send "Open WebUI" "Stopped." || true
+else
+    command -v notify-send >/dev/null 2>&1 && notify-send "Open WebUI" "Not running." || true
+fi

@@ -1,0 +1,136 @@
+#!/usr/bin/env bash
+# ── Rofi wallpaper selector ──────────────────────────────────
+# Supports: images (jpg/png/webp/jpeg/bmp), gifs, videos (mp4/mkv/webm/mov)
+# Uses awww (formerly swww) for images/gifs, mpvpaper for videos
+
+WALLPAPER_DIR="$HOME/wallpapers"
+THUMB_DIR="$HOME/.cache/wallpaper-thumbs"
+ROFI_THEME="$HOME/.config/rofi/wallpaper.rasi"
+
+IMAGE_EXTS="jpg|jpeg|png|webp|bmp"
+GIF_EXTS="gif"
+VIDEO_EXTS="mp4|mkv|webm|mov|avi"
+ALL_EXTS="$IMAGE_EXTS|$GIF_EXTS|$VIDEO_EXTS"
+
+mkdir -p "$THUMB_DIR"
+
+# ── Generate thumbnails ──────────────────────────────────────
+generate_thumbs() {
+    find "$WALLPAPER_DIR" -maxdepth 1 -type f -regextype posix-extended \
+        -iregex ".*\.($ALL_EXTS)" | while read -r file; do
+        hash=$(echo "$file" | md5sum | cut -d' ' -f1)
+        thumb="$THUMB_DIR/${hash}.png"
+
+        [ -f "$thumb" ] && [ "$thumb" -nt "$file" ] && continue
+
+        case "${file,,}" in
+            *.mp4|*.mkv|*.webm|*.mov|*.avi)
+                ffmpegthumbnailer -i "$file" -o "$thumb" -s 128 -q 8 2>/dev/null ;;
+            *.gif)
+                ffmpeg -i "$file" -vframes 1 -vf scale=128:-1 "$thumb" -y 2>/dev/null ;;
+            *)
+                ffmpeg -i "$file" -vf scale=128:-1 "$thumb" -y 2>/dev/null ;;
+        esac
+    done
+}
+
+# ── Build rofi entries ───────────────────────────────────────
+build_entries() {
+    find "$WALLPAPER_DIR" -maxdepth 1 -type f -regextype posix-extended \
+        -iregex ".*\.($ALL_EXTS)" | sort | while read -r file; do
+        hash=$(echo "$file" | md5sum | cut -d' ' -f1)
+        thumb="$THUMB_DIR/${hash}.png"
+        name=$(basename "$file")
+
+        # tag with type
+        case "${file,,}" in
+            *.mp4|*.mkv|*.webm|*.mov|*.avi) tag="vid" ;;
+            *.gif)                           tag="gif" ;;
+            *)                               tag="img" ;;
+        esac
+
+        if [ -f "$thumb" ]; then
+            echo -e "$file\0icon\x1f$thumb\x1fmeta\x1f$tag $name"
+        else
+            echo -e "$file\0meta\x1f$tag $name"
+        fi
+    done
+}
+
+# ── Count files by type ──────────────────────────────────────
+count_files() {
+    local imgs gifs vids
+    imgs=$(find "$WALLPAPER_DIR" -maxdepth 1 -type f -regextype posix-extended -iregex ".*\.($IMAGE_EXTS)" | wc -l)
+    gifs=$(find "$WALLPAPER_DIR" -maxdepth 1 -type f -regextype posix-extended -iregex ".*\.($GIF_EXTS)" | wc -l)
+    vids=$(find "$WALLPAPER_DIR" -maxdepth 1 -type f -regextype posix-extended -iregex ".*\.($VIDEO_EXTS)" | wc -l)
+    echo "$imgs img  $gifs gif  $vids vid"
+}
+
+# ── Kill any running video / engine wallpaper renderer ──────
+# Use -f (full cmdline) not -x, because nix wraps the binary and the
+# process comm name is ".mpvpaper-wrapp", not "mpvpaper". Same applies
+# to linux-wallpaperengine, which can also span multiple processes.
+kill_mpvpaper() {
+    pkill -9 -f '(^|/)mpvpaper( |$)' 2>/dev/null
+    pkill -9 -f '(^|/)\.?linux-wallpaperengine' 2>/dev/null
+    while pgrep -f '(^|/)(mpvpaper|\.?linux-wallpaperengine)' >/dev/null 2>&1; do
+        sleep 0.1
+    done
+}
+
+# ── Set wallpaper ────────────────────────────────────────────
+set_wallpaper() {
+    local file="$1"
+
+    case "${file,,}" in
+        *.mp4|*.mkv|*.webm|*.mov|*.avi)
+            kill_mpvpaper
+            # mpvpaper on all outputs, loop forever, no audio, VA-API hw decode
+            export LIBVA_DRIVER_NAME=radeonsi
+            for output in $(hyprctl monitors -j | jq -r '.[].name'); do
+                mpvpaper -o "no-audio loop hwdec=vaapi panscan=1.0" "$output" "$file" &
+            done
+            ;;
+        *.gif)
+            kill_mpvpaper
+            awww img "$file" \
+                --resize crop \
+                --transition-type wipe \
+                --transition-step 90 \
+                --transition-duration 1.5 \
+                --transition-fps 60
+            ;;
+        *)
+            kill_mpvpaper
+            awww img "$file" \
+                --resize crop \
+                --transition-type wipe \
+                --transition-step 90 \
+                --transition-duration 1.5 \
+                --transition-fps 60
+            ;;
+    esac
+
+    "$HOME/scripts/lockscreen-wallpaper" "$file" 2>/dev/null || true
+}
+
+# ── Main ─────────────────────────────────────────────────────
+generate_thumbs
+
+# Build sorted file list as an array so we can look up by index
+mapfile -t files < <(find "$WALLPAPER_DIR" -maxdepth 1 -type f -regextype posix-extended \
+    -iregex ".*\.($ALL_EXTS)" | sort)
+
+stats=$(count_files)
+
+idx=$(build_entries | rofi -dmenu \
+    -theme "$ROFI_THEME" \
+    -p "" \
+    -mesg "$stats" \
+    -markup-rows \
+    -selected-row 0 \
+    -format i)
+
+[ -z "$idx" ] || [ "$idx" = "-1" ] && exit 0
+
+set_wallpaper "${files[$idx]}"

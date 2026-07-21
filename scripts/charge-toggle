@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# charge-toggle — flip battery charge ceiling between 80% (longevity) and 100% (full).
+# ThinkPad exposes both start+stop thresholds; keep start ~5 below stop to avoid
+# constant micro-cycles when hovering near the ceiling.
+# State persists in /var/lib/charge-threshold so the boot-time service restores it.
+set -euo pipefail
+
+BAT=/sys/class/power_supply/BAT0
+START="$BAT/charge_control_start_threshold"
+STOP="$BAT/charge_control_end_threshold"
+STATE=/var/lib/charge-threshold
+
+wsudo() { printf '%s' "$2" | sudo -n tee "$1" >/dev/null; }
+
+# fzf when run from a terminal, rofi otherwise (stderr tty check is reliable
+# under command substitution where stdin/stdout are piped).
+pick() {
+    if [[ -t 2 ]]; then
+        fzf --prompt="$1: " --height=40% --reverse --no-info --no-mouse --cycle || true
+    else
+        rofi -dmenu -p "$1" -format s || true
+    fi
+}
+
+apply() {
+    local stop=$1 start=$2 cur_stop
+    cur_stop=$(<"$STOP")
+    # Driver rejects any write that would leave start > stop. Lowering the cap
+    # (e.g. full→longevity) must shrink start first; raising it must grow stop
+    # first.
+    if (( stop < cur_stop )); then
+        wsudo "$START" "$start"
+        wsudo "$STOP" "$stop"
+    else
+        wsudo "$STOP" "$stop"
+        wsudo "$START" "$start"
+    fi
+    sudo -n mkdir -p "$(dirname "$STATE")"
+    printf '%s\n' "$stop" | sudo -n tee "$STATE" >/dev/null
+}
+
+current=$(<"$STOP")
+if [[ "$current" -ge 100 ]]; then now="full (100%)"; else now="longevity (${current}%)"; fi
+
+CHOICE=$(printf '󰁹  longevity — cap at 80%%\n󰂄  full charge — cap at 100%%\n' \
+    | pick "battery (now: $now)")
+
+[[ -z "$CHOICE" ]] && exit 0
+
+case "$CHOICE" in
+    *longevity*) apply 80 75 ;;
+    *full*)      apply 100 95 ;;
+esac
+
+pkill -SIGRTMIN+2 waybar 2>/dev/null || true

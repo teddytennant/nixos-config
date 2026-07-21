@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Update hyprlock's "current wallpaper" symlink at ~/.cache/hyprlock/current.
+# Called from the wallpaper-setting scripts after a successful change.
+# Argument: absolute path to the wallpaper file.
+#
+# - Images/gifs: symlink directly to the file.
+# - Videos: extract a high-res poster frame (hyprlock can't render video).
+
+set -u
+
+file="${1:-}"
+[[ -z "$file" || ! -f "$file" ]] && exit 0
+
+cache_dir="$HOME/.cache/hyprlock"
+mkdir -p "$cache_dir"
+link="$cache_dir/current"
+
+case "${file,,}" in
+    *.mp4|*.mkv|*.webm|*.mov|*.avi)
+        poster="$cache_dir/poster.jpg"
+        if command -v ffmpegthumbnailer >/dev/null 2>&1; then
+            ffmpegthumbnailer -i "$file" -o "$poster" -s 1920 -q 10 2>/dev/null
+        elif command -v ffmpeg >/dev/null 2>&1; then
+            ffmpeg -loglevel error -y -i "$file" -vframes 1 \
+                -vf "scale='min(1920,iw)':-1" "$poster" 2>/dev/null
+        fi
+        [[ -f "$poster" ]] && ln -sfn "$poster" "$link"
+        ;;
+    *)
+        ln -sfn "$file" "$link"
+        ;;
+esac

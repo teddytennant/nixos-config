@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# wallpaper-picker — cycle through wallpapers with image previews via rofi + awww
+# Select a wallpaper to preview it instantly. Press Escape when happy.
+set -uo pipefail
+shopt -s nullglob
+
+declare -a WALLS=()
+declare -a LABELS=()
+
+# Theme wallpapers from ~/wallpaper-*
+for f in "$HOME"/wallpaper-*.png "$HOME"/wallpaper-*.jpg "$HOME"/wallpaper-*.jpeg "$HOME"/wallpaper-*.webp; do
+    [[ -f "$f" ]] || continue
+    WALLS+=("$f")
+    name=$(basename "$f")
+    name="${name#wallpaper-}"
+    name="${name%.*}"
+    LABELS+=("$name")
+done
+
+# 3 latest Wallhaven downloads
+while IFS= read -r f; do
+    [[ -f "$f" ]] || continue
+    WALLS+=("$f")
+    name=$(basename "$f")
+    name="${name%.*}"
+    LABELS+=("$name")
+done < <(ls -t "$HOME"/Downloads/wallhaven-*.png "$HOME"/Downloads/wallhaven-*.jpg "$HOME"/Downloads/wallhaven-*.jpeg "$HOME"/Downloads/wallhaven-*.webp 2>/dev/null | head -3)
+
+if [[ ${#WALLS[@]} -eq 0 ]]; then
+    notify-send "Wallpaper Picker" "No wallpapers found." 2>/dev/null
+    exit 1
+fi
+
+LINES=${#LABELS[@]}
+(( LINES > 12 )) && LINES=12
+
+generate_menu() {
+    for i in "${!LABELS[@]}"; do
+        printf '%s\0icon\x1f%s\n' "${LABELS[$i]}" "${WALLS[$i]}"
+    done
+}
+
+THEME_STR='window { width: 580px; }
+listview { lines: '"$LINES"'; }
+element-icon { size: 140px; }
+element { padding: 6px; }'
+
+# Cycle: pick → preview → re-show rofi. Escape confirms last choice.
+while true; do
+    chosen=$(generate_menu | rofi -dmenu -p 'wallpaper' -no-custom -show-icons \
+        -theme-str "$THEME_STR") || break
+
+    [[ -z "$chosen" ]] && break
+
+    for i in "${!LABELS[@]}"; do
+        if [[ "${LABELS[$i]}" == "$chosen" ]]; then
+            pkill -9 -f '(^|/)mpvpaper( |$)' 2>/dev/null
+            pkill -9 -f '(^|/)\.?linux-wallpaperengine' 2>/dev/null
+            awww img "${WALLS[$i]}" --resize crop \
+                --transition-type wipe --transition-duration 1 --transition-fps 60
+            "$HOME/scripts/lockscreen-wallpaper" "${WALLS[$i]}" 2>/dev/null || true
+            break
+        fi
+    done
+done

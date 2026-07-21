@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# gnome-control-center wrapper.
+#
+# GNOME Settings refuses to launch unless it believes it's running under GNOME
+# or Unity ("Running gnome-control-center is only supported under GNOME and
+# Unity, exiting"). On Hyprland that means the stock "Settings" launcher and
+# every panel (Wi-Fi, Bluetooth, Sound, Displays, Power, …) silently do nothing.
+#
+# Shadowing the real binary via ~/bin (which precedes the system path in PATH)
+# lets us spoof XDG_CURRENT_DESKTOP for every caller — the launcher, waybar
+# clicks, and other apps that shell out to gnome-control-center — in one place.
+exec env XDG_CURRENT_DESKTOP=GNOME /run/current-system/sw/bin/gnome-control-center "$@"

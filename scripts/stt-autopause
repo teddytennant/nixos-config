@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# stt-autopause — keep realtime-stt-server SIGSTOP'd until whisper-overlay
+# actually opens a TCP connection to port 7007 (i.e. the user is holding
+# F23). SIGCONT on connect, re-SIGSTOP after a grace period when the last
+# connection drops. The model stays resident in RAM, so resume is
+# instant — only the worker threads are gated.
+#
+# Polls /proc/net/tcp via a pure-bash glob (~400 µs per check) so a 50 ms
+# poll interval costs <1% of one core.
+set -euo pipefail
+
+# Hex of port 7007 → 0x1B57. Match an ESTABLISHED row (state 01) on a
+# local port of 7007. /proc/net/tcp rows look like:
+#   "  0: 0100007F:1B57 0100007F:XXXX 01 ..."
+PORT_HEX=":1B57 "
+GRACE_MS=2500          # keep alive this long after the last disconnect (finishes trailing transcription)
+POLL_S=0.05            # 50 ms — first-syllable latency on F23 press
+PATTERN='realtime-stt-server'
+
+ms_now() { date +%s%3N; }
+
+has_conn() {
+  local tcp
+  tcp=$(< /proc/net/tcp)
+  [[ $tcp == *"$PORT_HEX"*" 01 "* ]]
+}
+
+pause()  { pkill -STOP -f "$PATTERN" 2>/dev/null || true; }
+resume() { pkill -CONT -f "$PATTERN" 2>/dev/null || true; }
+
+# Wait for the STT server to come up before pausing it.
+for _ in {1..120}; do
+  pgrep -f "$PATTERN" >/dev/null && break
+  sleep 0.5
+done
+
+pause
+state=paused
+last_active=0
+
+while true; do
+  if has_conn; then
+    last_active=$(ms_now)
+    if [[ $state == paused ]]; then
+      resume
+      state=active
+    fi
+  elif [[ $state == active ]]; then
+    if (( $(ms_now) - last_active >= GRACE_MS )); then
+      pause
+      state=paused
+    fi
+  fi
+  sleep "$POLL_S"
+done

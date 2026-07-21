@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Launch OpenChamber on demand: start the daemon if port 3000 is quiet,
+# wait for it to respond, then open the browser.
+
+set -eu
+
+URL=http://localhost:3000
+BIN=/home/nixos/.npm-global/bin/openchamber
+
+notify() {
+    command -v notify-send >/dev/null 2>&1 && notify-send "OpenChamber" "$1" || true
+}
+
+port_up() {
+    (echo > /dev/tcp/127.0.0.1/3000) 2>/dev/null
+}
+
+if ! port_up; then
+    notify "Starting OpenChamber…"
+    "$BIN" serve >/dev/null 2>&1
+    # Wait up to 30s for the port to accept connections.
+    for _ in $(seq 1 60); do
+        port_up && break
+        sleep 0.5
+    done
+fi
+
+xdg-open "$URL" >/dev/null 2>&1 &

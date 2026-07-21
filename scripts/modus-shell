@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# modus-shell — launch the Modus Fabric shell inside its NixOS env.
+# Used by theme-switch when you select the "modus" theme. Logs to
+# ~/logs/modus-shell.log. Run `modus-shell stop` to kill it.
+set -euo pipefail
+
+MODUS_DIR="/home/nixos/projects/frontend/Modus"
+LOG="$HOME/logs/modus-shell.log"
+mkdir -p "$HOME/logs"
+
+stop() {
+    # main.py calls setproctitle("modus"), so the process shows up as `modus`
+    # (not `python main.py`). Match the renamed proc; also sweep any wrapper
+    # left behind by the launch (nix-shell / run.sh) by path.
+    pkill -x modus 2>/dev/null || true
+    pkill -f "$MODUS_DIR/main.py" 2>/dev/null || true
+    pkill -f "$MODUS_DIR/nix/run.sh" 2>/dev/null || true
+}
+
+case "${1:-start}" in
+    stop)    stop; exit 0 ;;
+    restart) stop; sleep 0.3 ;;
+esac
+
+# Don't double-launch (process is renamed to "modus" via setproctitle).
+if pgrep -x modus >/dev/null 2>&1; then
+    exit 0
+fi
+
+exec nix-shell "$MODUS_DIR/nix/shell.nix" \
+    --run "bash $MODUS_DIR/nix/run.sh" >>"$LOG" 2>&1

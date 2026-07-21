@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+# eduroam-setup — provision a school/enterprise PEAP-MSCHAPv2 wifi network.
+#
+# What it does:
+#   1. Writes an iwd 802.1X file at /var/lib/iwd/<SSID>.8021x with your creds.
+#   2. Deletes any stale NetworkManager profile for that SSID (common cause of
+#      "EAP succeeds but NM marks Activation: failed ~50s later").
+#   3. Restarts iwd so the new profile is picked up.
+#
+# Usage:
+#   eduroam-setup                    # SSID defaults to "eduroam"
+#   eduroam-setup SCHOOL-WIFI         # any enterprise SSID
+#   eduroam-setup -m ttls SCHOOL-WIFI # TTLS/PAP instead of PEAP/MSCHAPv2
+#
+# About "CA cert / client cert":
+#   You usually do NOT need either. We trust the RADIUS server by matching its
+#   certificate's domain to your school's realm (ServerDomainMask=*.school.edu),
+#   which is safe against random rogue APs on the same SSID. The only time you'd
+#   want a CA cert is if your school publishes one and you want strict pinning.
+#   Client certs are only for EAP-TLS (rare; smart-card style auth).
+set -euo pipefail
+
+METHOD="peap"
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -m|--method) METHOD="$2"; shift 2 ;;
+    -h|--help) sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) break ;;
+  esac
+done
+
+SSID="${1:-eduroam}"
+PROV_FILE="/var/lib/iwd/${SSID}.8021x"
+
+# iwd requires a CA cert for PEAP/TTLS. Ship the system bundle if iwd's copy
+# is missing, then point the profile at it.
+CA_CERT="/var/lib/iwd/ca-bundle.pem"
+if ! sudo test -s "$CA_CERT"; then
+  for src in /etc/ssl/certs/ca-bundle.crt /etc/ssl/certs/ca-certificates.crt; do
+    if [[ -s "$src" ]]; then
+      sudo install -o root -g root -m 644 "$src" "$CA_CERT"; break
+    fi
+  done
+fi
+
+read -rp "username (e.g. you@school.edu): " USERNAME
+[[ -z "$USERNAME" ]] && { echo "username required" >&2; exit 1; }
+
+REALM="${USERNAME#*@}"
+if [[ "$REALM" == "$USERNAME" || -z "$REALM" ]]; then
+  read -rp "school realm (e.g. school.edu): " REALM
+fi
+
+read -rsp "password: " PASSWORD; echo
+[[ -z "$PASSWORD" ]] && { echo "password required" >&2; exit 1; }
+
+TMP="$(mktemp)"
+trap 'rm -f "$TMP"' EXIT
+chmod 600 "$TMP"
+
+case "$METHOD" in
+  peap)
+    cat > "$TMP" <<EOF
+[Security]
+EAP-Method=PEAP
+EAP-Identity=anonymous@${REALM}
+EAP-PEAP-CACert=${CA_CERT}
+EAP-PEAP-ServerDomainMask=*.${REALM}
+EAP-PEAP-Phase2-Method=MSCHAPV2
+EAP-PEAP-Phase2-Identity=${USERNAME}
+EAP-PEAP-Phase2-Password=${PASSWORD}
+
+[Settings]
+AutoConnect=true
+EOF
+    ;;
+  ttls)
+    cat > "$TMP" <<EOF
+[Security]
+EAP-Method=TTLS
+EAP-Identity=anonymous@${REALM}
+EAP-TTLS-CACert=${CA_CERT}
+EAP-TTLS-ServerDomainMask=*.${REALM}
+EAP-TTLS-Phase2-Method=Tunneled-PAP
+EAP-TTLS-Phase2-Identity=${USERNAME}
+EAP-TTLS-Phase2-Password=${PASSWORD}
+
+[Settings]
+AutoConnect=true
+EOF
+    ;;
+  *)
+    echo "unknown method: $METHOD (use: peap, ttls)" >&2; exit 1 ;;
+esac
+
+sudo install -o root -g root -m 600 "$TMP" "$PROV_FILE"
+
+# Nuke any stale NM profile for this SSID — it fights iwd's provisioning and
+# causes the classic "auth succeeds, NM fails activation 50s later" loop.
+if nmcli -t -f NAME con show | grep -qx "$SSID"; then
+  nmcli con delete "$SSID" >/dev/null
+  echo "removed stale NetworkManager profile for '${SSID}'"
+fi
+
+# Do NOT restart iwd. A running iwd picks up new provisioning files via inotify;
+# restarting it can wipe the file (seen on iwd 3.11 with NixOS unit). Just wait
+# briefly and verify iwd registered the network.
+sleep 1
+if iwctl known-networks list 2>/dev/null | grep -q "^\s*${SSID}\s"; then
+  echo "iwd registered '${SSID}' as a known network."
+else
+  echo "warning: iwd did not pick up '${SSID}' — try 'sudo systemctl reload iwd' or reboot." >&2
+fi
+
+cat <<EOF
+
+Wrote ${PROV_FILE} (method: ${METHOD^^})
+Connect with:   nmcli dev wifi connect '${SSID}'
+          or:   impala   (select '${SSID}')
+          or:   just walk into range — AutoConnect is on.
+EOF

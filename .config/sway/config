@@ -1,0 +1,185 @@
+# Sway config — translated from ~/.config/hypr/hyprland.conf
+# Catppuccin Mocha palette to match the Hyprland session.
+# Note: theme-switch now manages the window frame via the theme.conf /
+# style.conf includes at the END of this file (they override the base
+# Look / client.* defaults below). Boring is the default — applied at
+# login by `exec theme-switch boring` in the autostart block.
+
+set $mod Mod4
+
+# ── Lock screen ──────────────────────────────────────────────────────
+# Use hyprlock (not swaylock) so Sway gets a pixel-identical match to the
+# Hyprland "boring" theme — same ~/.config/hypr/hyprlock.conf, getty banner,
+# fingerprint auth and all. hyprlock speaks ext-session-lock-v1, which Sway
+# supports, so it runs fine outside Hyprland.
+set $lock pidof hyprlock || hyprlock
+
+# ── Palette ──────────────────────────────────────────────────────────
+set $base     #1e1e2e
+set $crust    #11111b
+set $lavender #b4befe
+set $overlay0 #6c7086
+set $text     #cdd6f4
+set $red      #f38ba8
+
+# ── Look ─────────────────────────────────────────────────────────────
+# Default to "boring" (geohot brutalist): zero borders, zero gaps, no
+# rounding. Sway has no style-mode toggle, so this is the baked-in default.
+default_border none
+default_floating_border none
+gaps inner 0
+gaps outer 0
+
+# class                 border    bg     text   indicator  child_border
+client.focused          $lavender $base  $text  $lavender  $lavender
+client.focused_inactive $overlay0 $base  $text  $overlay0  $overlay0
+client.unfocused        $overlay0 $base  $text  $overlay0  $overlay0
+client.urgent           $red      $base  $text  $red       $red
+
+# ── Output / input ───────────────────────────────────────────────────
+output eDP-1 scale 1.333333 position 0 0
+output HDMI-A-1 mode 1920x1080@74.973Hz position 1440 0
+output DP-2 mode 1920x1080@100Hz position 3360 0
+
+# Pin workspaces to monitors so Mod+N always lands on the right screen.
+workspace 1 output eDP-1
+workspace 2 output eDP-1
+workspace 3 output HDMI-A-1
+workspace 4 output HDMI-A-1
+workspace 5 output HDMI-A-1
+workspace 6 output HDMI-A-1
+workspace 7 output HDMI-A-1
+workspace 8 output DP-2
+workspace 9 output DP-2
+workspace 10 output DP-2
+
+input type:touchpad {
+    natural_scroll enabled
+    tap enabled
+    dwt enabled
+    scroll_factor 0.7
+}
+input type:pointer natural_scroll enabled
+
+seat * xcursor_theme macOS 24
+seat * hide_cursor 5000
+
+focus_follows_mouse yes
+floating_modifier $mod normal
+
+# ── Apps / launchers ─────────────────────────────────────────────────
+bindsym $mod+Return exec alacritty
+bindsym $mod+space exec rofi -show drun -auto-select
+bindsym $mod+Mod1+space exec $HOME/bin/power-menu
+bindsym $mod+Shift+space exec $HOME/bin/battery-menu
+bindsym $mod+b exec brave-origin-beta
+bindsym $mod+z exec zeditor
+bindsym $mod+o exec obsidian
+bindsym $mod+w exec $HOME/.local/bin/wallpaper
+bindsym $mod+Shift+w exec $HOME/bin/wallpaper-browser
+bindsym $mod+m exec $HOME/bin/system-menu
+bindsym $mod+Shift+r exec $HOME/bin/rotate-screen
+bindsym $mod+bracketright exec $HOME/bin/clipboard-menu
+bindsym $mod+t exec printf 'catppuccin\ngrayscale\nmono\neverforest\nboring' | rofi -dmenu -p 'theme' | xargs -r $HOME/bin/theme-switch
+bindsym $mod+Shift+t exec $HOME/bin/style-mode
+bindsym $mod+Shift+Return exec $HOME/auto-enter.sh stop
+bindsym $mod+c exec wtype -M ctrl -P c -p c -m ctrl
+bindsym $mod+v exec wtype -M ctrl -P v -p v -m ctrl
+bindsym Ctrl+Shift+4 exec ~/.local/bin/screenshot
+bindsym Ctrl+Mod1+q exec $lock
+bindsym Ctrl+Mod1+Shift+p exec systemctl poweroff -i
+
+# ── Window management ────────────────────────────────────────────────
+bindsym $mod+q kill
+bindsym $mod+Shift+e exec swaymsg exit
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+f exec $HOME/bin/sway-maximize
+bindsym $mod+bracketleft floating toggle
+bindsym $mod+x layout toggle split
+
+bindsym $mod+h focus left
+bindsym $mod+l focus right
+bindsym $mod+k focus up
+bindsym $mod+j focus down
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+j move down
+
+# hypr special workspace "magic" -> scratchpad
+bindsym $mod+s scratchpad show
+bindsym $mod+Shift+s move scratchpad
+
+# ── Workspaces ───────────────────────────────────────────────────────
+# Global workspaces: Mod+N switches to workspace N wherever it lives,
+# moving focus to whichever monitor is currently showing it.
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+bindsym --whole-window $mod+button4 workspace prev_on_output
+bindsym --whole-window $mod+button5 workspace next_on_output
+bindgesture swipe:3:right workspace prev_on_output
+bindgesture swipe:3:left workspace next_on_output
+
+# ── Media / hardware keys ────────────────────────────────────────────
+bindsym --locked XF86AudioRaiseVolume exec swayosd-client --output-volume raise
+bindsym --locked XF86AudioLowerVolume exec swayosd-client --output-volume lower
+bindsym --locked XF86MonBrightnessUp exec swayosd-client --brightness raise
+bindsym --locked XF86MonBrightnessDown exec swayosd-client --brightness lower
+bindsym --locked XF86AudioMute exec swayosd-client --output-volume mute-toggle
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioPrev exec playerctl previous
+
+# ── Window rules ─────────────────────────────────────────────────────
+for_window [app_id="bluetooth-tui"] floating enable, resize set 600 400
+for_window [app_id="wifi-tui"] floating enable, resize set 600 400
+for_window [app_id=".pavucontrol-wrapped"] floating enable, resize set 800 500
+for_window [app_id="system-tui"] floating enable, resize set 750 520
+for_window [app_id="swayimg"] floating enable, resize set 900 600
+for_window [app_id="^(carla|qpwgraph|decent-sampler)$"] floating enable, resize set 1100 700
+for_window [app_id="dev.local.Termfilechooser"] floating enable, resize set 1100 700
+
+# ── Autostart ────────────────────────────────────────────────────────
+exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway
+# hyprland-dwindle-style splits: direction follows focused window shape
+exec autotiling
+exec waybar -c ~/.config/waybar/config-sway -s ~/.config/waybar/style.css
+exec swayosd-server
+exec mako
+exec awww-daemon && sleep 1 && awww img ~/wallpapers/wallpaper-catppuccin.png --resize crop && cp ~/wallpapers/wallpaper-catppuccin.png /tmp/lock_bg.png
+exec wl-paste --type text --watch cliphist store
+exec wl-paste --type image --watch cliphist store
+exec swayidle -w timeout 600 "$lock" before-sleep "$lock"
+
+# Boring is the default theme on sway. Runs last so it reconfigures the
+# bar/wallpaper/frame the daemons above just started. Super+T still
+# switches to any other theme freely within the session.
+exec $HOME/bin/theme-switch boring
+
+# ── Theme / style (managed by scripts/theme-switch + scripts/style-mode) ──
+# Included LAST so they override the catppuccin client.* / gaps defaults
+# above. theme.conf = per-theme border colors; style.conf = gaps + border
+# width for the active style overlay (default/zen/boring). A missing-file
+# include is harmless (sway logs and continues); both are seeded on the
+# first theme-switch run.
+include ~/.config/sway/theme.conf
+include ~/.config/sway/style.conf

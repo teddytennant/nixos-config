@@ -1,0 +1,137 @@
+#!/usr/bin/env bash
+# power-profile-picker — rofi menu switching between five tuned power tiers.
+# Drives the firmware platform_profile plus direct sysfs tuning (EPP, CPU
+# governor, boost, PCIe ASPM, amdgpu DPM, backlight). TLP owns the AC/battery
+# baseline; this script overrides on demand. power-profiles-daemon is
+# disabled (mutually exclusive with TLP), so don't call powerprofilesctl.
+set -euo pipefail
+
+STATE_FILE="${XDG_RUNTIME_DIR:-/tmp}/power-profile-picker.state"
+GPU_DEV=$(printf '%s\n' /sys/class/drm/card*/device/power_dpm_force_performance_level | head -n1)
+BL_DEV=/sys/class/backlight/amdgpu_bl1
+ASPM=/sys/module/pcie_aspm/parameters/policy
+PLATFORM_PROFILE=/sys/firmware/acpi/platform_profile
+CPU_MAX=$(< /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq)
+
+CURRENT=unknown
+[[ -r "$STATE_FILE" ]] && CURRENT=$(<"$STATE_FILE")
+
+mark() { [[ "$1" == "$CURRENT" ]] && printf ' ●' || printf ''; }
+
+# Pick a menu entry via fzf when run from a terminal, rofi otherwise. Checks
+# stderr for a tty because stdin/stdout are a pipe under command substitution.
+pick() {
+    if [[ -t 2 ]]; then
+        fzf --prompt="$1: " --height=40% --reverse --no-info --no-mouse --cycle || true
+    else
+        rofi -dmenu -p "$1" -format s || true
+    fi
+}
+
+wsudo() { printf '%s' "$2" | sudo -n tee "$1" >/dev/null; }
+
+for_each_cpu() {
+    local node=$1 value=$2
+    for f in /sys/devices/system/cpu/cpu*/cpufreq/"$node"; do
+        [[ -w "$f" ]] || [[ -e "$f" ]] || continue
+        wsudo "$f" "$value"
+    done
+}
+
+set_brightness_pct() {
+    local pct=$1 max
+    max=$(<"$BL_DEV/max_brightness")
+    wsudo "$BL_DEV/brightness" "$(( max * pct / 100 ))"
+}
+
+# Re-enable global cpufreq boost BEFORE writing platform_profile: with boost=0,
+# cpuinfo_max_freq reports the non-boost ceiling, which we'd then pin into
+# scaling_max_freq. Re-read it after flipping boost on so the boost headroom
+# is included.
+apply_insane() {
+    wsudo /sys/devices/system/cpu/cpufreq/boost 1
+    wsudo "$PLATFORM_PROFILE" performance
+    CPU_MAX=$(< /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq)
+    for_each_cpu scaling_governor performance
+    for_each_cpu energy_performance_preference performance
+    for_each_cpu scaling_max_freq "$CPU_MAX"
+    wsudo "$GPU_DEV" high
+    wsudo "$ASPM" performance
+}
+
+apply_performance() {
+    wsudo /sys/devices/system/cpu/cpufreq/boost 1
+    wsudo "$PLATFORM_PROFILE" performance
+    CPU_MAX=$(< /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq)
+    for_each_cpu scaling_governor powersave
+    for_each_cpu energy_performance_preference performance
+    for_each_cpu scaling_max_freq "$CPU_MAX"
+    wsudo "$GPU_DEV" auto
+    wsudo "$ASPM" default
+}
+
+apply_balanced() {
+    wsudo /sys/devices/system/cpu/cpufreq/boost 1
+    wsudo "$PLATFORM_PROFILE" balanced
+    CPU_MAX=$(< /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq)
+    for_each_cpu scaling_governor powersave
+    for_each_cpu energy_performance_preference balance_performance
+    for_each_cpu scaling_max_freq "$CPU_MAX"
+    wsudo "$GPU_DEV" auto
+    wsudo "$ASPM" default
+}
+
+apply_power_saver() {
+    # Boost stays ON: it only engages on burst load, and "race to idle" usually
+    # nets equal-or-lower energy than dragging work out at base clock. EPP=power
+    # + low-power platform profile + ryzenadj 18 W STAPM cap already shape the
+    # boost envelope; killing the boost flag just adds visible UI lag.
+    wsudo "$PLATFORM_PROFILE" low-power
+    wsudo /sys/devices/system/cpu/cpufreq/boost 1
+    for_each_cpu scaling_governor powersave
+    for_each_cpu energy_performance_preference balance_power
+    for_each_cpu scaling_max_freq "$CPU_MAX"
+    wsudo "$GPU_DEV" auto
+    wsudo "$ASPM" powersave
+}
+
+apply_extreme_saver() {
+    wsudo "$PLATFORM_PROFILE" low-power
+    wsudo /sys/devices/system/cpu/cpufreq/boost 0
+    for_each_cpu scaling_governor powersave
+    for_each_cpu energy_performance_preference power
+    # Cap at ~1.2 GHz — dynamic power scales with f·V², so this is a big cut.
+    for_each_cpu scaling_max_freq 1200000
+    wsudo "$GPU_DEV" low
+    wsudo "$ASPM" powersupersave
+    set_brightness_pct 20
+}
+
+# Direct-dispatch mode: apply a profile by name, no menu.
+case "${1:-}" in
+    insane)         apply_insane;        printf 'insane\n'        > "$STATE_FILE"; exit 0 ;;
+    performance)    apply_performance;   printf 'performance\n'   > "$STATE_FILE"; exit 0 ;;
+    balanced)       apply_balanced;      printf 'balanced\n'      > "$STATE_FILE"; exit 0 ;;
+    power-saver)    apply_power_saver;   printf 'power-saver\n'   > "$STATE_FILE"; exit 0 ;;
+    extreme-saver)  apply_extreme_saver; printf 'extreme-saver\n' > "$STATE_FILE"; exit 0 ;;
+esac
+
+# Current charge ceiling for the submenu label
+CHARGE_STOP=$(< /sys/class/power_supply/BAT0/charge_control_end_threshold 2>/dev/null || echo '?')
+
+CHOICE=$(printf '󱐋  insane%s\n󰓅  performance%s\n󰾅  balanced%s\n󰾆  power-saver%s\n󰂃  extreme-saver%s\n󰁹  charge threshold… (%s%%)\n' \
+    "$(mark insane)" "$(mark performance)" "$(mark balanced)" "$(mark power-saver)" "$(mark extreme-saver)" "$CHARGE_STOP" \
+    | pick "power profile")
+
+[[ -z "$CHOICE" ]] && exit 0
+
+case "$CHOICE" in
+    *insane*)         apply_insane;        printf 'insane\n'        > "$STATE_FILE" ;;
+    *performance*)    apply_performance;   printf 'performance\n'   > "$STATE_FILE" ;;
+    *balanced*)       apply_balanced;      printf 'balanced\n'      > "$STATE_FILE" ;;
+    *extreme-saver*)  apply_extreme_saver; printf 'extreme-saver\n' > "$STATE_FILE" ;;
+    *power-saver*)    apply_power_saver;   printf 'power-saver\n'   > "$STATE_FILE" ;;
+    *charge*)         exec "$HOME/bin/charge-toggle" ;;
+esac
+
+pkill -SIGRTMIN+2 waybar 2>/dev/null || true

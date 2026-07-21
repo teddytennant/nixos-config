@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Launch Open WebUI on demand: start the docker container if it's stopped,
+# wait for port 8080 to respond, then open the browser.
+
+set -eu
+
+CONTAINER=open-webui
+URL=http://localhost:8080
+
+notify() {
+    command -v notify-send >/dev/null 2>&1 && notify-send "Open WebUI" "$1" || true
+}
+
+if ! docker inspect "$CONTAINER" >/dev/null 2>&1; then
+    notify "Container '$CONTAINER' not found"
+    exit 1
+fi
+
+state=$(docker inspect -f '{{.State.Status}}' "$CONTAINER")
+if [ "$state" != "running" ]; then
+    notify "Starting $CONTAINER…"
+    docker start "$CONTAINER" >/dev/null
+fi
+
+# Wait up to 30s for the port to accept connections.
+for _ in $(seq 1 60); do
+    if (echo > /dev/tcp/127.0.0.1/8080) 2>/dev/null; then
+        break
+    fi
+    sleep 0.5
+done
+
+xdg-open "$URL" >/dev/null 2>&1 &
