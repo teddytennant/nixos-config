@@ -1,5 +1,0 @@
-#!/usr/bin/env bash
-# battery — terminal entry point to the power-profile picker. Mirrors the
-# waybar battery-icon click (which runs power-profile-picker with rofi);
-# the picker auto-detects the TTY and swaps in fzf for terminal use.
-exec "$HOME/bin/power-profile-picker" "$@"

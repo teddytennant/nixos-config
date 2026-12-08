@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Power menu (rofi). Bound to Super+Alt+Space and the waybar battery icon.
+set -uo pipefail
+
+choice=$(printf 'lock\nsleep\nlogout\nreboot\npoweroff' | rofi -dmenu -p power)
+case "$choice" in
+  lock)     pidof hyprlock || hyprlock ;;
+  sleep)    systemctl suspend ;;
+  logout)   hyprctl dispatch 'hl.dsp.exit()' ;;
+  reboot)   systemctl reboot ;;
+  poweroff) systemctl poweroff -i ;;
+esac

@@ -1,0 +1,20 @@
+font=JetBrainsMono Nerd Font 11
+text-color=#c0caf5
+border-color=#33ccff
+background-color=#1a1b26
+progress-color=over #292e42
+border-size=2
+border-radius=0
+padding=12
+margin=14
+default-timeout=5000
+max-visible=3
+layer=overlay
+anchor=top-right
+width=350
+height=120
+
+# Used by the waybar bell (~/.local/bin/dnd). Without this block the mode
+# is just a label and notifications still pop.
+[mode=do-not-disturb]
+invisible=1

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Region screenshot → ~/Pictures/Screenshots and the clipboard. Bound to Ctrl+Shift+4.
+DIR="$HOME/Pictures/Screenshots"
+mkdir -p "$DIR"
+FILE="$DIR/$(date +%Y%m%d-%H%M%S).png"
+grim -g "$(slurp)" "$FILE" || exit 1
+wl-copy < "$FILE"

@@ -1,0 +1,121 @@
+/* rofi — app launcher and dmenu for the power/clipboard menus.
+ * Colors come from geohot.rasi. */
+
+@import "geohot"
+
+configuration {
+    modi:                        "drun,run,window";
+    show-icons:                  true;
+    drun-display-format:         "{name}";
+    display-drun:                "apps";
+    display-run:                 "run";
+    display-window:              "window";
+    hover-select:                true;
+    me-select-entry:             "MousePrimary";
+    me-accept-entry:             "MouseDPrimary";
+}
+
+* {
+    font:              "JetBrainsMono Nerd Font 11";
+    background-color:  transparent;
+    text-color:        @fg-col;
+    margin:            0;
+    padding:           0;
+    spacing:           0;
+}
+
+window {
+    background-color: @bg-col;
+    border:           2px;
+    border-color:     @border-col;
+    border-radius:    10px;
+    /* A percentage so it scales from laptop panels to big monitors. */
+    width:            42%;
+    padding:          0;
+    location:         center;
+    anchor:           center;
+}
+
+mainbox {
+    padding:  16px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @bg-col-light;
+    border-radius:    8px;
+    padding:          10px 12px;
+    spacing:          8px;
+    margin:           0 0 10px 0;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color: @border-col;
+    padding:    0 6px 0 0;
+}
+
+entry {
+    placeholder:            "search…";
+    placeholder-color:      @grey;
+    text-color:             @fg-col;
+    cursor:                 text;
+}
+
+listview {
+    lines:        10;
+    columns:      1;
+    /* Keep all rows reserved while typing so the window doesn't shrink
+     * and jump around as matches narrow. */
+    dynamic:      false;
+    fixed-height: true;
+    scrollbar:    false;
+    spacing:      2px;
+    cycle:        true;
+}
+
+element {
+    padding:       10px 14px;
+    spacing:       12px;
+    border-radius: 8px;
+    cursor:        pointer;
+}
+
+element normal.normal   { background-color: transparent;    text-color: @fg-col; }
+element alternate.normal{ background-color: transparent;    text-color: @fg-col; }
+element normal.urgent   { background-color: transparent;    text-color: @fg-col2; }
+element normal.active   { background-color: transparent;    text-color: @border-col; }
+
+element selected.normal {
+    background-color: @selected-col;
+    text-color:       @fg-col;
+    border:           0 0 0 3px;
+    border-color:     @border-col;
+}
+element selected.urgent { background-color: @selected-col; text-color: @fg-col2; }
+element selected.active { background-color: @selected-col; text-color: @border-col; }
+
+element-icon {
+    size:             26px;
+    background-color: transparent;
+    cursor:           inherit;
+    vertical-align:   0.5;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:       inherit;
+    vertical-align:   0.5;
+    cursor:           inherit;
+}
+
+message {
+    background-color: @bg-col-light;
+    border-radius:    8px;
+    padding:          10px;
+    margin:           0 0 10px 0;
+}
+
+textbox {
+    text-color: @fg-col;
+}

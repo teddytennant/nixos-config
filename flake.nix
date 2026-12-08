@@ -1,33 +1,39 @@
 {
-  description = "NixOS Configuration";
+  description = "teddy's machines";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    home-manager.url = "github:nix-community/home-manager/master";
+
+    home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
-    chaotic.inputs.nixpkgs.follows = "nixpkgs";
-    whisper-overlay.url = "github:oddlama/whisper-overlay";
-    whisper-overlay.inputs.nixpkgs.follows = "nixpkgs";
-    coding-agents.url = "github:kissgyorgy/coding-agents";
+
+    # the mac. master tracks unstable, same as nixpkgs above.
+    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
+    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+
+    # prebuilt index so `, cowsay` runs anything without installing it
+    nix-index-database.url = "github:nix-community/nix-index-database";
+    nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
+
+    # rex itself, from superlogical. preview channel until there's a stable.
+    rex.url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
+
+    # asahi kernel, m1n1, u-boot, gpu driver
+    apple-silicon.url = "github:nix-community/nixos-apple-silicon";
+    apple-silicon.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [
-        ./configuration.nix
-        inputs.chaotic.nixosModules.default
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.backupFileExtension = "bak";
-          home-manager.extraSpecialArgs = { inherit inputs; };
-          home-manager.users.nixos = import ./home.nix;
-        }
-      ];
+  outputs = { nixpkgs, ... }@inputs:
+    let
+      mkSystem = import ./lib/mksystem.nix { inherit nixpkgs inputs; };
+    in {
+      nixosConfigurations = {
+        p14s = mkSystem "p14s" { system = "x86_64-linux";  user = "teddy"; };
+        m1   = mkSystem "m1"   { system = "aarch64-linux"; user = "teddy"; };
+      };
+
+      darwinConfigurations = {
+        mbp = mkSystem "mbp" { system = "aarch64-darwin"; user = "teddytennant"; darwin = true; };
+      };
     };
-  };
 }

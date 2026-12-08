@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# jail <cmd...> — run something that can see the current directory and not
+# much else of mine. meant for agents: `jail claude`, `jail codex`.
+#
+# it gets: the repo it's started in (rw), the network, /nix, its own config
+# dir. it doesn't get: ~/.ssh, ~/.gnupg, browser profiles, the gh token,
+# every other repo in ~/projects.
+set -euo pipefail
+[[ $# -gt 0 ]] || set -- bash
+
+here=$(pwd -P)
+[[ $here == "$HOME" ]] && { echo "jail: not in \$HOME itself, cd into a project" >&2; exit 1; }
+
+args=(
+  --ro-bind /nix /nix
+  --ro-bind /etc /etc
+  --ro-bind /run/current-system /run/current-system
+  --ro-bind-try /run/opengl-driver /run/opengl-driver
+  --ro-bind /run/systemd/resolve /run/systemd/resolve
+  --ro-bind /bin /bin
+  --ro-bind /usr /usr
+  --proc /proc
+  --dev /dev
+  --tmpfs /tmp
+  --tmpfs "$HOME"
+  --bind "$here" "$here"
+  --unshare-all --share-net
+  --die-with-parent
+  --chdir "$here"
+)
+
+# agent state lives here; let them keep it
+for p in .claude .claude.json .codex .config/git .cache/uv .cargo/registry; do
+  [[ -e $HOME/$p ]] && args+=(--bind "$HOME/$p" "$HOME/$p")
+done
+
+exec bwrap "${args[@]}" "$@"

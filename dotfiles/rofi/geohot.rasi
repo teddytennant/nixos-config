@@ -1,0 +1,11 @@
+/* geohot palette (Tokyo Night on black), imported by config.rasi */
+* {
+    bg-col:       #000000;
+    bg-col-light: #292e42;
+    border-col:   #33ccff;
+    selected-col: #292e42;
+    blue:         #33ccff;
+    fg-col:       #c0caf5;
+    fg-col2:      #f7768e;
+    grey:         #565f89;
+}

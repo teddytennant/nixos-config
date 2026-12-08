@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# settings wifi|bluetooth — waybar click targets. tuis, not gnome.
+case "${1:-wifi}" in
+  wifi)      exec ghostty -e impala ;;
+  bluetooth) exec ghostty -e bluetui ;;
+esac

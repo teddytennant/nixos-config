@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# dnd — do-not-disturb toggle for mako, driven from the waybar custom/dnd module.
+# Usage: dnd toggle|on|off|status|json|startup
+#
+# mako 1.8's makoctl has no toggle: only `mode -s/-a/-r`. So read the current
+# modes and pick the direction ourselves. Suppression itself comes from the
+# [mode=do-not-disturb] invisible=1 block in ~/.config/mako/config — without it
+# the mode is just a label and notifications still pop.
+set -uo pipefail
+
+MODE=do-not-disturb
+
+is_on() { makoctl mode 2>/dev/null | grep -qx "$MODE"; }
+
+# waybar redraws the module on SIGRTMIN+1 ("signal": 1 in the config).
+refresh() { pkill -SIGRTMIN+1 waybar 2>/dev/null || true; }
+
+case "${1:-toggle}" in
+  toggle)
+    if is_on; then makoctl mode -r "$MODE"; else makoctl mode -a "$MODE"; fi >/dev/null
+    refresh
+    ;;
+  on)
+    makoctl mode -a "$MODE" >/dev/null
+    refresh
+    ;;
+  off)
+    makoctl mode -r "$MODE" >/dev/null
+    refresh
+    ;;
+  startup)
+    # Notifications are off by default. mako modes are runtime state, so a
+    # fresh mako always comes up permissive and every start has to re-apply
+    # this (hyprland.lua runs it at login). makoctl fails until the daemon
+    # owns its bus name, so wait for it rather than racing the autostart.
+    for _ in $(seq 40); do
+      makoctl mode >/dev/null 2>&1 && break
+      sleep 0.25
+    done
+    makoctl mode -a "$MODE" >/dev/null 2>&1
+    refresh
+    ;;
+  status)
+    is_on && echo on || echo off
+    ;;
+  json)
+    if is_on; then
+      printf '{"text":"󰂛","class":"on","tooltip":"Do Not Disturb: ON"}\n'
+    else
+      printf '{"text":"󰂚","class":"off","tooltip":"Do Not Disturb: OFF"}\n'
+    fi
+    ;;
+  *)
+    echo "usage: dnd toggle|on|off|status|json|startup" >&2
+    exit 1
+    ;;
+esac

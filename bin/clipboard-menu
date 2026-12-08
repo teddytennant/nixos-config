@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Clipboard history (cliphist + rofi). Bound to Super+].
+set -uo pipefail
+
+cliphist list | rofi -dmenu -p clipboard | cliphist decode | wl-copy

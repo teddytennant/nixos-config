@@ -1,0 +1,72 @@
+/* waybar — omarchy bar layout with geohot colors. */
+@define-color foreground #cdd6f4;
+@define-color background #1a1b26;
+
+* {
+  background-color: @background;
+  color: @foreground;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  font-family: 'JetBrainsMono Nerd Font';
+  font-size: 12px;
+}
+
+.modules-left {
+  margin-left: 8px;
+}
+
+.modules-right {
+  margin-right: 8px;
+}
+
+#workspaces button {
+  all: initial;
+  padding: 0 6px;
+  margin: 0 1.5px;
+  min-width: 9px;
+  color: @foreground;
+  background: transparent;
+  opacity: 0.6;
+}
+
+#workspaces button.empty {
+  opacity: 0.35;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+  opacity: 1;
+}
+
+/* One even gap across the right-hand cluster. */
+#custom-dnd,
+#bluetooth,
+#network,
+#pulseaudio,
+#cpu,
+#battery {
+  min-width: 12px;
+  margin: 0 9px;
+}
+
+#tray {
+  margin-right: 9px;
+}
+
+tooltip {
+  padding: 2px;
+}
+
+#clock {
+  margin-left: 8.75px;
+}
+
+/* Muted is the quiet default; unmuted is full strength. */
+#custom-dnd.off {
+  opacity: 0.6;
+}
+
+#custom-dnd.on {
+  opacity: 1;
+}

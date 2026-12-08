@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Volume control via wpctl. The waybar pulseaudio module shows the level.
+# Usage: volume raise|lower|mute [step]
+set -euo pipefail
+
+STEP="${2:-5}"
+SINK="@DEFAULT_AUDIO_SINK@"
+
+get_pct() {
+  # "Volume: 0.45" or "Volume: 0.45 [MUTED]"
+  local line
+  line="$(wpctl get-volume "$SINK" 2>/dev/null || true)"
+  awk '{printf "%d", ($2 * 100) + 0.5}' <<<"$line"
+}
+
+is_muted() {
+  wpctl get-volume "$SINK" 2>/dev/null | grep -q MUTED
+}
+
+case "${1:-}" in
+  raise|up|+)
+    wpctl set-mute "$SINK" 0
+    wpctl set-volume -l 1.0 "$SINK" "${STEP}%+"
+    ;;
+  lower|down|-)
+    wpctl set-volume -l 1.0 "$SINK" "${STEP}%-"
+    ;;
+  mute|toggle)
+    wpctl set-mute "$SINK" toggle
+    ;;
+  get)
+    if is_muted; then
+      echo "$(get_pct)% [MUTED]"
+    else
+      echo "$(get_pct)%"
+    fi
+    ;;
+  *)
+    echo "usage: volume raise|lower|mute|get [step]" >&2
+    exit 2
+    ;;
+esac

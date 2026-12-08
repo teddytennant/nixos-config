@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# llm [model.gguf] — llama-server on localhost, vulkan on the igpu.
+# newest gguf in ~/models if you don't name one. openai-compatible api on :8080,
+# web ui at http://127.0.0.1:8080. nothing leaves the machine.
+set -euo pipefail
+
+model=${1:-$(ls -t ~/models/*.gguf 2>/dev/null | head -1)}
+[[ -n $model ]] || { echo "no model. drop a .gguf in ~/models" >&2; exit 1; }
+
+exec llama-server -m "$model" --host 127.0.0.1 --port 8080 \
+  -ngl 99 -c 32768 --jinja
